@@ -208,11 +208,11 @@ var baseGraphData = {
                 { id: "casaturrent", name: "Casa Turrent", type: "brand", group: "family", country: "mexico", productLines: ["Serie 1901", "Serie 1942", "Serie 1973", "1880"], logo: "logos/casaturrent.png" },
                 { id: "teamo", name: "Te-Amo", type: "brand", group: "family", country: "mexico", productLines: ["The Original San Andrés Valley Cigar"], logo: "logos/teamo.png" },
 
-                { id: "aladino", name: "Aladino", type: "brand", group: "family", country: "honduras", productLines: ["Classic", "Corojo", "Corojo Reserva", "Connecticut", "Maduro", "Cameroon", "Habano Vintage Selection"] },
+                { id: "aladino", name: "Aladino", type: "brand", group: "family", country: "honduras", productLines: ["Classic", "Corojo", "Corojo Reserva", "Connecticut", "Maduro", "Cameroon", "Habano Vintage Selection"], logo: "logos/aladino.png" },
                 { id: "cuestarey", name: "Cuesta-Rey", type: "brand", group: "family", country: "dominican", productLines: ["Centro Fino Sungrown", "Centenario", "Cabinet Selection"] },
-                { id: "blacklabel", name: "Black Label Trading Co.", type: "company", group: "family", country: "nicaragua" },
-                { id: "herreraesteli", name: "Herrera Estelí", type: "brand", group: "family", country: "nicaragua", productLines: ["Habano", "Norteño", "Miami", "Brazilian Maduro"] },
-                { id: "feriotego", name: "Ferio Tego", type: "company", group: "family", country: "usa" },
+                { id: "blacklabel", name: "Black Label Trading Co.", type: "company", group: "family", country: "nicaragua", logo: "logos/blacklabel.png" },
+                { id: "herreraesteli", name: "Herrera Estelí", type: "brand", group: "family", country: "nicaragua", productLines: ["Habano", "Norteño", "Miami", "Brazilian Maduro"], logo: "logos/herreraesteli.svg" },
+                { id: "feriotego", name: "Ferio Tego", type: "company", group: "family", country: "usa", logo: "logos/feriotego.png" },
             ],
             links: [
                 { source: "myfather", target: "pepin", type: "founded by" },
