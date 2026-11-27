@@ -1,6 +1,6 @@
 ﻿/**
- * Cigar Nexus graph data: 203 nodes, 501 links
- * Updated: added Tabacalera Turrent, Casa Turrent and Te-Amo (Mexico)
+ * Cigar Nexus graph data: 208 nodes, 521 links
+ * Updated: wave 1 brand-gap drafts (Aladino, Cuesta-Rey, BLTC, Herrera Estelí, Ferio Tego); Barbershop and Saunter copy
  */
 var baseGraphData = {
             nodes: [
@@ -95,7 +95,7 @@ var baseGraphData = {
                 { id: "reinierlorenzo", name: "Reinier Lorenzo", type: "person", group: "family", country: "nicaragua", photo: "logos/reinierlorenzo.jpg" },
                 { id: "hvcfactory", name: "HVC Factory (Estelí)", type: "factory", group: "family", country: "nicaragua" },
                 { id: "rickrodriguez", name: "Rick Rodriguez", type: "person", group: "family", country: "usa", photo: "logos/rickrodriguez.png" },
-                { id: "westtampa", name: "West Tampa Tobacco Co.", type: "brand", group: "family", country: "usa", productLines: ["White", "Red", "Black", "Attic Series"], logo: "logos/westtampa.jpg" },
+                { id: "westtampa", name: "West Tampa Tobacco Co.", type: "brand", group: "family", country: "usa", productLines: ["White", "Red", "Black", "Attic Series", "Barbershop"], logo: "logos/westtampa.jpg" },
                 { id: "garmendia", name: "Garmendia Cigars (Estelí)", type: "factory", group: "family", country: "nicaragua", logo: "logos/garmendia.png" },
                 { id: "chantelleavitt", name: "Chantel Leavitt", type: "person", group: "family", country: "usa", photo: "logos/chantelleavitt.png" },
                 { id: "belladamacigars", name: "Bella Dama Cigars", type: "brand", group: "family", country: "usa", productLines: ["The King", "The Queen", "Ace", "Jack", "The Royal", "Flush", "Full House", "Dealer Select"], logo: "logos/belladama.png" },
@@ -207,6 +207,12 @@ var baseGraphData = {
                 { id: "tabacaleraturrent", name: "Tabacalera Turrent (San Andrés Tuxtla)", type: "factory", group: "family", country: "mexico", logo: "logos/tabacaleraturrent.png?v=2" },
                 { id: "casaturrent", name: "Casa Turrent", type: "brand", group: "family", country: "mexico", productLines: ["Serie 1901", "Serie 1942", "Serie 1973", "1880"], logo: "logos/casaturrent.png" },
                 { id: "teamo", name: "Te-Amo", type: "brand", group: "family", country: "mexico", productLines: ["The Original San Andrés Valley Cigar"], logo: "logos/teamo.png" },
+
+                { id: "aladino", name: "Aladino", type: "brand", group: "family", country: "honduras", productLines: ["Classic", "Corojo", "Corojo Reserva", "Connecticut", "Maduro", "Cameroon", "Habano Vintage Selection"] },
+                { id: "cuestarey", name: "Cuesta-Rey", type: "brand", group: "family", country: "dominican", productLines: ["Centro Fino Sungrown", "Centenario", "Cabinet Selection"] },
+                { id: "blacklabel", name: "Black Label Trading Co.", type: "company", group: "family", country: "nicaragua" },
+                { id: "herreraesteli", name: "Herrera Estelí", type: "brand", group: "family", country: "nicaragua", productLines: ["Habano", "Norteño", "Miami", "Brazilian Maduro"] },
+                { id: "feriotego", name: "Ferio Tego", type: "company", group: "family", country: "usa" },
             ],
             links: [
                 { source: "myfather", target: "pepin", type: "founded by" },
@@ -711,5 +717,25 @@ var baseGraphData = {
                 { source: "altadis", target: "teamo", type: "distributes (U.S.)" },
                 { source: "casaturrent", target: "teamo", type: "sibling brand" },
                 { source: "teamo", target: "casaturrent", type: "sibling brand" },
+                { source: "aladino", target: "eiroafamily", type: "brand of" },
+                { source: "eiroafamily", target: "aladino", type: "owns" },
+                { source: "cuestarey", target: "jcnewman", type: "brand of" },
+                { source: "jcnewman", target: "cuestarey", type: "owns" },
+                { source: "cuestarey", target: "tabafuente", type: "manufactured at" },
+                { source: "tabafuente", target: "cuestarey", type: "manufactures" },
+                { source: "blacklabel", target: "ovejanegra", type: "operates" },
+                { source: "ovejanegra", target: "blacklabel", type: "operated by" },
+                { source: "herreraesteli", target: "drewestate", type: "brand of" },
+                { source: "drewestate", target: "herreraesteli", type: "owns" },
+                { source: "herreraesteli", target: "lagranfabrica", type: "manufactured at" },
+                { source: "lagranfabrica", target: "herreraesteli", type: "manufactures" },
+                { source: "herreraesteli", target: "eltitandebronze", type: "Miami line produced at" },
+                { source: "eltitandebronze", target: "herreraesteli", type: "produces Herrera Estelí Miami" },
+                { source: "feriotego", target: "plasenciaesteli", type: "Timeless Supreme, Generoso and Panamericana produced at" },
+                { source: "plasenciaesteli", target: "feriotego", type: "manufactures (Timeless Supreme, Generoso, Panamericana)" },
+                { source: "feriotego", target: "plasencia", type: "manufacturing partner (Nicaragua lines)" },
+                { source: "plasencia", target: "feriotego", type: "manufactures Nicaragua lines" },
+                { source: "kylegellis", target: "laisla", type: "Gellis Family Saunter produced at" },
+                { source: "laisla", target: "kylegellis", type: "manufactures (Gellis Family Saunter)" },
             ]
         };

@@ -203,5 +203,11 @@ var nodeWebsites = {
   hoyonc: { website: "https://www.generalcigar.com", websiteLabel: "General Cigar Co." },
   tabacaleraturrent: { website: "https://www.tabacaleraturrent.com/" },
   casaturrent: { website: "https://www.tabacaleraturrent.com/", websiteLabel: "Tabacalera Turrent" },
-  teamo: { website: "https://www.teamocigars.com/" }
+  teamo: { website: "https://www.teamocigars.com/" },
+  aladino: { website: "https://www.jretobacco.com", websiteLabel: "JRE Tobacco / Aladino" },
+  cuestarey: { website: "https://www.jcnewman.com/cigar/cuesta-rey/", websiteLabel: "Cuesta-Rey (J.C. Newman)" },
+  blacklabel: { website: "https://ovejanegracigars.com", websiteLabel: "Oveja Negra Brands / BLTC" },
+  herreraesteli: { website: "https://drewestate.com/products/herrera-esteli/", websiteLabel: "Herrera Estelí (Drew Estate)" },
+  feriotego: { website: "https://www.feriotego.com" }
 };
+

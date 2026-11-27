@@ -83,7 +83,7 @@ var drawerDescriptions = {
   "undercrown": "Undercrown is Drew Estate's maduro, made at La Gran Fábrica in Estelí. It began as the rollers' own smoke and launched in 2011; Shade and Sun Grown followed.",
   "manowar": "Man O' War is A.J. Fernández's 2009 brand for Cigars International (Ruination, Virtue), made at his San Lotano factory in Ocotal since 2017.",
   "seriev": "Oliva Serie V is made at Oliva's Tabolisa factory in Estelí. Melanio (2012) uses an Ecuador Sumatra wrapper; the Melanio Figurado was 2014 Cigar of the Year.",
-  "drewestate": "Drew Estate makes Acid, Liga Privada, Undercrown and Deadwood at La Gran Fábrica in Estelí. Founded in New York in 1996 by Jonathan Drew and Marvin Samel; Swisher-owned since 2014.",
+  "drewestate": "Drew Estate makes Acid, Liga Privada, Undercrown, Herrera Estelí and Deadwood at La Gran Fábrica in Estelí. Founded in New York in 1996 by Jonathan Drew and Marvin Samel; Swisher-owned since 2014.",
   "jonathandrew": "Jonathan Drew founded Drew Estate in New York in 1996 and moved to Estelí in 1998. Its La Gran Fábrica makes Acid and Liga Privada; Swisher has owned it since 2014.",
   "swisher": "Swisher, the Jacksonville maker of Swisher Sweets, has owned Drew Estate since 2014.",
   "lagranfabrica": "La Gran Fábrica Drew Estate (Estelí, 2007) is Drew Estate's main factory: Liga Privada, Undercrown, Acid and Deadwood.",
@@ -105,7 +105,7 @@ var drawerDescriptions = {
 
   // === Warped / Kyle Gellis ===
   "warped": "Warped Cigars (Kyle Gellis, 2009) owns no factory: El Titan de Bronze in Miami, TABSA and NACSA in Estelí, and La iSLA in the DR.",
-  "kylegellis": "Kyle Gellis founded Warped Cigars in 2009. Warped is made at El Titan de Bronze in Miami, TABSA and NACSA in Estelí, and La iSLA in the DR.",
+  "kylegellis": "Kyle Gellis founded Warped Cigars in 2009 (El Titan de Bronze, TABSA, NACSA, and La iSLA). In 2024 he also launched Gellis Family Cigars; Saunter, made at La iSLA, was CA 2025 #16.",
   "nacsa": "NACSA (Nicaraguan American Cigars S.A.) is a multi-owner Estelí factory. It makes all Dunbarton cigars with Joya, plus Warped, Crowned Heads and West Tampa lines.",
 
   // === Oliva ===
@@ -152,7 +152,7 @@ var drawerDescriptions = {
   "zino": "Zino is Oettinger Davidoff's brand named for Zino Davidoff (1978). Zino Nicaragua (2021) and Zino Honduras (2026, made at Diadema in Danlí) are its current lines.",
 
   // West Tampa Tobacco Co.
-  "westtampa": "West Tampa Tobacco Co. (Rick Rodriguez and Gus Martinez, 2022) makes White and Black at Garmendia in Estelí; later releases at NACSA.",
+  "westtampa": "West Tampa Tobacco Co. (Rick Rodriguez and Gus Martinez, 2022) makes White, Black, and Barbershop at Garmendia in Estelí; later releases at NACSA.",
   "rickrodriguez": "Rick Rodriguez joined General Cigar in 2000, became CAO's blender and ambassador in 2010, and left in 2022 to co-found West Tampa Tobacco Co. with his daughter Sara and Gus Martinez. Grandparents were Cuban rollers in West Tampa. West Tampa cigars are made at Garmendia in Estelí.",
   "garmendia": "Garmendia Cigars is José Arquímides Pérez Palacios's small factory in Estelí. It makes West Tampa White and Black and private blends for shops.",
 
@@ -273,6 +273,12 @@ var drawerDescriptions = {
   "tabacaleraturrent": "Tabacalera Turrent is the Turrent family's tobacco and cigar operation in the San Andrés Valley of Veracruz, Mexico. It grows leaf and rolls Te-Amo and Casa Turrent at Nueva Matacapan Tabacos in the San Andrés Tuxtla area.",
   "casaturrent": "Casa Turrent is the Turrent family's ultra-premium brand, made at Tabacalera Turrent's Nueva Matacapan factory in San Andrés Tuxtla, Veracruz. Lines include Serie 1901, Serie 1942, Serie 1973 and 1880.",
   "teamo": "Te-Amo is a Mexican brand created by the Turrent family in 1966 and made at their Nueva Matacapan factory in San Andrés Tuxtla, Veracruz. Altadis U.S.A. distributes it in the United States.",
+
+  "aladino": "Aladino is Julio Eiroa's Honduran brand (2015), made by JRE Tobacco at Fábrica de Puros Aladino (Las Lomas, Jamastran), not at the CLE factory in Danlí.",
+  "cuestarey": "Cuesta-Rey is a J.C. Newman brand founded in 1884 and, since 1991, made at Tabacalera A. Fuente in Santiago. Centro Fino Sungrown Pyramid No. 9 was CA 2025 #4.",
+  "blacklabel": "Black Label Trading Co. (James and Angela Brown, 2013) makes BLTC and Black Works Studio at Fábrica Oveja Negra in Estelí, which began production on February 9, 2015.",
+  "herreraesteli": "Herrera Estelí is Willy Herrera's Drew Estate brand (2013), made at La Gran Fábrica in Estelí except for the Miami line, rolled at El Titan de Bronze. Norteño Lonsdale was CA 2024 #19.",
+  "feriotego": "Ferio Tego (Michael Herklots and Brendon Scott, 2021) is made at Quesada's TABADEX factory in Licey and at Plasencia in Estelí. Timeless Supreme 650 was CA 2025 #10.",
 };
 
 
