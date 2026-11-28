@@ -2097,7 +2097,7 @@ function buildDrawerProfileActionsHtml(node) {
   }));
   return `<div class="drawer-profile-actions">
     <a href="/node/${id}/" class="drawer-profile-link">View Full Profile →</a>
-    <button type="button" class="drawer-share-btn" data-node-id="${id}" onclick="shareNodeProfile(this.dataset.nodeId, this)" aria-label="Share ${name} on the map">${SHARE_ICON_SVG}<span class="drawer-share-btn__label">Share</span></button>
+    <button type="button" class="drawer-share-btn" data-node-id="${id}" aria-label="Share ${name} on the map">${SHARE_ICON_SVG}<span class="drawer-share-btn__label">Share</span></button>
     <a href="${reportHref}" class="drawer-report-link" aria-label="Report a correction for ${name}">${REPORT_ICON_SVG}<span class="drawer-report-link__label">Report a correction</span></a>
   </div>`;
 }
@@ -2333,7 +2333,7 @@ function showDrawer(node, options = {}) {
             <span class="text-[#CEA661] text-xs">→</span>
           </div>
           <span class="connection-name font-medium text-[#1A3330] hover:text-[#14817A] cursor-pointer leading-snug" 
-                title="${otherName}" onclick="showDrawerFromId('${otherId}')">${otherName}</span>
+                title="${otherName}" data-node-id="${otherId}">${otherName}</span>
         </div>`;
     });
   }
@@ -2756,7 +2756,7 @@ function buildIntroHouseButtons(mobile) {
     const logo = node.logo
       ? `<span class="intro-house__logo"><img src="${escapeHtmlAttr(node.logo)}" alt=""></span>`
       : '';
-    return `<button type="button" class="intro-house" onclick="selectExample('${id}')">${logo}<span class="intro-house__name">${escapeMetaLabel(name)}</span></button>`;
+    return `<button type="button" class="intro-house" data-example-id="${id}">${logo}<span class="intro-house__name">${escapeMetaLabel(name)}</span></button>`;
   }).join('');
   const gestures = mobile
     ? ['Drag to pan', 'Pinch to zoom', 'Tap a bubble']
@@ -2783,7 +2783,7 @@ function buildIntroExampleButtons(mobile) {
     const label = mobile
       ? `${name} <span class="${blurbClass}">${blurb}</span>`
       : `${name}<br><span class="${blurbClass}">${blurb}</span>`;
-    return `<button type="button" onclick="selectExample('${id}')" class="${btnClass}">${label}</button>`;
+    return `<button type="button" data-example-id="${id}" class="${btnClass}">${label}</button>`;
   }).join('');
 
   return `<div class="grid grid-cols-2 ${gridGap}">${buttons}</div><div class="${tipClass}">${tip}</div>`;
@@ -3032,7 +3032,52 @@ function initAgeGate() {
 // -----------------------------
 // Boot
 // -----------------------------
+
+function bindCspSafeUi() {
+  if (bindCspSafeUi.bound) return;
+  bindCspSafeUi.bound = true;
+  document.addEventListener('click', (event) => {
+    const chip = event.target.closest('#filter-chips .filter-chip[data-key]');
+    if (chip) {
+      toggleFilter(chip.getAttribute('data-key'), chip);
+      return;
+    }
+
+    const actionEl = event.target.closest('[data-map-action]');
+    if (actionEl) {
+      const action = actionEl.getAttribute('data-map-action');
+      if (action === 'exitMapFocus') exitMapFocus();
+      else if (action === 'zoomToFit') zoomToFit();
+      else if (action === 'resetZoom') resetZoom();
+      else if (action === 'showHowTo') showHowTo();
+      else if (action === 'closeDrawer') closeDrawer();
+      else if (action === 'dismissMobileWelcome') {
+        dismissMobileWelcome(actionEl.getAttribute('data-open-guide') === 'true');
+      }
+      return;
+    }
+
+    const shareBtn = event.target.closest('.drawer-share-btn[data-node-id]');
+    if (shareBtn) {
+      shareNodeProfile(shareBtn.dataset.nodeId, shareBtn);
+      return;
+    }
+
+    const conn = event.target.closest('.connection-name[data-node-id]');
+    if (conn) {
+      showDrawerFromId(conn.getAttribute('data-node-id'));
+      return;
+    }
+
+    const example = event.target.closest('[data-example-id]');
+    if (example) {
+      selectExample(example.getAttribute('data-example-id'));
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  bindCspSafeUi();
   initAgeGate();      // Age verification first
   initializeApp();
 });

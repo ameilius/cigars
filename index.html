@@ -3,15 +3,9 @@
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-L18XE906QZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+    <script src="/gtag-init.js"></script>
 
-      gtag('config', 'G-L18XE906QZ');
-    </script>
-
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://cigarnexus.app/">
@@ -63,7 +57,7 @@
     <script src="data.js?v=52"></script>
     <script src="descriptions.js?v=25"></script>
     <script src="affiliates.js"></script>
-    <script src="script.js?v=19" defer></script>
+    <script src="script.js?v=20" defer></script>
 
     <!-- JSON-LD Structured Data for SEO and LLMs -->
     <script type="application/ld+json">
@@ -179,19 +173,19 @@
             <div class="flex flex-wrap gap-2" id="filter-chips">
                 <div class="filter-row" data-filter-group="kind">
                     <span class="filter-row__label">Kind</span>
-                    <div data-key="all" onclick="toggleFilter('all', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">All <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="family" onclick="toggleFilter('family', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Family / Independent <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="corporate" onclick="toggleFilter('corporate', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Corporate / Group <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="boutique" onclick="toggleFilter('boutique', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Boutique <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="factory" onclick="toggleFilter('factory', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Factory / Grower <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="all" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">All <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="family" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Family / Independent <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="corporate" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Corporate / Group <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="boutique" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Boutique <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="factory" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Factory / Grower <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
                 </div>
                 <div class="filter-row" data-filter-group="country">
                     <span class="filter-row__label">Country</span>
-                    <div data-key="nicaragua" onclick="toggleFilter('nicaragua', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Nicaragua <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="dominican" onclick="toggleFilter('dominican', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Dominican Republic <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="honduras" onclick="toggleFilter('honduras', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Honduras <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="mexico" onclick="toggleFilter('mexico', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Mexico <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
-                    <div data-key="costa rica" onclick="toggleFilter('costa rica', this)" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Costa Rica <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="nicaragua" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Nicaragua <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="dominican" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Dominican Republic <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="honduras" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Honduras <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="mexico" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Mexico <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
+                    <div data-key="costa rica" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Costa Rica <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
                 </div>
             </div>
             <div id="filter-status" class="filter-status" hidden></div>
@@ -263,18 +257,18 @@
                         <button type="button" class="drag-hint__dismiss" aria-label="Dismiss hint">×</button>
                     </div>
 
-                    <button id="focus-exit" type="button" class="focus-exit hidden" onclick="exitMapFocus()" aria-hidden="true" aria-label="Show full map and clear selection">
+                    <button id="focus-exit" type="button" class="focus-exit hidden" data-map-action="exitMapFocus" aria-hidden="true" aria-label="Show full map and clear selection">
                         Show full map
                     </button>
 
                     <div class="graph-controls">
-                        <button onclick="zoomToFit()" type="button" class="graph-control-btn">
+                        <button type="button" class="graph-control-btn" data-map-action="zoomToFit">
                             Zoom to fit
                         </button>
-                        <button onclick="resetZoom()" type="button" class="graph-control-btn">
+                        <button type="button" class="graph-control-btn" data-map-action="resetZoom">
                             Reset
                         </button>
-                        <button onclick="showHowTo()" type="button" class="graph-control-btn graph-control-btn--accent" title="Show guide &amp; example nodes">
+                        <button type="button" class="graph-control-btn graph-control-btn--accent" data-map-action="showHowTo" title="Show guide &amp; example nodes">
                             How to explore
                         </button>
                     </div>
@@ -318,14 +312,14 @@
                                     <div class="font-semibold text-[#1A3330] text-[15px] mt-0.5 tracking-tight">Explore the cigar world visually</div>
                                     <p class="mt-1.5 text-[13px] text-[#3D5A55] leading-relaxed">Each bubble is a brand, factory, or person. Tap to see who owns what and where it's made, or try a curated example below.</p>
                                     <button type="button"
-                                            onclick="dismissMobileWelcome(true)"
+                                            data-map-action="dismissMobileWelcome" data-open-guide="true"
                                             class="mt-3 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#CEA661] text-[#14817A] border border-[#b38c4f] text-sm font-semibold shadow-sm active:scale-[0.98] transition-all">
                                         How to explore
                                         <span aria-hidden="true">→</span>
                                     </button>
                                 </div>
                                 <button type="button"
-                                        onclick="dismissMobileWelcome(false)"
+                                        data-map-action="dismissMobileWelcome" data-open-guide="false"
                                         class="shrink-0 -mt-0.5 -mr-1 w-9 h-9 flex items-center justify-center text-[#6B8A84] hover:text-[#14817A] text-2xl leading-none rounded-xl hover:bg-white/50 transition-colors"
                                         aria-label="Dismiss welcome">
                                     ×
@@ -351,7 +345,7 @@
                                 <div id="drawer-meta" class="mt-1.5 flex flex-wrap gap-1.5"></div>
                             </div>
 
-                            <button type="button" onclick="exitMapFocus()" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close and show full map">×</button>
+                            <button type="button" data-map-action="exitMapFocus" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close and show full map">×</button>
                         </div>
                     </div>
                     
@@ -403,9 +397,9 @@
                         <div id="drawer-meta-mobile" class="mt-1 flex flex-wrap gap-1.5"></div>
                     </div>
 
-                    <button type="button" onclick="closeDrawer()" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close details and keep map focused">×</button>
+                    <button type="button" data-map-action="closeDrawer" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close details and keep map focused">×</button>
                 </div>
-                <button id="focus-exit-drawer" type="button" class="focus-exit-drawer hidden" onclick="closeDrawer()" aria-hidden="true">
+                <button id="focus-exit-drawer" type="button" class="focus-exit-drawer hidden" data-map-action="closeDrawer" aria-hidden="true">
                     Show on map
                 </button>
             </div>
