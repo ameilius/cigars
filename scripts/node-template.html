@@ -384,6 +384,11 @@
         .node-page article .node-hero[class*="node-hero--"]::before { left: 50%; margin-left: -28px; top: -1.25rem; }
         .node-page article .node-cta-row { padding: 1.25rem 0 0 !important; }
      }
+        .node-festivals { margin: .5rem 0 0; font-size: 13px; line-height: 1.5; color: #5A726D; }
+        .node-festivals__label { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #A67C3D; margin-right: .35rem; }
+        .node-festivals a { color: #14817A; font-weight: 600; text-decoration: none; }
+        .node-festivals a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+        .node-festivals__sep { margin: 0 .4rem; color: #CEA661; }
     </style>
 </head>
 <body class="text-[#1A3330]" data-node-id="{{ID}}" data-node-type="{{NODE_TYPE}}">
@@ -401,6 +406,7 @@
       <div class="flex items-center gap-x-1 text-xs sm:text-sm">
         <a href="/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Map</a>
         <a href="/directory.html" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Directory</a>
+        <a href="/events/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
         <a href="/about.html" class="px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
       </div>
     </div>
@@ -418,6 +424,7 @@
             {{HEADER_SUMMARY}}
             <div class="node-meta-pills flex flex-wrap gap-1.5 mt-3">{{META_PILLS}}</div>
             {{WEBSITE_LINK}}
+            {{FESTIVALS}}
             <div class="node-profile-actions">
               <button type="button"
                       class="drawer-share-btn"
@@ -487,6 +494,7 @@
       <p class="mt-1">
         <a href="/">Return to Map</a>
         · <a href="/directory.html">Directory</a>
+        · <a href="/events/">Events</a>
         · <a href="/about.html">About</a>
         · <a class="x-link" href="https://x.com/cigarnexus" target="_blank" rel="me noopener noreferrer"><svg class="x-link__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@cigarnexus</span></a>
         · <a href="{{REPORT_MAILTO}}" class="node-footer-report" aria-label="Report a correction for {{NAME}}">Report a correction</a>
