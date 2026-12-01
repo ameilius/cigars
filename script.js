@@ -1432,6 +1432,51 @@ function trackEvent(name, params) {
   } catch (e) {}
 }
 
+const HERO_NO_RESULT_DELAY_MS = 1500;
+const trackedHeroNoResultTerms = new Set();
+let heroNoResultTimer = null;
+
+function normalizeHeroNoResultTerm(raw) {
+  const term = String(raw || '').trim().toLowerCase().slice(0, 60);
+  return term.length >= 3 ? term : '';
+}
+
+function clearHeroNoResultTimer() {
+  if (heroNoResultTimer) {
+    clearTimeout(heroNoResultTimer);
+    heroNoResultTimer = null;
+  }
+}
+
+function trackHeroNoResultsIfNeeded() {
+  const input = document.getElementById('map-hero-input');
+  if (!input) return;
+  const raw = input.value;
+  const term = normalizeHeroNoResultTerm(raw);
+  if (!term) return;
+  if (heroSearch(raw).length) return;
+  if (trackedHeroNoResultTerms.has(term)) return;
+  trackedHeroNoResultTerms.add(term);
+  trackEvent('search_no_results', { search_term: term });
+}
+
+function scheduleHeroNoResults() {
+  clearHeroNoResultTimer();
+  const input = document.getElementById('map-hero-input');
+  if (!input) return;
+  const term = normalizeHeroNoResultTerm(input.value);
+  if (!term || heroSearch(input.value).length) return;
+  heroNoResultTimer = setTimeout(() => {
+    heroNoResultTimer = null;
+    trackHeroNoResultsIfNeeded();
+  }, HERO_NO_RESULT_DELAY_MS);
+}
+
+function flushHeroNoResults() {
+  clearHeroNoResultTimer();
+  trackHeroNoResultsIfNeeded();
+}
+
 let lastTrackedSheetId = null;
 function trackSheetOpen(node) {
   if (!node || lastTrackedSheetId === node.id) return;
@@ -1518,7 +1563,7 @@ function setupMapHero() {
   root.hidden = false;
   const input = document.getElementById('map-hero-input');
   if (input) {
-    input.addEventListener('input', renderHeroList);
+    input.addEventListener('input', () => { renderHeroList(); scheduleHeroNoResults(); });
     input.addEventListener('focus', () => { if (input.value.trim()) renderHeroList(); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') { e.preventDefault(); setHeroActive(heroActiveIndex + 1); }
@@ -1527,12 +1572,13 @@ function setupMapHero() {
         e.preventDefault();
         const pick = heroMatches[heroActiveIndex];
         if (pick) heroPick(pick.id);
+        else flushHeroNoResults();
       } else if (e.key === 'Escape') {
         const list = document.getElementById('map-hero-list');
         if (list && !list.hidden) { e.stopPropagation(); closeHeroList(); }
       }
     });
-    input.addEventListener('blur', () => setTimeout(closeHeroList, 150));
+    input.addEventListener('blur', () => { flushHeroNoResults(); setTimeout(closeHeroList, 150); });
   }
   root.addEventListener('pointerdown', (e) => {
     // Keep the input focused long enough for the tap on a result to register
