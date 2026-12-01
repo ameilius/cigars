@@ -2095,32 +2095,9 @@ const SHARE_ICON_SVG = '<svg class="drawer-share-btn__icon" width="13" height="1
 
 const REPORT_ICON_SVG = '<svg class="drawer-report-link__icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
 
-const REPORT_CORRECTION_EMAIL = 'contact@cigarnexus.app';
-
-function buildReportCorrectionMailto({ id, name, mapUrl, profileUrl }) {
-  const displayName = String(name || id || 'Unknown');
-  const subject = `Correction: ${displayName} (Cigar Nexus)`;
-  const lines = [
-    'Hi Cigar Nexus team,',
-    '',
-    "I'd like to suggest a correction for this profile:",
-    '',
-    `Name: ${displayName}`,
-    `Node ID: ${id}`,
-  ];
-  if (mapUrl) lines.push(`Map: ${mapUrl}`);
-  if (profileUrl) lines.push(`Profile: ${profileUrl}`);
-  lines.push(
-    '',
-    'What should be corrected?',
-    '',
-    '',
-    'Source / reference (optional):',
-    '',
-    '',
-    'Thanks!'
-  );
-  return `mailto:${REPORT_CORRECTION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+/** "Report a correction" goes to the contact form, prefilled with this profile. */
+function buildReportCorrectionHref(id) {
+  return `/contact.html?topic=correction&page=${encodeURIComponent(`/node/${id}/`)}`;
 }
 
 function escapeHtmlAttr(str) {
@@ -2135,12 +2112,7 @@ function buildDrawerProfileActionsHtml(node) {
   const name = escapeMetaLabel(node.name || id);
   const mapUrl = buildNodeMapShareUrl(id);
   const profileUrl = `${isLocalDevHost() ? SHARE_PRODUCTION_ORIGIN : window.location.origin}/node/${id}/`;
-  const reportHref = escapeHtmlAttr(buildReportCorrectionMailto({
-    id,
-    name: node.name || id,
-    mapUrl,
-    profileUrl,
-  }));
+  const reportHref = escapeHtmlAttr(buildReportCorrectionHref(id));
   return `<div class="drawer-profile-actions">
     <a href="/node/${id}/" class="drawer-profile-link">View Full Profile →</a>
     <button type="button" class="drawer-share-btn" data-node-id="${id}" aria-label="Share ${name} on the map">${SHARE_ICON_SVG}<span class="drawer-share-btn__label">Share</span></button>

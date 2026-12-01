@@ -1,0 +1,26 @@
+// Cigar Nexus contact form Worker (/api/contact).
+// Secrets are NOT stored here. Set them once per Worker:
+//   wrangler secret put FASTMAIL_API_TOKEN   (Fastmail API token, Email + Email submission)
+//   wrangler secret put TURNSTILE_SECRET     (Turnstile widget "cigarnexus-contact" secret key)
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cigarnexus-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "cigarnexus.app/api/contact*", "zone_name": "cigarnexus.app" },
+    { "pattern": "www.cigarnexus.app/api/contact*", "zone_name": "cigarnexus.app" }
+  ],
+  "vars": {
+    "CONTACT_TO": "contact@cigarnexus.app",
+    "FROM_EMAIL": "contact@cigarnexus.app",
+    "ALLOWED_ORIGINS": "https://cigarnexus.app,https://www.cigarnexus.app",
+    "TURNSTILE_HOSTNAMES": "cigarnexus.app,www.cigarnexus.app"
+  },
+  "ratelimits": [
+    { "name": "CONTACT_RL", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

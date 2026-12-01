@@ -157,10 +157,11 @@ function footerFor(chrome, name, mailto) {
     .replace(/\{\{NAME\}\}/g, esc(name));
 }
 
-function mailtoFor(name, pageUrl) {
-  const subject = `Correction: ${name} (Cigar Nexus events)`;
-  const body = ['Hi Cigar Nexus team,', '', "I'd like to suggest a correction for this event:", '', `Event: ${name}`, `Page: ${pageUrl}`, '', 'What should be corrected?', '', '', 'Source / reference (optional):', '', '', 'Thanks!'].join('\n');
-  return `mailto:contact@cigarnexus.app?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+/** "Report a correction" goes to the contact form, prefilled with the page path. */
+function mailtoFor(name, pageUrl, topic = 'correction') {
+  let pagePath = String(pageUrl || '');
+  try { pagePath = new URL(pagePath).pathname; } catch (e) { /* already a path */ }
+  return `/contact.html?topic=${topic}&page=${encodeURIComponent(pagePath)}`;
 }
 
 function head({ title, description, canonical, ogImage, ogAlt, ogType, jsonld, chrome }) {
@@ -362,7 +363,7 @@ ${groups[m].map(ev => card(ev, data, nodesById)).join('\n')}
 
   const lede = `${total} annual festivals and big cigar events. Dates and official links are checked against each organizer's own site. Brands and cigarmakers appear only when the event names them, and each one opens its profile on the map.`;
   const key = `<p class="ev-key"><span><i style="background:#13817b"></i>Festival</span><span><i style="background:#CEA661"></i>International</span><span><i style="background:#b45309"></i>Trade only</span><span><i style="background:#6b5b4f"></i>Brand event</span><span>Last verified ${esc(data.VERIFIED)} against each organizer's site</span></p>`;
-  const foot = `<p class="ev-foot"><b>How we list events.</b> Only recurring festivals with an official site. One-off shop nights are out of scope. Dates move, so confirm on the organizer's site before you book. Know one we missed? <a href="mailto:contact@cigarnexus.app?subject=${encodeURIComponent('Cigar Nexus events suggestion')}">Tell us</a>.</p>`;
+  const foot = `<p class="ev-foot"><b>How we list events.</b> Only recurring festivals with an official site. One-off shop nights are out of scope. Dates move, so confirm on the organizer's site before you book. Know one we missed? <a href="/contact.html?topic=festival">Tell us</a>.</p>`;
 
   return head({ title, description, canonical, ogImage, ogAlt, ogType: 'website', jsonld, chrome })
     + `<body class="text-[#1A3330]" data-node-id="events" data-node-type="events">
@@ -373,7 +374,7 @@ ${groups[m].map(ev => card(ev, data, nodesById)).join('\n')}
       <p class="profile-directory__kicker">Cigar Nexus</p>
       <h1 class="directory-page__title">Cigar festivals and events</h1>
       <p class="directory-page__lede">${esc(lede)}</p>
-      <p class="directory-page__actions"><a href="/">Explore the map</a> · <a href="/directory.html">Industry directory</a> · <a href="${esc(mailtoFor('Events calendar', canonical))}">Report a correction</a></p>
+      <p class="directory-page__actions"><a href="/">Explore the map</a> · <a href="/directory.html">Industry directory</a> · <a href="${esc(mailtoFor('Events calendar', canonical, 'festival'))}">Report a correction</a></p>
     </header>
 ${bands}
     <div class="ev-toolbar"><div class="ev-toolbar__row"><div class="ev-tabs" role="group" aria-label="Filter by region">
@@ -383,7 +384,7 @@ ${sections}
 ${foot}
   </main>
 
-  ${footerFor(chrome, 'Cigar Nexus events', mailtoFor('Events calendar', canonical))}
+  ${footerFor(chrome, 'Cigar Nexus events', mailtoFor('Events calendar', canonical, 'festival'))}
 
   <script src="/events.js?v=${EVENTS_JS_VERSION}"></script>
 </body>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L18XE906QZ"></script>
+    <script src="/gtag-init.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cigarnexus.app/contact.html">
+
+    <title>Contact • Cigar Nexus</title>
+    <meta name="title" content="Contact • Cigar Nexus">
+    <meta name="description" content="Send a correction, suggest a brand or festival, or ask a question. Cigar Nexus reads every message.">
+    <meta name="theme-color" content="#CEA661">
+    <meta name="author" content="Cigar Nexus">
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cigarnexus.app/contact.html">
+    <meta property="og:title" content="Contact • Cigar Nexus">
+    <meta property="og:description" content="Send a correction, suggest a brand or festival, or ask a question. Cigar Nexus reads every message.">
+    <meta property="og:image" content="https://cigarnexus.app/og-default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cigar Nexus: the interactive map of the premium cigar industry">
+    <meta property="og:site_name" content="Cigar Nexus">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cigarnexus">
+
+    <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/styles.css?v=11">
+    <link rel="stylesheet" href="/contact.css?v=1">
+</head>
+<body class="text-[#1A3330]">
+
+    <header class="site-header">
+        <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="site-lockup">
+            <a href="/"
+               class="site-brand flex items-center gap-x-3 rounded-2xl -ml-1 pl-1 pr-3 py-1 hover:bg-white/5 active:bg-white/10 transition-colors"
+               aria-label="Cigar Nexus home">
+                <img src="/logos/cigarnexus-svg-crop.svg" alt="Cigar Nexus" class="site-logo" width="379" height="260" />
+                <span class="site-tagline text-[11px] text-[#DCEBE8] tracking-[0.3px] hidden md:inline">A Visual Map of the Cigar World</span>
+            </a>
+            <a class="x-link" href="https://x.com/cigarnexus" target="_blank" rel="me noopener noreferrer" aria-label="Cigar Nexus on X"><svg class="x-link__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="x-link__label">@cigarnexus</span></a>
+            </div>
+            <div class="flex items-center gap-x-1 text-xs sm:text-sm">
+                <a href="/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Map</a>
+                <a href="/directory.html" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Directory</a>
+                <a href="/events/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
+                <a href="/about.html" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="contact-page px-6 py-10 sm:py-12">
+        <header class="directory-page__hero mb-8">
+            <p class="profile-directory__kicker">Cigar Nexus</p>
+            <h1 class="directory-page__title">Contact</h1>
+            <p class="directory-page__lede">Corrections, missing brands or festivals, and questions all come here. A person reads every message. Dates and facts still have to come from a source we can check.</p>
+        </header>
+
+        <div class="contact-card">
+            <form id="contact-form" class="contact-form" action="/api/contact" method="post" novalidate>
+                <div class="contact-field">
+                    <label class="contact-label" for="topic">Topic</label>
+                    <select class="contact-select" id="topic" name="topic" required>
+                        <option value="" disabled selected>Choose a topic</option>
+                        <option value="correction">Correction</option>
+                        <option value="add">Add a brand, factory or person</option>
+                        <option value="festival">Add or update a festival</option>
+                        <option value="general">General question</option>
+                        <option value="press">Partnership or press</option>
+                    </select>
+                </div>
+
+                <div class="contact-field">
+                    <label class="contact-label" for="page">Page or profile <span class="opt">optional</span></label>
+                    <div class="contact-page-row">
+                        <input class="contact-input" id="page" name="page" type="text" inputmode="url" autocomplete="off" placeholder="/node/tatuaje/ or a full URL" spellcheck="false">
+                        <a id="page-chip" class="contact-chip" hidden href="#">
+                            <span class="contact-chip__dot" aria-hidden="true"></span>
+                            <span id="page-chip-name"></span>
+                        </a>
+                    </div>
+                    <p class="contact-hint">Filled in when you arrive from Report a correction, so we know which profile you mean.</p>
+                </div>
+
+                <div class="contact-field">
+                    <label class="contact-label" for="name">Name <span class="opt">optional</span></label>
+                    <input class="contact-input" id="name" name="name" type="text" autocomplete="name" maxlength="120">
+                </div>
+
+                <div class="contact-field">
+                    <label class="contact-label" for="email">Email <span class="opt">optional</span></label>
+                    <input class="contact-input" id="email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com">
+                    <p class="contact-hint">Needed if you want a reply. We will not add you to a list.</p>
+                </div>
+
+                <div class="contact-field">
+                    <label class="contact-label" for="message">Message</label>
+                    <textarea class="contact-area" id="message" name="message" required maxlength="5000" placeholder="What should we know? A source or link helps if this is a correction."></textarea>
+                </div>
+
+                <div class="contact-hp" aria-hidden="true">
+                    <label for="company">Company</label>
+                    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="contact-field">
+                    <span class="contact-label">Spam check</span>
+                    <div id="contact-turnstile" class="contact-turnstile" data-sitekey="0x4AAAAAAGbqyf6fT3oKqw3Z"></div>
+                    <noscript><p class="contact-hint">This form needs JavaScript for the spam check. You can also email <a href="mailto:contact@cigarnexus.app">contact@cigarnexus.app</a>.</p></noscript>
+                </div>
+
+                <p id="contact-status" class="contact-status" role="alert" hidden></p>
+
+                <div class="contact-actions">
+                    <button type="submit" class="contact-submit" id="contact-submit">Send</button>
+                    <p class="contact-privacy">By sending, you agree we may use this message to update the site. See <a href="/privacy.html">Privacy</a>.</p>
+                </div>
+            </form>
+
+            <div id="contact-success" class="contact-success" hidden tabindex="-1">
+                <div class="contact-success__mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <h2>Got it</h2>
+                <p>Thanks! Consider it lit. A real person will read this, probably with a cigar in hand.</p>
+                <button type="button" class="contact-success__again" id="contact-again">Send another message</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="max-w-screen-xl mx-auto px-6 pb-8 text-center text-sm">
+            <p>&copy; Cigar Nexus · Interactive map of the premium cigar industry.</p>
+            <p class="mt-1"><a href="/">Return to Map</a> · <a href="/directory.html">Directory</a> · <a href="/events/">Events</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a class="x-link" href="https://x.com/cigarnexus" target="_blank" rel="me noopener noreferrer"><svg class="x-link__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@cigarnexus</span></a></p>
+            <p class="site-footer__legal"><a href="/privacy.html">Privacy</a> · <a href="/disclosures.html">Disclosures</a></p>
+        </div>
+    </footer>
+
+    <script src="/contact.js?v=1"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=cnTurnstileReady" async defer></script>
+</body>
+</html>

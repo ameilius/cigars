@@ -174,32 +174,10 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-const REPORT_CORRECTION_EMAIL = 'contact@cigarnexus.app';
-
-/** Pre-filled mailto for "Report a correction" on SEO node pages. */
+/** "Report a correction" on SEO node pages goes to the contact form, prefilled with this profile. */
 function buildReportCorrectionMailto(node) {
   const id = String(node.id || '');
-  const displayName = String(node.name || id || 'Unknown');
-  const subject = `Correction: ${displayName} (Cigar Nexus)`;
-  const body = [
-    'Hi Cigar Nexus team,',
-    '',
-    "I'd like to suggest a correction for this profile:",
-    '',
-    `Name: ${displayName}`,
-    `Node ID: ${id}`,
-    `Map: ${SITE}/?node=${id}`,
-    `Profile: ${SITE}/node/${id}/`,
-    '',
-    'What should be corrected?',
-    '',
-    '',
-    'Source / reference (optional):',
-    '',
-    '',
-    'Thanks!',
-  ].join('\n');
-  return `mailto:${REPORT_CORRECTION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `/contact.html?topic=correction&page=${encodeURIComponent(`/node/${id}/`)}`;
 }
 
 function stripHtml(html) {
@@ -924,6 +902,7 @@ function buildSitemap(nodes, { includeDirectory = false } = {}) {
   xml += `  <url>\n    <loc>${SITE}/about.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
   xml += `  <url>\n    <loc>${SITE}/privacy.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
   xml += `  <url>\n    <loc>${SITE}/disclosures.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
+  xml += `  <url>\n    <loc>${SITE}/contact.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.4</priority>\n  </url>\n`;
   EVENT_SITEMAP_PATHS.forEach((p, i) => {
     xml += `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${i === 0 ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${i === 0 ? '0.85' : '0.75'}</priority>\n  </url>\n`;
   });
@@ -941,7 +920,7 @@ function buildSitemap(nodes, { includeDirectory = false } = {}) {
 const EVENT_SITEMAP_PATHS = eventPages.eventSitemapPaths();
 
 function extraSitemapPages(includeDirectory) {
-  return (includeDirectory ? 6 : 5) + EVENT_SITEMAP_PATHS.length;
+  return (includeDirectory ? 7 : 6) + EVENT_SITEMAP_PATHS.length;
 }
 
 function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
@@ -978,6 +957,9 @@ function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
   }
   if (!xml.includes(`${SITE}/disclosures.html`)) {
     throw new Error('Sitemap missing disclosures.html');
+  }
+  if (!xml.includes(`${SITE}/contact.html`)) {
+    throw new Error('Sitemap missing contact.html');
   }
   if (!xml.includes(`${SITE}/llms.txt`)) {
     throw new Error('Sitemap missing llms.txt');
