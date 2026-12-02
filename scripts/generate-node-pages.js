@@ -18,6 +18,7 @@ const vm = require('vm');
 const { execSync } = require('child_process');
 const { readImageDimensions } = require('./read-image-dimensions');
 const eventPages = require('./generate-event-pages');
+const { versionAssets } = require('./version-assets');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cigarnexus.app';
@@ -1299,6 +1300,8 @@ function generateAllNodePages() {
   fs.writeFileSync(sitemapPath, sitemap, 'utf8');
   const extra = extraSitemapPages(ENABLE_PROFILE_DIRECTORY);
   console.log(`Updated sitemap.xml (${baseGraphData.nodes.length + extra} URLs, synced with data.js).`);
+
+  versionAssets();
 }
 
 try {
