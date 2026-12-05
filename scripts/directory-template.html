@@ -114,6 +114,10 @@
       .dir-item--family { --k: #13817b; } .dir-item--corporate { --k: #CEA661; } .dir-item--factory { --k: #b45309; }
       .dir-flag { flex: none; font-size: 14px; line-height: 1; }
       .dir-item.is-hidden, .dir-letter.is-hidden { display: none; }
+      @media (max-width: 899px) {
+        .dir-toolbar { position: static; }
+        .dir-section, .dir-letter { scroll-margin-top: 16px; }
+      }
       @media (max-width: 640px) {
         .dir-toolbar { margin: 0 -1.5rem 1rem; padding: 0.6rem 1rem 0.45rem; }
         .dir-filter, .dir-filter input { width: 100%; }

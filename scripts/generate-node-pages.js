@@ -114,7 +114,7 @@ const AFFILIATE_CLICK_URL = loadAffiliateClickUrl();
 const AFFILIATE_LINES = loadAffiliateLines();
 
 // Only emitted on pages that have product-line shop links, so other pages stay byte-identical.
-const PRODUCT_SHOP_CSS = `.product-chip--shop.inline-block { text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; } .product-chip--shop.inline-block:hover { border-color: #B8873E !important; box-shadow: 0 3px 10px rgba(90,58,30,.16); transform: translateY(-1px); } .product-chip__shop { margin-left: 5px; font-size: 11px; color: #13817b; font-weight: 700; } .product-chip-note { margin: 8px 0 0; font-size: 11.5px; color: #7A6A50; }`;
+const PRODUCT_SHOP_CSS = `.product-chip--shop.inline-block { text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; } .product-chip--shop.inline-block:hover { border-color: #B8873E !important; box-shadow: 0 3px 10px rgba(90,58,30,.16); transform: translateY(-1px); } .product-chip__shop { margin-left: 5px; font-size: 11px; color: #13817b; font-weight: 700; } .product-chip-note { margin: 8px 0 0; font-size: 12px; color: #7A6A50; }`;
 
 function productLineShopUrl(node, line) {
   const map = AFFILIATE_LINES[node.id];
@@ -728,7 +728,7 @@ function buildFindCigarsHtml(buildFamousSmokeBuyHtml) {
     <div class="node-affiliate-block space-y-2 max-w-sm">
       ${buildFamousSmokeBuyHtml()}
     </div>
-    <p class="text-[10px] text-[#3D5A55] mt-3">As an affiliate I may earn a commission from qualifying purchases.</p>
+    <p class="text-[12px] text-[#3D5A55] mt-3">As an affiliate I may earn a commission from qualifying purchases.</p>
   </section>`;
 }
 
