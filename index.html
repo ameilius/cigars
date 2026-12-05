@@ -49,9 +49,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="tailwind.css?v=c34d7be3e3">
+    <link rel="stylesheet" href="tailwind.css?v=918ff1d06e">
     <script src="https://d3js.org/d3.v7.min.js"></script>
-    <link rel="stylesheet" href="styles.css?v=f99758a712">
+    <link rel="stylesheet" href="styles.css?v=3df5fb4ee2">
 
     <!-- Data + descriptions, then main script -->
     <script src="data.js?v=cae0aa95fa"></script>
@@ -112,6 +112,7 @@
     </script>
 </head>
 <body class="text-[#1A3330]">
+    <a href="#main" class="skip-link">Skip to content</a>
     <!-- Header -->
     <header class="site-header">
         <div class="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -129,7 +130,7 @@
                 <input id="search" 
                        type="text" 
                        placeholder="Search..." 
-                       class="w-full px-4 py-2 pr-10 rounded-2xl bg-[#ECF4F2] text-[#1A3330] placeholder-[#6B8A84] focus:outline-none focus:ring-2 focus:ring-[#CEA661] shadow-inner text-sm transition-all">
+                       class="w-full px-4 py-2 pr-10 rounded-2xl bg-[#ECF4F2] text-[#1A3330] placeholder-[#5A726D] focus:outline-none focus:ring-2 focus:ring-[#CEA661] shadow-inner text-sm transition-all">
                 
                 <!-- Clear search button -->
                 <button id="search-clear"
@@ -160,6 +161,7 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
     <div class="max-w-screen-xl mx-auto px-6 pt-6 map-page">
 
         <div class="map-page-heading mb-4 sm:mb-5">
@@ -170,7 +172,7 @@
         
         <!-- Filters (moved above graph for prominence + mobile friendly) -->
         <div class="mb-3 sm:mb-4">
-            <div class="filter-kicker text-[10px] font-semibold tracking-[0.6px] text-[#6B8A84] mb-1.5 px-0.5">Filter the map</div>
+            <div class="filter-kicker text-[10px] font-semibold tracking-[0.6px] text-[#3D5A55] mb-1.5 px-0.5">Filter the map</div>
             <div class="flex flex-wrap gap-2" id="filter-chips">
                 <div class="filter-row" data-filter-group="kind">
                     <span class="filter-row__label">Kind</span>
@@ -309,7 +311,7 @@
                                     </svg>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <div class="text-[10px] font-semibold text-[#6B8A84]">First time here?</div>
+                                    <div class="text-[10px] font-semibold text-[#3D5A55]">First time here?</div>
                                     <div class="font-semibold text-[#1A3330] text-[15px] mt-0.5 tracking-tight">Explore the cigar world visually</div>
                                     <p class="mt-1.5 text-[13px] text-[#3D5A55] leading-relaxed">Each bubble is a brand, factory, or person. Tap to see who owns what and where it's made, or try a curated example below.</p>
                                     <button type="button"
@@ -321,7 +323,7 @@
                                 </div>
                                 <button type="button"
                                         data-map-action="dismissMobileWelcome" data-open-guide="false"
-                                        class="shrink-0 -mt-0.5 -mr-1 w-9 h-9 flex items-center justify-center text-[#6B8A84] hover:text-[#14817A] text-2xl leading-none rounded-xl hover:bg-white/50 transition-colors"
+                                        class="shrink-0 -mt-0.5 -mr-1 w-9 h-9 flex items-center justify-center text-[#3D5A55] hover:text-[#14817A] text-2xl leading-none rounded-xl hover:bg-white/50 transition-colors"
                                         aria-label="Dismiss welcome">
                                     ×
                                 </button>
@@ -346,7 +348,7 @@
                                 <div id="drawer-meta" class="mt-1.5 flex flex-wrap gap-1.5"></div>
                             </div>
 
-                            <button type="button" data-map-action="exitMapFocus" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close and show full map">×</button>
+                            <button type="button" data-map-action="exitMapFocus" class="text-[#3D5A55] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close and show full map">×</button>
                         </div>
                     </div>
                     
@@ -356,19 +358,19 @@
                         <div class="my-6 h-px bg-[#CFE0DC]"></div>
                         
                         <div class="mb-4">
-                            <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Connections</div>
+                            <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Connections</div>
                             <div id="drawer-connections" class="space-y-2"></div>
                         </div>
 
                         <div id="drawer-product-lines-wrap">
                             <div class="my-6 h-px bg-[#CFE0DC]"></div>
-                            <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Notable Cigars</div>
+                            <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Notable Cigars</div>
                             <div id="drawer-product-lines" class="flex flex-wrap gap-1.5"></div>
                         </div>
                         
                         <div id="drawer-buy-wrap">
                             <div class="my-6 h-px bg-[#CFE0DC]"></div>
-                            <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Find These Cigars</div>
+                            <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Find These Cigars</div>
                             <div class="space-y-2" id="drawer-buy"></div>
                             <p id="drawer-affiliate" class="drawer-affiliate-note">As an affiliate I may earn a commission from qualifying purchases.</p>
                         </div>
@@ -398,7 +400,7 @@
                         <div id="drawer-meta-mobile" class="mt-1 flex flex-wrap gap-1.5"></div>
                     </div>
 
-                    <button type="button" data-map-action="closeDrawer" class="text-[#6B8A84] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close details and keep map focused">×</button>
+                    <button type="button" data-map-action="closeDrawer" class="text-[#3D5A55] hover:text-[#14817A] text-3xl leading-none -mt-1 transition-colors self-start" aria-label="Close details and keep map focused">×</button>
                 </div>
                 <button id="focus-exit-drawer" type="button" class="focus-exit-drawer hidden" data-map-action="closeDrawer" aria-hidden="true">
                     Show on map
@@ -412,19 +414,19 @@
                 <div class="my-6 h-px bg-[#CFE0DC]"></div>
                 
                 <div class="mb-4">
-                    <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Connections</div>
+                    <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Connections</div>
                     <div id="drawer-connections-mobile" class="space-y-2"></div>
                 </div>
 
                 <div id="drawer-product-lines-wrap-mobile">
                     <div class="my-6 h-px bg-[#CFE0DC]"></div>
-                    <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Notable Cigars</div>
+                    <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Notable Cigars</div>
                     <div id="drawer-product-lines-mobile" class="flex flex-wrap gap-1.5"></div>
                 </div>
                 
                 <div id="drawer-buy-wrap-mobile">
                     <div class="my-6 h-px bg-[#CFE0DC]"></div>
-                    <div class="text-xs font-semibold text-[#6B8A84] mb-2.5">Find These Cigars</div>
+                    <div class="text-xs font-semibold text-[#3D5A55] mb-2.5">Find These Cigars</div>
                     <div class="space-y-2" id="drawer-buy-mobile"></div>
                     <p id="drawer-affiliate-mobile" class="drawer-affiliate-note">As an affiliate I may earn a commission from qualifying purchases.</p>
                 </div>
@@ -487,6 +489,7 @@
             <!-- PROFILE_DIRECTORY_END -->
 
     </div>
+    </main>
 
     <footer class="site-footer">
         <div class="max-w-screen-xl mx-auto px-6 pb-8 text-center text-sm">
@@ -522,7 +525,7 @@
                        autocorrect="off"
                        spellcheck="false"
                        placeholder="Search brands, people, factories…"
-                       class="w-full px-4 py-3.5 pr-11 rounded-2xl bg-white border border-[#CFE0DC] text-[#1A3330] placeholder-[#6B8A84] focus:outline-none focus:ring-2 focus:ring-[#CEA661] shadow-sm text-base">
+                       class="w-full px-4 py-3.5 pr-11 rounded-2xl bg-white border border-[#CFE0DC] text-[#1A3330] placeholder-[#5A726D] focus:outline-none focus:ring-2 focus:ring-[#CEA661] shadow-sm text-base">
                 <button id="search-mobile-clear"
                         type="button"
                         class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#14817A] hover:text-[#1A3330] text-2xl font-light leading-none rounded-full hover:bg-[#ECF4F2] transition-all hidden"
@@ -532,11 +535,11 @@
             </div>
         </div>
 
-        <div id="search-hint" class="px-6 text-sm text-[#6B8A84] leading-relaxed">
+        <div id="search-hint" class="px-6 text-sm text-[#3D5A55] leading-relaxed">
             Type to find brands, people, factories, and companies on the map.
         </div>
 
-        <div id="search-empty" class="hidden px-6 py-8 text-center text-sm text-[#6B8A84]">
+        <div id="search-empty" class="hidden px-6 py-8 text-center text-sm text-[#3D5A55]">
             No matches found. Try a different name or clear your filters.
         </div>
 
@@ -566,7 +569,7 @@
             </div>
 
             <p class="age-gate__remember">We'll remember your answer on this device.</p>
-            <p class="mt-6 text-[11px] text-[#6B8A84] leading-tight">
+            <p class="mt-6 text-[11px] text-[#3D5A55] leading-tight">
                 By entering this site, you confirm you are of legal age to view tobacco-related content in your jurisdiction.
             </p>
         </div>

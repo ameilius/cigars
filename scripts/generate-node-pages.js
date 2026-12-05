@@ -162,7 +162,7 @@ function buildWebsiteLinkHtml(node, nodeWebsites) {
     <a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#14817A] hover:text-[#CEA661] transition-colors" title="${escapeHtml(rawUrl)}">
       <span aria-hidden="true" class="text-[#CEA661]">↗</span>
       <span>${escapeHtml(label)}</span>
-      <span class="text-[#6B8A84] font-normal hidden sm:inline">· ${escapeHtml(host)}</span>
+      <span class="text-[#3D5A55] font-normal hidden sm:inline">· ${escapeHtml(host)}</span>
     </a>
   </p>`;
 }
@@ -514,7 +514,7 @@ function getNodeUrl(nodeId) {
 function buildConnectionsHtml(node, allNodes, allLinks) {
   const connections = getConnections(node.id, allNodes, allLinks);
   if (!connections.length) {
-    return '<p class="text-sm text-[#6B8A84] italic">No direct connections listed.</p>';
+    return '<p class="text-sm text-[#3D5A55] italic">No direct connections listed.</p>';
   }
 
   const byId = new Map(allNodes.map(n => [n.id, n]));
@@ -728,7 +728,7 @@ function buildFindCigarsHtml(buildFamousSmokeBuyHtml) {
     <div class="node-affiliate-block space-y-2 max-w-sm">
       ${buildFamousSmokeBuyHtml()}
     </div>
-    <p class="text-[10px] text-[#6B8A84] mt-3">As an affiliate I may earn a commission from qualifying purchases.</p>
+    <p class="text-[10px] text-[#3D5A55] mt-3">As an affiliate I may earn a commission from qualifying purchases.</p>
   </section>`;
 }
 
@@ -789,7 +789,7 @@ function buildLogoBoxHtml(node) {
 
 function buildBreadcrumbs(node) {
   const name = escapeHtml(node.name || node.id);
-  return `<nav aria-label="Breadcrumb" class="text-sm text-[#6B8A84] mb-6">
+  return `<nav aria-label="Breadcrumb" class="text-sm text-[#3D5A55] mb-6">
     <ol class="flex flex-wrap items-center gap-1.5">
       <li><a href="/" class="hover:text-[#14817A] transition-colors">Map</a></li>
       <li aria-hidden="true" class="text-[#CEA661] text-xs select-none">›</li>

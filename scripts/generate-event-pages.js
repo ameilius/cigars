@@ -367,9 +367,10 @@ ${groups[m].map(ev => card(ev, data, nodesById)).join('\n')}
 
   return head({ title, description, canonical, ogImage, ogAlt, ogType: 'website', jsonld, chrome })
     + `<body class="text-[#1A3330]" data-node-id="events" data-node-type="events">
+  <a href="#main" class="skip-link">Skip to content</a>
   ${chrome.header}
 
-  <main class="ev-page max-w-screen-xl mx-auto px-6 py-10 sm:py-12">
+  <main id="main" tabindex="-1" class="ev-page max-w-screen-xl mx-auto px-6 py-10 sm:py-12">
     <header class="directory-page__hero mb-8">
       <p class="profile-directory__kicker">Cigar Nexus</p>
       <h1 class="directory-page__title">Cigar festivals and events</h1>
@@ -499,10 +500,11 @@ ${g.editions.map(([y, d, n]) => `          <tr><td>${esc(y)}</td><td>${esc(d)}</
 
   return head({ title: g.title, description: g.metaDescription, canonical, ogImage, ogAlt, ogType: 'article', jsonld, chrome })
     + `<body class="text-[#1A3330]" data-node-id="event-${ev.slug}" data-node-type="event">
+  <a href="#main" class="skip-link">Skip to content</a>
   ${chrome.header}
 
-  <main class="node-page">
-    <nav aria-label="Breadcrumb" class="text-sm text-[#6B8A84] mb-6">
+  <main id="main" tabindex="-1" class="node-page">
+    <nav aria-label="Breadcrumb" class="text-sm text-[#3D5A55] mb-6">
       <ol class="flex flex-wrap items-center gap-1.5">
         <li><a href="/" class="hover:text-[#14817A] transition-colors">Map</a></li>
         <li aria-hidden="true" class="text-[#CEA661] text-xs select-none">›</li>
@@ -520,7 +522,7 @@ ${g.editions.map(([y, d, n]) => `          <tr><td>${esc(y)}</td><td>${esc(d)}</
             <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A3330]">${esc(ev.name)} ${esc(g.hero.year)}</h1>
             <p class="node-summary"><span class="node-summary__part"><span class="node-summary__label">When</span> ${g.when}</span><span class="node-summary__sep" aria-hidden="true">·</span><span class="node-summary__part"><span class="node-summary__label">Where</span> ${esc(g.where)}</span></p>
             <div class="node-meta-pills flex flex-wrap gap-1.5 mt-3">${pills}</div>
-            <p class="node-website-link mt-2.5 mb-0"><a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#14817A] hover:text-[#CEA661] transition-colors"><span aria-hidden="true" class="text-[#CEA661]">↗</span><span>Official site</span><span class="text-[#6B8A84] font-normal hidden sm:inline">· ${esc(host)}</span></a></p>
+            <p class="node-website-link mt-2.5 mb-0"><a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#14817A] hover:text-[#CEA661] transition-colors"><span aria-hidden="true" class="text-[#CEA661]">↗</span><span>Official site</span><span class="text-[#3D5A55] font-normal hidden sm:inline">· ${esc(host)}</span></a></p>
             <div class="node-profile-actions">
               <button type="button" class="drawer-share-btn" data-share-url="${canonical}" data-share-name="${esc(ev.name)}" data-share-title="${esc(g.title)}" aria-label="Share ${esc(ev.name)}">${SHARE}<span class="drawer-share-btn__label">Share</span></button>
               <a href="${esc(mailto)}" class="drawer-report-link" aria-label="Report a correction for ${esc(ev.name)}">${PEN}<span class="drawer-report-link__label">Report a correction</span></a>
@@ -538,7 +540,7 @@ ${g.body.map(p => `        <p>${esc(p)}</p>`).join('\n')}
       <div class="node-cta-row">
         <a href="/events/" class="node-cta-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#ECF4F2] bg-[#14817A] rounded-2xl hover:bg-[#0D5A55] transition-colors shadow-sm">← All cigar festivals</a>
         <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#14817A] border border-[#CFE0DC] rounded-2xl bg-white hover:border-[#CEA661] hover:bg-[#F8FBFA] transition-colors">Official site ↗</a>
-        <a href="/" class="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#6B8A84] hover:text-[#14817A] transition-colors">Explore the map →</a>
+        <a href="/" class="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#3D5A55] hover:text-[#14817A] transition-colors">Explore the map →</a>
         <span class="ev-verified">Verified ${esc(data.VERIFIED)}</span>
       </div>
     </article>
