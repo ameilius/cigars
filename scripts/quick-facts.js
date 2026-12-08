@@ -14,7 +14,7 @@
 const QUICK_FACTS_ALLOWLIST = new Set([
   // Brand and company pages with who owns / who makes / where made demand (Search Console)
   'rockypatel', 'rakeshpatel', 'diesel', 'gurkha', 'macanudo', 'davidoff',
-  'ashton', 'camacho', 'cao', 'mayflower', 'myfather', 'agingroom', 'drewestate',
+  'ashton', 'camacho', 'cao', 'partagas_nc', 'mayflower', 'myfather', 'agingroom', 'drewestate',
   // People pages
   'petejohnson', 'pepin', 'erikespinosa', 'nestorplasencia', 'carlitofuente'
 ]);
@@ -266,7 +266,7 @@ function personSentence(node, nodes, links) {
   } else if (clauses.length) {
     sentence += clauses.slice(0, 2).map(c => `; ${c.b.name} is made at ${placesPhrase([c.place])}`).join('');
   }
-  return `${sentence}.`;
+  return sentence.endsWith('.') ? sentence : `${sentence}.`;
 }
 
 // Brand and company pages: owner or seller, maker, founder, owned brands. Current edges only.
@@ -320,7 +320,7 @@ function brandSentence(node, nodes, links) {
     sentence += (order.length ? '; ' : ' ') + clauses.join('; ');
     if (!order.length) sentence = `${node.name}'s ${clauses[0].replace(/^its /, '')}`;
   }
-  return `${sentence}.`;
+  return sentence.endsWith('.') ? sentence : `${sentence}.`;
 }
 
 // One plain sentence under the H1, built only from current graph edges (see collectFacts).
