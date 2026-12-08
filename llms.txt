@@ -81,8 +81,8 @@ Use these as templates for URL shape and content density. Full list is in the si
 ## Optional / lower priority
 
 - Interactive map filters and search are client-side only.
-- Affiliate shop links on some pages are commercial; treat as sponsored, not as primary factual sources. See [Disclosures](https://cigarnexus.app/disclosures.html).
-- [Privacy](https://cigarnexus.app/privacy.html): analytics, age-check storage, affiliate pixel.
+- Editorial content is independent of advertising. See [Disclosures](https://cigarnexus.app/disclosures.html).
+- [Privacy](https://cigarnexus.app/privacy.html): analytics, age-check storage, advertising cookies.
 - Contact: https://cigarnexus.app/contact.html or contact@cigarnexus.app (corrections and collaboration welcome).
 
 ## Contact

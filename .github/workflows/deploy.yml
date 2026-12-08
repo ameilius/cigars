@@ -31,7 +31,7 @@ jobs:
           grep -q 'This node is not on the map' 404.html
           test -f privacy.html
           test -f disclosures.html
-          grep -q 'Famous Smoke Shop' disclosures.html
+          grep -q 'Advertising' disclosures.html
           grep -q 'local storage' privacy.html
 
       - name: Verify SEO page build (CI gate)
@@ -227,5 +227,5 @@ jobs:
           echo "$FOUR_BODY" | grep -q 'href="/node/padron/"'
           echo "Live 404 page OK"
           curl -fsS "https://cigarnexus.app/privacy.html" | grep -q 'local storage'
-          curl -fsS "https://cigarnexus.app/disclosures.html" | grep -q 'Famous Smoke Shop'
+          curl -fsS "https://cigarnexus.app/disclosures.html" | grep -q 'Advertising'
           echo "Live privacy and disclosures OK"

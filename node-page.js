@@ -93,10 +93,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
-    var rel = (a.getAttribute('rel') || '').split(/\s+/);
-    if (rel.indexOf('sponsored') !== -1) {
-      track('affiliate_click', { destination: 'famous_smoke_shop' });
-    } else if ((a.getAttribute('href') || '').indexOf('/?node=') === 0) {
+    if ((a.getAttribute('href') || '').indexOf('/?node=') === 0) {
       track('show_on_map', { node_type: document.body.getAttribute('data-node-type') || 'unknown' });
     }
   }, true);

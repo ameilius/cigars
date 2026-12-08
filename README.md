@@ -28,7 +28,6 @@ npm run build:site
 | `descriptions.js` | Short drawer copy (also SEO fallback) |
 | `content/expanded/*.js` | Long-form SEO body overrides |
 | `websites.js` | Official URLs for node pages |
-| `affiliates.js` | Shop CTA shared by map + generator |
 | `script.js` / `styles.css` | Map UI |
 | `scripts/generate-node-pages.js` | Builds `/node/*` + `sitemap.xml` |
 | `tailwind.css` | Built from `styles/tailwind-source.css` |

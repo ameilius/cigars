@@ -1590,30 +1590,6 @@ h1, h2, .font-display,
     overflow-x: hidden; /* prevent horizontal overflow from long text */
 }
 
-/* Affiliate disclosure footer */
-.affiliate-tracking-pixel {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.node-affiliate-block {
-    position: relative;
-}
-
-/* Disclosure sits in normal flow right under the buy links (never fixed or pinned) */
-.drawer-affiliate-note {
-    margin: 0.65rem 0 0;
-    font-size: 12px;
-    line-height: 1.4;
-    color: #3D5A55;
-    font-style: italic;
-    letter-spacing: 0.2px;
-    text-align: left;
-}
-
 /* Section headers inside drawer (Connections, Notable Cigars, Find These Cigars) */
 #drawer .text-xs.font-semibold.text-\[\#6B8A84\],
 #drawer-mobile .text-xs.font-semibold.text-\[\#6B8A84\] {
@@ -1750,27 +1726,6 @@ h1, h2, .font-display,
     background-color: #ECF4F2;
     border-color: #14817A;
     color: #14817A;
-}
-
-/* Buy / "Find These Cigars" action buttons */
-#drawer-buy a,
-#drawer-buy-mobile a {
-    transition: all 0.15s ease;
-    box-shadow: 0 2px 4px rgba(20, 129, 122, 0.25);
-    position: relative;
-    overflow: hidden;
-}
-
-#drawer-buy a:hover,
-#drawer-buy-mobile a:hover {
-    background-color: #0D5A55;
-    box-shadow: 0 3px 8px rgba(20, 129, 122, 0.35);
-    transform: translateY(-1px);
-}
-
-#drawer-buy a:active,
-#drawer-buy-mobile a:active {
-    transform: translateY(0);
 }
 
 /* ============================================
@@ -2501,9 +2456,6 @@ h1, h2, .font-display,
     margin-top: 0.95rem;
     margin-bottom: 0.95rem;
 }
-#drawer-mobile.drawer-panel--howto #drawer-affiliate-mobile {
-    display: none;
-}
 @media (max-width: 1023px) {
     .howto__lead { margin-bottom: 0.55rem; }
     .howto__key { margin-bottom: 0.5rem; }
@@ -3027,8 +2979,6 @@ p {
 @media (prefers-reduced-motion: reduce) {
     .intro-house:hover,
     .intro-house:focus-visible,
-    #drawer-buy a:hover,
-    #drawer-buy-mobile a:hover,
     .connection-grid .connection-card:hover,
     .related-chip.inline-flex:hover {
         transform: none;

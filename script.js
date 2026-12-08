@@ -1484,17 +1484,6 @@ function trackSheetOpen(node) {
   trackEvent('node_sheet_open', { node_id: node.id, node_type: node.type || 'unknown' });
 }
 
-document.addEventListener('click', (e) => {
-  const a = e.target && e.target.closest ? e.target.closest('a[rel~="sponsored"]') : null;
-  if (!a) return;
-  let dest = 'other';
-  try {
-    const host = new URL(a.href, window.location.href).hostname;
-    dest = /(^|\.)(jdoqocy|awltovhc|anrdoezrs|tkqlhce|dpbolvw|kqzyfj)\.com$/.test(host) ? 'famous_smoke_shop' : host;
-  } catch (err) {}
-  trackEvent('affiliate_click', { node_id: currentDrawerNode ? currentDrawerNode.id : '(none)', destination: dest });
-}, true);
-
 // Same path as picking a result in the mobile search overlay: select, focus camera, open the node sheet/drawer
 function heroPick(nodeId, method) {
   const picked = getNodeById(nodeId);
@@ -2259,13 +2248,9 @@ function showDrawer(node, options = {}) {
   // Reset intro sections without redeclaring variables that exist later in the function
   const _pw = document.getElementById('drawer-product-lines-wrap');
   if (_pw) _pw.style.display = '';
-  const _bw = document.getElementById('drawer-buy-wrap');
-  if (_bw) _bw.style.display = '';
 
   const _mpw = document.getElementById('drawer-product-lines-wrap-mobile');
   if (_mpw) _mpw.style.display = '';
-  const _mbw = document.getElementById('drawer-buy-wrap-mobile');
-  if (_mbw) _mbw.style.display = '';
 
   // Desktop drawer
   const drawer = document.getElementById('drawer');
@@ -2275,8 +2260,6 @@ function showDrawer(node, options = {}) {
   const connEl = document.getElementById('drawer-connections');
   const productLinesWrap = document.getElementById('drawer-product-lines-wrap');
   const productLinesEl = document.getElementById('drawer-product-lines');
-  const buyWrap = document.getElementById('drawer-buy-wrap');
-  const buyEl = document.getElementById('drawer-buy');
 
   // Mobile drawer
   const mDrawer = document.getElementById('drawer-mobile');
@@ -2286,8 +2269,6 @@ function showDrawer(node, options = {}) {
   const mConn = document.getElementById('drawer-connections-mobile');
   const mProductLinesWrap = document.getElementById('drawer-product-lines-wrap-mobile');
   const mProductLinesEl = document.getElementById('drawer-product-lines-mobile');
-  const mBuyWrap = document.getElementById('drawer-buy-wrap-mobile');
-  const mBuy = document.getElementById('drawer-buy-mobile');
 
   const name = node.name || node.id;
 
@@ -2366,13 +2347,6 @@ function showDrawer(node, options = {}) {
     ).join('');
   }
 
-  // Buy links: Famous Smoke Shop affiliate (plus any per-node overrides)
-  const famousSmokeHtml = typeof buildFamousSmokeBuyHtml === 'function' ? buildFamousSmokeBuyHtml() : '';
-  const extraBuyHtml = (node.buyLinks && node.buyLinks.length)
-    ? node.buyLinks.map(b => `<a href="${b.url}" target="_blank" rel="sponsored noopener" class="block text-xs px-3 py-1.5 rounded-xl bg-[#14817A] text-[#ECF4F2] hover:bg-[#0D5A55]">${b.label || 'Shop now'}</a>`).join('')
-    : '';
-  const buyHTML = famousSmokeHtml + extraBuyHtml;
-
   if (!isMobile && drawer) {
     titleEl.textContent = name;
     metaEl.innerHTML = metaHTML;
@@ -2385,8 +2359,6 @@ function showDrawer(node, options = {}) {
     if (productLinesEl) productLinesEl.innerHTML = productLinesHTML;
     if (productLinesWrap) productLinesWrap.style.display = hasProductLines ? 'block' : 'none';
 
-    buyEl.innerHTML = buyHTML;
-    buyWrap.style.display = (node.buyLinks && node.buyLinks.length) ? 'block' : 'block';
     drawer.classList.remove('hidden', 'drawer-panel--guide');
     drawer.style.display = 'flex';
     pulseDrawerOpen(drawer);
@@ -2409,8 +2381,6 @@ function showDrawer(node, options = {}) {
     if (mProductLinesEl) mProductLinesEl.innerHTML = productLinesHTML;
     if (mProductLinesWrap) mProductLinesWrap.style.display = hasProductLines ? 'block' : 'none';
 
-    mBuy.innerHTML = buyHTML;
-    mBuyWrap.style.display = 'block';
     mDrawer.classList.remove('hidden');
     mDrawer.style.display = 'flex';
     resetMobileSheetDragStyles(mDrawer);
@@ -2870,7 +2840,6 @@ function showDesktopHowTo() {
   const connEl = document.getElementById('drawer-connections');
   const connLabel = findConnectionsLabel(connEl);
   const productWrap = document.getElementById('drawer-product-lines-wrap');
-  const buyWrap = document.getElementById('drawer-buy-wrap');
 
   if (!titleEl || !descEl) return;
 
@@ -2889,7 +2858,6 @@ function showDesktopHowTo() {
   if (deskLink) deskLink.innerHTML = '';
 
   if (productWrap) productWrap.style.display = 'none';
-  if (buyWrap) buyWrap.style.display = 'none';
 
   drawer.style.display = 'flex';
   drawer.classList.remove('hidden');
@@ -2935,7 +2903,6 @@ function showMobileHowTo() {
   const mConn = document.getElementById('drawer-connections-mobile');
   const connLabel = findConnectionsLabel(mConn);
   const mProductWrap = document.getElementById('drawer-product-lines-wrap-mobile');
-  const mBuyWrap = document.getElementById('drawer-buy-wrap-mobile');
 
   if (!mTitle || !mDesc) return;
 
@@ -2958,7 +2925,6 @@ function showMobileHowTo() {
   }
 
   if (mProductWrap) mProductWrap.style.display = 'none';
-  if (mBuyWrap) mBuyWrap.style.display = 'none';
 
   mDrawer.classList.add('drawer-panel--howto');
   mDrawer.style.display = 'flex';
