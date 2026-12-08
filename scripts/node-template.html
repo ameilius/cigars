@@ -391,6 +391,22 @@
         .node-festivals a { color: #14817A; font-weight: 600; text-decoration: none; }
         .node-festivals a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
         .node-festivals__sep { margin: 0 .4rem; color: #CEA661; }
+     /* Porsche design system pass (Dec 2026): tokens from styles.css :root */
+     /* 2. Type scale: node section headings go from 0.8rem to the 17 to 19px step */
+     .node-section-heading, .node-section-label { font-size: var(--cn-fs-lg, 1.0625rem); line-height: 1.3; }
+     /* 4. Corner radii: controls 12px, cards 16px */
+     .connection-grid .connection-card,
+     .connection-card__link::after,
+     .related-chip.inline-flex,
+     .ev-att .related-chip.inline-flex { border-radius: var(--cn-radius-control, 12px) !important; }
+     .find-card { border-radius: var(--cn-radius-card, 16px); }
+     /* 5. Motion: no hover lift when the user prefers reduced motion */
+     @media (prefers-reduced-motion: reduce) {
+        .connection-grid .connection-card,
+        .related-chip.inline-flex { transition: none; }
+        .connection-grid .connection-card:hover,
+        .related-chip.inline-flex:hover { transform: none; }
+     }
     </style>
 </head>
 <body class="text-[#1A3330]" data-node-id="{{ID}}" data-node-type="{{NODE_TYPE}}">

@@ -25,6 +25,31 @@
     --cn-node-family: #13817b;
     --cn-node-corporate: #CEA661;
     --cn-node-factory: #b45309;
+
+    /* Porsche design system pass (Dec 2026): shared tokens.
+       1. Contrast: one muted text color that passes 4.5:1 on white, #ECF4F2 and #D4DFDB. */
+    --cn-text-subtle: var(--cn-text-muted);
+
+    /* 2. Type scale (rem). Body copy and display titles keep their sizes; small labels use the first three steps. */
+    --cn-fs-2xs: 0.75rem;    /* 12px */
+    --cn-fs-xs: 0.8125rem;   /* 13px */
+    --cn-fs-sm: 0.875rem;    /* 14px */
+    --cn-fs-md: 1rem;        /* 16px */
+    --cn-fs-lg: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem); /* 17 to 19px: section headings */
+    --cn-fs-xl: clamp(1.25rem, 0.5vw + 1.15rem, 1.5rem);   /* 20 to 24px */
+    --cn-fs-2xl: clamp(1.5rem, 1vw + 1.3rem, 2rem);        /* 24 to 32px */
+
+    /* 3. Focus ring: teal on light surfaces, gold inside the dark header. */
+    --cn-focus: var(--cn-teal);
+    --cn-focus-on-dark: var(--cn-gold);
+
+    /* 4. Corner radii: controls and chips 12px, cards and panels 16px. Pills (999px), circles and 2px accent bars stay as they are. */
+    --cn-radius-control: 12px;
+    --cn-radius-card: 16px;
+
+    /* 5. Motion: one short duration for hover and state changes. */
+    --cn-dur: 0.2s;
+    --cn-ease: ease;
 }
 
 .site-logo {
@@ -2923,3 +2948,94 @@ p {
 
 /* Primary CTA: white on teal for contrast (overrides the text-[#ECF4F2] utility) */
 .node-cta-primary { color: #fff; }
+
+/* ==========================================================================
+   Porsche design system pass (Dec 2026). Tokens live in the :root block at the top.
+   ========================================================================== */
+
+/* 1. Contrast: #6B8A84 text (3.75:1 on white) moves to --cn-text-subtle (#5A726D, 5.17:1 on white). */
+.filter-status,
+.graph-legend__title,
+.graph-legend__links-heading,
+.graph-legend__links-toggle,
+.graph-legend__note,
+.drag-hint__dismiss {
+    color: var(--cn-text-subtle);
+}
+/* Tailwind utility text-[#6B8A84] used by drawer text that script.js builds */
+.text-\[\#6B8A84\] { color: var(--cn-text-subtle); }
+
+/* 3. Focus ring: one visible ring for keyboard users on every interactive element. */
+:where(a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible:focus-visible {
+    outline: 2px solid var(--cn-focus);
+    outline-offset: 2px;
+}
+/* Dark header: gold ring (#CEA661 on #111 is 5.9:1) */
+.site-header :where(a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible:focus-visible {
+    outline: 2px solid var(--cn-focus-on-dark);
+    outline-offset: 2px;
+}
+/* These rules used to switch the ring off on keyboard focus */
+.site-header .x-link:focus-visible,
+.graph-legend__expand-toggle:focus-visible,
+.graph-legend__links-toggle:focus-visible,
+.search-result-item:focus-visible,
+.intro-house:focus-visible {
+    outline: 2px solid var(--cn-focus);
+    outline-offset: 2px;
+}
+.site-header .x-link:focus-visible { outline-color: var(--cn-focus-on-dark); }
+/* Keep the rings that sit on gold or dark green surfaces readable */
+.skip-link:focus-visible:focus-visible { outline: 2px solid #fff; }
+.map-hero :where(a[href], button, input):focus-visible:focus-visible { outline-color: var(--cn-focus-on-dark); }
+.drawer-report-link:focus-visible { outline-color: var(--cn-focus); }
+/* Connection cards draw their own ring on the whole card (:focus-within) */
+.connection-card__link:focus-visible { outline: none; }
+
+/* 4. Corner radii: controls 12px, cards 16px */
+.skip-link,
+.site-header .x-link,
+.drawer-share-btn,
+.drawer-report-link,
+.graph-control-btn,
+.graph-legend__expand-toggle,
+.focus-exit-drawer:not(.hidden),
+.search-result-item,
+.intro-house,
+.howto__step,
+.map-hero__input,
+.map-hero__opt,
+.map-hero__bar-clear {
+    border-radius: var(--cn-radius-control);
+}
+.graph-legend,
+.graph-legend--overlay.graph-legend--expanded,
+.graph-legend--flow.legend-collapsible.legend-open,
+.profile-directory__group {
+    border-radius: var(--cn-radius-card);
+}
+
+/* 5. Motion: short state changes share one duration; hover lifts stop for reduced motion */
+.filter-chip,
+.drawer-share-btn,
+.graph-control-btn,
+.graph-legend__expand-toggle,
+.search-result-item,
+.intro-house {
+    transition-duration: var(--cn-dur);
+}
+@media (prefers-reduced-motion: reduce) {
+    .intro-house:hover,
+    .intro-house:focus-visible,
+    #drawer-buy a:hover,
+    #drawer-buy-mobile a:hover,
+    .connection-grid .connection-card:hover,
+    .related-chip.inline-flex:hover {
+        transform: none;
+    }
+    .connection-grid .connection-card,
+    .related-chip.inline-flex,
+    .ev-chev {
+        transition: none;
+    }
+}

@@ -124,3 +124,24 @@ main.ev-page { width: 100%; max-width: 1120px; margin-left: auto; margin-right: 
   .ev-next .ev-next__acts { margin-left: 0; }
   .ev-table2 { font-size: 14px; }
 }
+
+/* Porsche design system pass (Dec 2026): tokens from styles.css :root */
+/* 1. Contrast: verified label and small uppercase labels (#6B8A84 was 3.75:1 on white) */
+.ev-verified { color: var(--cn-text-subtle, #5A726D); }
+.ev-facts dt { color: var(--cn-text-subtle, #5A726D); }
+.ev-table2 th { color: var(--cn-text-subtle, #5A726D); }
+/* 4. Corner radii */
+.ev-date,
+.ev-cta,
+.ev-guide,
+.ev-sched li { border-radius: var(--cn-radius-control, 12px); }
+.ev-card,
+.ev-next,
+.ev-foot,
+.ev-hero-date { border-radius: var(--cn-radius-card, 16px); }
+.ev-card > summary:focus-visible { border-radius: var(--cn-radius-control, 12px); }
+/* 5. Motion */
+.ev-card { transition-duration: var(--cn-dur, 0.2s); }
+@media (prefers-reduced-motion: reduce) {
+    .ev-card, .ev-chev { transition: none; }
+}

@@ -155,3 +155,6 @@ main.contact-page { width: 100%; max-width: 720px; margin: 0 auto; box-sizing: b
   cursor: pointer;
 }
 .contact-success__again:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Porsche design system pass (Dec 2026): tokens from styles.css :root */
+.contact-label { color: var(--cn-text-subtle, #5A726D); }
