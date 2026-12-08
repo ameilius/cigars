@@ -321,6 +321,9 @@
      .node-summary__link--factory { --lk: #b45309; } .node-summary__link--corporate { --lk: #CEA661; } .node-summary__link--family { --lk: #13817b; }
      .node-summary__more { font-size: 13px; color: #3D5A55; }
      .node-summary__part b { white-space: nowrap; }
+
+     /* One-sentence answer under the H1 (allowlisted pages only) */
+     .answer-line { margin: .6rem 0 0; font-size: var(--cn-fs-md, 1rem); line-height: 1.5; color: #1A3330; max-width: 46rem; }
      @media (max-width: 640px) { .node-summary { justify-content: center; font-size: 14px; } }
 
      /* Readability: larger, darker body copy; heavier section headings; legible tagline */
@@ -426,7 +429,7 @@
           <div class="node-hero__logo" id="node-logo-slot">{{LOGO_BOX}}</div>
           <div class="node-hero__identity">
             <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A3330]">{{NAME}}</h1>
-            {{HEADER_SUMMARY}}
+            {{ANSWER_LINE}}{{HEADER_SUMMARY}}
             <div class="node-meta-pills flex flex-wrap gap-1.5 mt-3">{{META_PILLS}}</div>
             {{WEBSITE_LINK}}
             {{FESTIVALS}}

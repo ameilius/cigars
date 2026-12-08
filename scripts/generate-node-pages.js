@@ -46,6 +46,8 @@ function readUtf8(filePath) {
   return fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
 }
 
+const quickFacts = require('./quick-facts.js');
+
 function loadGraphData() {
   const code = readUtf8(path.join(ROOT, 'data.js'));
   const sandbox = {};
@@ -282,11 +284,15 @@ function resolveDescription(node, connections, drawerDescriptions, expandedOverr
 // -----------------------------
 // Node header summary ("who makes it" line) + kind accent
 // -----------------------------
-const HEADER_EXCLUDE = /historical|early|former|some production|before/i;
+// Skip historical, planned, and date-ranged edges. NOT_CURRENT is shared with the answer line.
+const HEADER_EXCLUDE = new RegExp(`historical|early|former|some production|before|${quickFacts.NOT_CURRENT.source}`, 'i');
 const MADE_AT_OUT = /manufactured at|contract manufactured|associated factory|manufactured by|production at|produced at|rolled at|made at|contract production|operates own factory|manufactures at/i;
 const MADE_AT_IN = /^manufactures( \(|$)|^contract production|^produces|^rolls/i;
-const OWNED_OUT = /^owned by|^brand of|^sold by|^operated by/i;
-const OWNED_IN = /^owns|^operates|^sells/i;
+// A "sold by" / "sells" edge is a seller, not an owner. It gets its own "Sold by" / "Sells" label.
+const OWNED_OUT = /^owned by|^brand of|^operated by/i;
+const OWNED_IN = /^owns|^operates/i;
+const SOLD_OUT = /^sold by/i;
+const SOLD_IN = /^sells/i;
 const FOUNDED_OUT = /^founded by|^co-founded by|^created by/i;
 const FOUNDED_IN = /^founded( \/|$)|^co-founded$|^created$/i;
 
@@ -327,7 +333,9 @@ function buildHeaderFacts(node, allNodes, allLinks) {
     add('Operated by', pick(/^operated by|^owned by/i, /^operates|^owns/i, notFactory), 2);
   } else if (node.type === 'brand') {
     add('Made at', pick(MADE_AT_OUT, MADE_AT_IN), 2);
-    add('Owned by', pick(OWNED_OUT, OWNED_IN, notFactory), 2);
+    const owners = pick(OWNED_OUT, OWNED_IN, notFactory);
+    add('Owned by', owners, 2);
+    if (!owners.length) add('Sold by', pick(SOLD_OUT, SOLD_IN, notFactory), 2);
     if (facts.length < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN, o => o.type === 'person'), 2);
   } else if (node.type === 'person') {
     add('Founded', pick(/^founded( \/|$)|^co-founded$|^created$/i, FOUNDED_OUT), 3);
@@ -335,7 +343,9 @@ function buildHeaderFacts(node, allNodes, allLinks) {
     if (facts.length < 2) add('Makes', pick(/^manufactures|^contract production|^produces/i, MADE_AT_OUT, o => o.type === 'brand' || o.type === 'company'), 3);
   } else {
     add('Made at', pick(MADE_AT_OUT, MADE_AT_IN), 3);
-    add('Owns', pick(/^owns|^operates|^sells/i, OWNED_OUT, isBrand), 3);
+    const owned = pick(/^owns|^operates/i, OWNED_OUT, isBrand);
+    add('Owns', owned, 3);
+    add('Sells', pick(/^sells/i, SOLD_OUT, isBrand).filter(id => !owned.includes(id)), 3);
     if (facts.length < 2) add('Operates', pick(/^operates(?! own factory)/i, /^operated by/i, isFactory), 2);
     if (facts.length < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN), 2);
   }
@@ -1165,6 +1175,7 @@ function generateAllNodePages() {
       .replace(/\{\{OG_DESCRIPTION\}\}/g, escapeHtml(shareDesc))
       .replace(/\{\{DESCRIPTION_HTML\}\}/g, descHtml)
       .replace(/\{\{META_PILLS\}\}/g, buildMetaPills(node))
+      .replace(/\{\{ANSWER_LINE\}\}/g, quickFacts.buildAnswerLine(node, baseGraphData.nodes, allLinks))
       .replace(/\{\{HEADER_SUMMARY\}\}/g, buildHeaderSummary(node, baseGraphData.nodes, allLinks))
       .replace(/\{\{NODE_KIND\}\}/g, nodeKind(node))
       .replace(/\{\{WEBSITE_LINK\}\}/g, buildWebsiteLinkHtml(node, nodeWebsites))
