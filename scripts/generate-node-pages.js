@@ -1268,6 +1268,7 @@ function generateAllNodePages() {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-6907935392505946">
   <meta http-equiv="refresh" content="0;url=${target}">
   <link rel="canonical" href="${target}">
   <title>Moved - Cigar Nexus</title>

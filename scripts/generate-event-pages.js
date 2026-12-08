@@ -182,6 +182,7 @@ function head({ title, description, canonical, ogImage, ogAlt, ogType, jsonld, c
     <meta name="description" content="${esc(description)}">
     <meta name="theme-color" content="#CEA661">
     <meta name="author" content="Cigar Nexus">
+    <meta name="google-adsense-account" content="ca-pub-6907935392505946">
 
     <meta property="og:type" content="${ogType}">
     <meta property="og:url" content="${canonical}">
