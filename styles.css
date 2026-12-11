@@ -318,6 +318,23 @@ h1, h2, .font-display,
     min-width: 0;
     gap: 0.1rem;
 }
+/* Header social pair (X + Instagram): icon-only buttons right after the logo */
+.site-social {
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    flex: 0 0 auto;
+}
+/* Instagram mark is stroked, X mark is filled: same box, same color */
+.ig-link .x-link__mark {
+    overflow: visible;
+}
+/* Too narrow for the nav plus two icons: the footer carries both links */
+@media (max-width: 374px) {
+    .site-header .site-social {
+        display: none;
+    }
+}
 @media (min-width: 1024px) {
     .site-header .x-link {
         padding: 0.35rem 0.7rem;
