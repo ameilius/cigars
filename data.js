@@ -5,7 +5,7 @@
 var baseGraphData = {
             nodes: [
                 { id: "myfather", name: "My Father", type: "brand", group: "family", country: "nicaragua", productLines: ["My Father", "My Father Connecticut", "The Judge", "Le Bijou 1922", "Flor de las Antillas", "La Opulencia"], logo: "logos/myfather.png" },
-                { id: "pepin", name: "Pepín García", type: "person", group: "family", country: "nicaragua", photo: "logos/pepingarcia.jpg" },
+                { id: "pepin", name: "Pepín García", type: "person", group: "family", country: "nicaragua", photo: "logos/pepingarcia.jpg", seoTitle: "Pepín García: Founder of My Father Cigars | Cigar Nexus", seoDescription: "Meet José \"Pepín\" García, the Cuban-born cigar maker behind My Father Cigars in Estelí. See his family, factory, Tatuaje and L'Atelier on the map." },
                 { id: "jaimegarcia", name: "Jaime García", type: "person", group: "family", country: "nicaragua", photo: "logos/jaimegarcia.png" },
                 { id: "tatuaje", name: "Tatuaje", type: "brand", group: "family", country: "nicaragua", productLines: ["Brown Label", "Black Label", "Havana VI", "Reserva", "Fausto", "Cojonú", "Monster Series", "La Vérité"], logo: "logos/tatuaje.png" },
                 { id: "espinosa", name: "Espinosa Premium Cigars", type: "company", group: "family", country: "usa", productLines: ["601", "Murciélago", "Laranja Reserva", "Espinosa Habano", "Crema", "Knuckle Sandwich", "Warhead", "Las 6 Provincias"], logo: "logos/espinosa.png" },

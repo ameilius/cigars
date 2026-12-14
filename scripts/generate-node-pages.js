@@ -1139,11 +1139,16 @@ function generateAllNodePages() {
     if (expandedOverrides[node.id]) overrideCount++;
     else autoCount++;
 
-    const plainDesc = META_PINS[node.id] || buildMetaDescription(descHtml);
+    // Optional per-node SEO overrides (node.seoTitle / node.seoDescription in data.js).
+    // Without them the page keeps the default title and description behavior.
+    const seoTitle = (node.seoTitle && String(node.seoTitle).trim()) || `${node.name} | Cigar Nexus: Premium Cigar Industry Map`;
+    const seoMetaTitle = (node.seoTitle && String(node.seoTitle).trim()) || `${node.name} | Cigar Nexus`;
+    const seoDescOverride = (node.seoDescription && String(node.seoDescription).trim()) || '';
+    const plainDesc = seoDescOverride || META_PINS[node.id] || buildMetaDescription(descHtml);
     const canonical = `${SITE}/node/${node.id}/`;
     const mapUrl = `/?node=${node.id}`;
     const facts = buildHeaderFacts(node, baseGraphData.nodes, allLinks);
-    const shareDesc = buildShareDescription(node, descHtml, facts, nodesById);
+    const shareDesc = seoDescOverride || buildShareDescription(node, descHtml, facts, nodesById);
     const card = OG_CARDS && OG_CARDS[node.id];
     let socialImage, ogDimensions, ogImageAlt, twitterCard;
     if (card) {
@@ -1165,13 +1170,15 @@ function generateAllNodePages() {
       .replace(/\{\{ID\}\}/g, node.id)
       .replace(/\{\{NODE_TYPE\}\}/g, escapeHtml(node.type || 'unknown'))
       .replace(/\{\{CANONICAL\}\}/g, canonical)
+      .replace(/\{\{SEO_TITLE\}\}/g, escapeHtml(seoTitle))
+      .replace(/\{\{SEO_META_TITLE\}\}/g, escapeHtml(seoMetaTitle))
       .replace(/\{\{META_DESCRIPTION\}\}/g, escapeHtml(plainDesc))
       .replace(/\{\{OG_IMAGE\}\}/g, escapeHtml(socialImage.url))
       .replace(/\{\{OG_IMAGE_WIDTH\}\}/g, String(ogDimensions.width))
       .replace(/\{\{OG_IMAGE_HEIGHT\}\}/g, String(ogDimensions.height))
       .replace(/\{\{OG_IMAGE_ALT\}\}/g, escapeHtml(ogImageAlt))
       .replace(/\{\{TWITTER_CARD\}\}/g, twitterCard)
-      .replace(/\{\{OG_TITLE\}\}/g, escapeHtml(node.name || node.id))
+      .replace(/\{\{OG_TITLE\}\}/g, escapeHtml((node.seoTitle && String(node.seoTitle).trim()) || node.name || node.id))
       .replace(/\{\{OG_DESCRIPTION\}\}/g, escapeHtml(shareDesc))
       .replace(/\{\{DESCRIPTION_HTML\}\}/g, descHtml)
       .replace(/\{\{META_PILLS\}\}/g, buildMetaPills(node))
