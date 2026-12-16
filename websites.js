@@ -137,6 +137,7 @@ var nodeWebsites = {
   plasenciahonduras: { website: "https://plasenciacigars.com", websiteLabel: "Plasencia Cigars" },
   stgesteli: { website: "https://www.st-group.com", websiteLabel: "Scandinavian Tobacco Group" },
   stgdanli: { website: "https://www.st-group.com", websiteLabel: "Scandinavian Tobacco Group" },
+  generalcigardominicana: { website: "https://www.st-group.com", websiteLabel: "Scandinavian Tobacco Group" },
   raicescubanas: { website: "https://raicescubanas.com", websiteLabel: "Raíces Cubanas" },
   laaurorafactory: { website: "https://www.laaurora.com.do", websiteLabel: "La Aurora" },
   elreyhabanos: { website: "https://myfathercigars.com", websiteLabel: "My Father Cigars (historic Miami origin)" },

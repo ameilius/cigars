@@ -304,6 +304,58 @@ function nodeKind(n) {
   return 'other';
 }
 
+// Line scope of a production edge, or '' when the edge covers the whole brand.
+// "Circle of Life produced at" -> "Circle of Life"; "manufactures (Decadas, 2021)" -> "Decadas (2021)";
+// "produced at (Corto, Futuro)" -> "Corto, Futuro"; "produced at (Miami)" or "(since 2024)" -> ''.
+const SCOPE_NOT_LINE = /^(since|from|own factory|hatsa|miami|dunbarton|plasencia|cigar coop)\b|\d{4}\s*[\u2013\u2014-]|^\d{4}$|^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/i;
+function productionScope(rel) {
+  const t = String(rel || '').trim();
+  let m = t.match(/^(.+?)\s+(?:produced|made) at\b/i);
+  if (m) {
+    const pre = m[1].trim();
+    if (/^(many lines|some|partly|core.*|.*\bproduction|long-term.*|primary.*|frequent.*)$/i.test(pre)) return '';
+    return pre;
+  }
+  m = t.match(/^(?:produced|produces)\s+(?!at\b|with\b)(.+)$/i);
+  if (m) return m[1].trim();
+  m = t.match(/^(?:produced at|manufactured at|manufactures|made at)\s*\((.+)\)$/i);
+  if (m) {
+    const inner = m[1].trim();
+    if (SCOPE_NOT_LINE.test(inner)) return '';
+    return inner.replace(/^(.+),\s*(\d{4})$/, '$1 ($2)');
+  }
+  return '';
+}
+
+// For each other node linked to `node` by a current production edge, decide whether the
+// relationship is line-scoped. Returns Map otherId -> scope ('' = whole brand).
+function productionScopes(node, allLinks, ids) {
+  const scopes = new Map();
+  const factorySide = node.type === 'factory';
+  ids.forEach(o => {
+    const edges = allLinks.filter(l => {
+      const rel = String(l.type || '');
+      if (HEADER_EXCLUDE.test(rel)) return false;
+      return (l.source === node.id && l.target === o) || (l.target === node.id && l.source === o);
+    });
+    // Prefer the edge written from the brand's side ("X produced at"); fall back to the factory side.
+    const isBrandSide = l => factorySide ? l.source === o : l.source === node.id;
+    // A bare reverse "manufactures" often mirrors a line-specific forward edge, so the
+    // brand-side edge decides when there is one; otherwise the factory-side edge does.
+    const decisive = edges.filter(isBrandSide);
+    const use = (decisive.length ? decisive : edges).filter(l => !/^manufactures for$/i.test(String(l.type).trim()));
+    let scope = '';
+    let generic = !use.length;
+    for (const l of use) {
+      const sc = productionScope(l.type);
+      if (!sc) { generic = true; break; }
+      if (!scope) scope = sc;
+    }
+    scopes.set(o, generic ? '' : scope);
+  });
+  return scopes;
+}
+
 function buildHeaderFacts(node, allNodes, allLinks) {
   const byId = new Map(allNodes.map(n => [n.id, n]));
   const pick = (outRe, inRe, filter) => {
@@ -325,29 +377,54 @@ function buildHeaderFacts(node, allNodes, allLinks) {
   const notFactory = o => o.type !== 'factory';
   const isBrand = o => o.type === 'brand';
   const facts = [];
+  // Count split "<line> made at" parts as one group so adding them does not drop later facts.
+  const factGroups = () => {
+    const scoped = facts.filter(f => f.scoped).length;
+    return facts.length - scoped + (scoped ? 1 : 0);
+  };
   const add = (label, ids, max) => { if (ids.length) facts.push({ label, ids, max }); };
+  // Whole-brand factories stay under "Made at"; line-only factories get their own
+  // "<line> made at <factory>" part, in the original order.
+  const addMadeAt = (ids, max) => {
+    const sc = productionScopes(node, allLinks, ids);
+    let run = [];
+    const flush = () => { if (run.length) add('Made at', run, max); run = []; };
+    ids.forEach(o => {
+      const scope = sc.get(o);
+      if (!scope) { run.push(o); return; }
+      flush();
+      facts.push({ label: `${scope} made at`, ids: [o], max: 1, scoped: true });
+    });
+    flush();
+  };
 
   if (node.type === 'factory') {
     const brands = pick(/^manufactures|^contract production|^produces/i, new RegExp(MADE_AT_OUT.source + '|originated at', 'i'), o => o.type === 'brand' || o.type === 'company');
-    if (brands.length) facts.push({ label: `Makes ${brands.length} brand${brands.length === 1 ? '' : 's'}`, ids: brands, max: 3, makes: true });
+    if (brands.length) {
+      // Line-only clients read "Partagas (Non-Cuban): Decadas (2021)" so the factory is not shown as making the whole brand.
+      const sc = productionScopes(node, allLinks, brands);
+      const suffixes = {};
+      brands.forEach(b => { if (sc.get(b)) suffixes[b] = `: ${sc.get(b)}`; });
+      facts.push({ label: `Makes ${brands.length} brand${brands.length === 1 ? '' : 's'}`, ids: brands, max: 3, makes: true, suffixes });
+    }
     add('Operated by', pick(/^operated by|^owned by/i, /^operates|^owns/i, notFactory), 2);
   } else if (node.type === 'brand') {
-    add('Made at', pick(MADE_AT_OUT, MADE_AT_IN), 2);
+    addMadeAt(pick(MADE_AT_OUT, MADE_AT_IN), 2);
     const owners = pick(OWNED_OUT, OWNED_IN, notFactory);
     add('Owned by', owners, 2);
     if (!owners.length) add('Sold by', pick(SOLD_OUT, SOLD_IN, notFactory), 2);
-    if (facts.length < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN, o => o.type === 'person'), 2);
+    if (factGroups() < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN, o => o.type === 'person'), 2);
   } else if (node.type === 'person') {
     add('Founded', pick(/^founded( \/|$)|^co-founded$|^created$/i, FOUNDED_OUT), 3);
     add('Owns', pick(/^owns/i, /^owned by/i), 2);
-    if (facts.length < 2) add('Makes', pick(/^manufactures|^contract production|^produces/i, MADE_AT_OUT, o => o.type === 'brand' || o.type === 'company'), 3);
+    if (factGroups() < 2) add('Makes', pick(/^manufactures|^contract production|^produces/i, MADE_AT_OUT, o => o.type === 'brand' || o.type === 'company'), 3);
   } else {
-    add('Made at', pick(MADE_AT_OUT, MADE_AT_IN), 3);
+    addMadeAt(pick(MADE_AT_OUT, MADE_AT_IN), 3);
     const owned = pick(/^owns|^operates/i, OWNED_OUT, isBrand);
     add('Owns', owned, 3);
     add('Sells', pick(/^sells/i, SOLD_OUT, isBrand).filter(id => !owned.includes(id)), 3);
-    if (facts.length < 2) add('Operates', pick(/^operates(?! own factory)/i, /^operated by/i, isFactory), 2);
-    if (facts.length < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN), 2);
+    if (factGroups() < 2) add('Operates', pick(/^operates(?! own factory)/i, /^operated by/i, isFactory), 2);
+    if (factGroups() < 2) add('Founded by', pick(FOUNDED_OUT, FOUNDED_IN), 2);
   }
   return facts;
 }
@@ -358,12 +435,12 @@ function buildHeaderSummary(node, allNodes, allLinks) {
     const o = byId.get(id);
     return `<a href="${getNodeUrl(id)}" class="node-summary__link node-summary__link--${nodeKind(o)}">${escapeHtml(o.name)}</a>`;
   };
-  const list = (ids, max) => {
-    const shown = ids.slice(0, max).map(link).join(', ');
+  const list = (ids, max, suffixes) => {
+    const shown = ids.slice(0, max).map(id => link(id) + (suffixes && suffixes[id] ? escapeHtml(suffixes[id]) : '')).join(', ');
     return ids.length > max ? `${shown} <span class="node-summary__more">+${ids.length - max} more</span>` : shown;
   };
   const parts = buildHeaderFacts(node, allNodes, allLinks).map(f =>
-    `<span class="node-summary__part"><span class="node-summary__label">${f.label}</span> ${list(f.ids, f.max)}</span>`);
+    `<span class="node-summary__part"><span class="node-summary__label">${escapeHtml(f.label)}</span> ${list(f.ids, f.max, f.suffixes)}</span>`);
   if (!parts.length) return '';
   return `<p class="node-summary">${parts.join('<span class="node-summary__sep" aria-hidden="true">·</span>')}</p>`;
 }
@@ -394,7 +471,7 @@ function splitSentences(text) {
 }
 
 function factValue(f, byId, max = 2) {
-  const names = f.ids.slice(0, max).map(id => (byId.get(id) || {}).name || id);
+  const names = f.ids.slice(0, max).map(id => ((byId.get(id) || {}).name || id) + ((f.suffixes && f.suffixes[id]) || ''));
   const more = f.ids.length - names.length;
   return names.join(', ') + (more > 0 ? ` +${more} more` : '');
 }
@@ -442,7 +519,7 @@ function buildAllOgCards(nodes, links) {
     typeLabel: OG_TYPE_LABEL[node.type] || 'Profile',
     country: ogCountry(node.country),
     facts: buildHeaderFacts(node, nodes, links).slice(0, 2).map(f => ({
-      label: f.makes ? 'Makes' : f.label,
+      label: f.makes ? 'Makes' : (f.scoped ? f.label.replace(/ made at$/, ' MADE AT') : f.label),
       value: factValue(f, byId, f.makes ? 3 : 2)
     }))
   }));
