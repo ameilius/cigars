@@ -279,6 +279,8 @@ var drawerDescriptions = {
   "blacklabel": "Black Label Trading Co. (James and Angela Brown, 2013) makes BLTC and Black Works Studio at Fábrica Oveja Negra in Estelí, which began production on February 9, 2015.",
   "herreraesteli": "Herrera Estelí is Willy Herrera's Drew Estate brand (2013), made at La Gran Fábrica in Estelí except for the Miami line, rolled at El Titan de Bronze. Norteño Lonsdale was CA 2024 #19.",
   "feriotego": "Ferio Tego (Michael Herklots and Brendon Scott, 2021) is made at Quesada's TABADEX factory in Licey and at Plasencia in Estelí. Timeless Supreme 650 was CA 2025 #10.",
+  "generalcigardominicana": "General Cigar Dominicana is STG/General Cigar's factory in Santiago, Dominican Republic. halfwheel puts most Macanudos and Partagas Decadas 2021 there; Cigar Coop says a significant share of STG Cohiba is made there.",
+  "tabadex": "TABADEX is the Quesada family's cigar factory in Licey, Dominican Republic, also called Tabacos de Exportación. It makes Ferio Tego's Dominican lines, including Summa. Cigar Coop named it Small/Medium Factory of the Year for 2022.",
 };
 
 

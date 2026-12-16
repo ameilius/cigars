@@ -1,6 +1,6 @@
 ﻿/**
- * Cigar Nexus graph data: 208 nodes, 521 links
- * Updated: wave 1 brand-gap drafts (Aladino, Cuesta-Rey, BLTC, Herrera Estelí, Ferio Tego); Barbershop and Saunter copy
+ * Cigar Nexus graph data: 210 nodes, 551 links
+ * Updated: factory-gap proposal from Reddit leads (verified pairings, General Cigar Dominicana and TABADEX nodes)
  */
 var baseGraphData = {
             nodes: [
@@ -213,6 +213,8 @@ var baseGraphData = {
                 { id: "blacklabel", name: "Black Label Trading Co.", type: "company", group: "family", country: "nicaragua", logo: "logos/blacklabel.png" },
                 { id: "herreraesteli", name: "Herrera Estelí", type: "brand", group: "family", country: "nicaragua", productLines: ["Habano", "Norteño", "Miami", "Brazilian Maduro"], logo: "logos/herreraesteli.svg" },
                 { id: "feriotego", name: "Ferio Tego", type: "company", group: "family", country: "usa", logo: "logos/feriotego.png" },
+                { id: "generalcigardominicana", name: "General Cigar Dominicana (Santiago)", type: "factory", group: "corporate", country: "dominican" },
+                { id: "tabadex", name: "TABADEX (Quesada Factory, Licey)", type: "factory", group: "family", country: "dominican" },
             ],
             links: [
                 { source: "myfather", target: "pepin", type: "founded by" },
@@ -737,5 +739,35 @@ var baseGraphData = {
                 { source: "plasencia", target: "feriotego", type: "manufactures Nicaragua lines" },
                 { source: "kylegellis", target: "laisla", type: "Gellis Family Saunter produced at" },
                 { source: "laisla", target: "kylegellis", type: "manufactures (Gellis Family Saunter)" },
+                { source: "westtampa", target: "lacarrillo", type: "Circle of Life produced at" },
+                { source: "lacarrillo", target: "westtampa", type: "manufactures (Circle of Life)" },
+                { source: "lagloriacubana", target: "lacarrillo", type: "Los Gloriosos (2025) produced at" },
+                { source: "lacarrillo", target: "lagloriacubana", type: "manufactures (Los Gloriosos, 2025)" },
+                { source: "casacarrillo", target: "plasenciaesteli", type: "INCH Nicaragua (2022) produced at" },
+                { source: "plasenciaesteli", target: "casacarrillo", type: "manufactures (INCH Nicaragua, 2022)" },
+                { source: "ryjnc", target: "ajfesteli", type: "Romeo San Andrés produced at" },
+                { source: "ajfesteli", target: "ryjnc", type: "manufactures (Romeo San Andrés)" },
+                { source: "alecbradley", target: "laisla", type: "Do Not Disturb (2025) produced at" },
+                { source: "laisla", target: "alecbradley", type: "manufactures (Do Not Disturb, 2025)" },
+                { source: "lapalina", target: "tabolisa", type: "1948 (2023) produced at" },
+                { source: "tabolisa", target: "lapalina", type: "manufactures (1948, 2023)" },
+                { source: "alecbradley", target: "tabolisa", type: "Safe Keepings produced at" },
+                { source: "tabolisa", target: "alecbradley", type: "manufactures (Safe Keepings)" },
+                { source: "deadwood", target: "eiroadanli", type: "Chasing the Dragon produced at (CLE collaboration)" },
+                { source: "eiroadanli", target: "deadwood", type: "manufactures (Deadwood Chasing the Dragon)" },
+                { source: "room101", target: "ajfesteli", type: "17th Anniversary (2026) produced at" },
+                { source: "ajfesteli", target: "room101", type: "manufactures (17th Anniversary, 2026)" },
+                { source: "hoyonc", target: "ajfesteli", type: "La Amistad produced at" },
+                { source: "ajfesteli", target: "hoyonc", type: "manufactures (La Amistad)" },
+                { source: "ryjnc", target: "laflordecopan", type: "Devoción (2020) produced at" },
+                { source: "laflordecopan", target: "ryjnc", type: "manufactures (Devoción, 2020)" },
+                { source: "macanudo", target: "generalcigardominicana", type: "manufactured at" },
+                { source: "generalcigardominicana", target: "macanudo", type: "manufactures" },
+                { source: "partagas_nc", target: "generalcigardominicana", type: "Decadas (2021) produced at" },
+                { source: "generalcigardominicana", target: "partagas_nc", type: "manufactures (Decadas, 2021)" },
+                { source: "generalcigardominicana", target: "stg", type: "operated by" },
+                { source: "stg", target: "generalcigardominicana", type: "operates" },
+                { source: "feriotego", target: "tabadex", type: "Dominican lines produced at (Summa and others)" },
+                { source: "tabadex", target: "feriotego", type: "manufactures (Dominican lines)" },
             ]
         };
