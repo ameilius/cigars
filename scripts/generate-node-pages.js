@@ -498,7 +498,9 @@ function buildShareDescription(node, descHtml, facts, byId, max = 150) {
     // "made at" / "owned by" read as participles; bare verbs ("operates", "founded") need "that".
     const rel = node.type === 'person' ? 'who' : 'that';
     const verb = f.makes ? `${rel} makes` : (/ (by|at|in)$/.test(lbl) ? lbl : `${rel} ${lbl}`);
-    s += ` ${verb} ${v}`;
+    // Line-scoped header facts ("Goldie made at") read as "with Goldie made at X".
+    if (f.scoped) s += ` with ${f.label.replace(/ made at$/, '')} made at ${v}`;
+    else s += ` ${verb} ${v}`;
   } else if (node.country) {
     s += ` in ${formatCountry(node.country)}`;
   }
@@ -1233,7 +1235,7 @@ function generateAllNodePages() {
       ogDimensions = { width: 1200, height: 630 };
       const typeWord = OG_TYPE_LABEL[node.type] || 'Profile';
       const f = facts[0];
-      ogImageAlt = `${node.name || node.id}: ${typeWord} profile on Cigar Nexus${f ? ` (${f.makes ? 'makes' : f.label.toLowerCase()} ${factValue(f, nodesById, 2)})` : ''}`;
+      ogImageAlt = `${node.name || node.id}: ${typeWord} profile on Cigar Nexus${f ? ` (${f.makes ? 'makes' : (f.scoped ? f.label : f.label.toLowerCase())} ${factValue(f, nodesById, 2)})` : ''}`;
       twitterCard = 'summary_large_image';
     } else {
       socialImage = resolveSocialImage(node);
