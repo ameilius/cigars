@@ -19,6 +19,7 @@ const { execSync } = require('child_process');
 const { readImageDimensions } = require('./read-image-dimensions');
 const eventPages = require('./generate-event-pages');
 const { versionAssets } = require('./version-assets');
+const { resolveLastmods } = require('./sitemap-lastmod');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cigarnexus.app';
@@ -915,25 +916,38 @@ function buildJsonLd(node, plainDesc, connections, nodeWebsites, allNodes) {
   }, null, 2);
 }
 
-function buildSitemap(nodes, { includeDirectory = false } = {}) {
-  const today = new Date().toISOString().split('T')[0];
+/** Site-relative paths of every sitemap URL, in sitemap order. */
+function sitemapPaths(nodes, { includeDirectory = false } = {}) {
   const sorted = [...nodes].sort((a, b) => a.id.localeCompare(b.id));
+  return [
+    '/', '/about.html', '/privacy.html', '/disclosures.html', '/contact.html',
+    ...EVENT_SITEMAP_PATHS,
+    ...(includeDirectory ? ['/directory.html'] : []),
+    '/llms.txt',
+    ...sorted.map(n => '/node/' + n.id + '/')
+  ];
+}
+
+/** lastmods: Map(path -> YYYY-MM-DD) from scripts/sitemap-lastmod.js (real per-page dates). */
+function buildSitemap(nodes, { includeDirectory = false, lastmods } = {}) {
+  const today = new Date().toISOString().split('T')[0];
+  const lm = (p) => (lastmods && lastmods.get(p)) || today;
+  const entry = (p, freq, prio) =>
+    '  <url>\n    <loc>' + SITE + p + '</loc>\n    <lastmod>' + lm(p) + '</lastmod>\n    <changefreq>' + freq + '</changefreq>\n    <priority>' + prio + '</priority>\n  </url>\n';
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-  xml += `  <url>\n    <loc>${SITE}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE}/about.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE}/privacy.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE}/disclosures.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE}/contact.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.4</priority>\n  </url>\n`;
+  xml += entry('/', 'weekly', '1.0');
+  xml += entry('/about.html', 'monthly', '0.8');
+  xml += entry('/privacy.html', 'yearly', '0.3');
+  xml += entry('/disclosures.html', 'yearly', '0.3');
+  xml += entry('/contact.html', 'yearly', '0.4');
   EVENT_SITEMAP_PATHS.forEach((p, i) => {
-    xml += `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${i === 0 ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${i === 0 ? '0.85' : '0.75'}</priority>\n  </url>\n`;
+    xml += entry(p, i === 0 ? 'weekly' : 'monthly', i === 0 ? '0.85' : '0.75');
   });
-  if (includeDirectory) {
-    xml += `  <url>\n    <loc>${SITE}/directory.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n`;
-  }
-  xml += `  <url>\n    <loc>${SITE}/llms.txt</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
-  sorted.forEach(node => {
-    xml += `  <url>\n    <loc>${SITE}/node/${node.id}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+  if (includeDirectory) xml += entry('/directory.html', 'weekly', '0.85');
+  xml += entry('/llms.txt', 'weekly', '0.6');
+  [...nodes].sort((a, b) => a.id.localeCompare(b.id)).forEach(node => {
+    xml += entry('/node/' + node.id + '/', 'monthly', '0.7');
   });
   xml += '</urlset>\n';
   return xml;
@@ -1323,7 +1337,11 @@ function generateAllNodePages() {
   eventPages.generateEventPages({ nodes: baseGraphData.nodes, ogCards: OG_CARDS, nodeTemplate: template });
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
-  const sitemap = buildSitemap(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY });
+  const lastmod = resolveLastmods(sitemapPaths(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY }));
+  if (lastmod.changed.length || lastmod.removed.length) {
+    console.log('lastmod manifest: ' + lastmod.changed.length + ' page(s) new or changed, ' + lastmod.removed.length + ' removed. Commit content/lastmod-manifest.json with this change.');
+  }
+  const sitemap = buildSitemap(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY, lastmods: lastmod.dates });
   validateSitemap(sitemap, baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY });
   fs.writeFileSync(sitemapPath, sitemap, 'utf8');
   const extra = extraSitemapPages(ENABLE_PROFILE_DIRECTORY);
