@@ -79,8 +79,13 @@ function peopleModel(nodes, links) {
 }
 
 function makeHelpers({ esc, nodeLink, getNotes }) {
-  const table = (caption, head, body) => '<div class="guide-table-wrap"><table class="guide-table"><caption class="sr-only">' + esc(caption) + '</caption><thead><tr>' +
-    head.map((h) => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>\n' + body.join('\n') + '\n</tbody></table></div>';
+  // Columns that hold a short number get their own class so only they stay on one line.
+  const NUM_HEADS = new Set(['Steps', 'All below it', 'Brands', 'Count']);
+  const numClass = (h) => (NUM_HEADS.has(h) ? ' class="guide-table__num"' : '');
+  // Every body cell carries its column header as data-label so phones can stack each row as a card.
+  const table = (caption, head, body) => '<div class="guide-table-wrap' + (head.length >= 5 ? ' guide-table-wrap--cards' : '') + '"><table class="guide-table"><caption class="sr-only">' + esc(caption) + '</caption><thead><tr>' +
+    head.map((h) => '<th scope="col"' + numClass(h) + '>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>\n' +
+    body.map((r) => { let i = 0; return r.replace(/<td>/g, () => { const h = head[++i]; return '<td data-label="' + esc(h) + '"' + numClass(h) + '>'; }); }).join('\n') + '\n</tbody></table></div>';
   const row = (first, cells) => '<tr><th scope="row">' + first + '</th>' + cells.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
   const list = (byId, ids, empty = 'Not listed') => (ids.length ? ids.map((id) => nodeLink(byId, id)).join(', ') : empty);
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);

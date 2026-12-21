@@ -14,7 +14,7 @@ const guideTables = require('./guide-tables');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cigarnexus.app';
 const OUT_DIR = path.join(ROOT, 'guides');
-const GUIDES_CSS_VERSION = '1';
+const GUIDES_CSS_VERSION = '2';
 const COUNTRY = { nicaragua: 'Nicaragua', usa: 'United States', dominican: 'Dominican Republic', switzerland: 'Switzerland', denmark: 'Denmark', honduras: 'Honduras', belgium: 'Belgium', 'costa rica': 'Costa Rica', mexico: 'Mexico' };
 
 function loadGuides() {
@@ -93,12 +93,12 @@ const TABLES = {
       .map((p) => ({ id: p, kids: [...model.children.get(p).entries()], total: model.descendants(p).size }))
       .filter((r) => model.byId.get(r.id).type !== 'brand' || r.kids.length >= 2)
       .sort((a, b) => b.total - a.total || model.byId.get(a.id).name.localeCompare(model.byId.get(b.id).name));
-    const head = '<tr><th scope="col">Parent</th><th scope="col">Country</th><th scope="col">Owns directly</th><th scope="col">All below it</th></tr>';
+    const head = '<tr><th scope="col">Parent</th><th scope="col">Country</th><th scope="col">Owns directly</th><th scope="col" class="guide-table__num">All below it</th></tr>';
     const body = rows.map((r) => {
       const n = model.byId.get(r.id);
       const kids = r.kids.sort((a, b) => model.byId.get(a[0]).name.localeCompare(model.byId.get(b[0]).name))
         .map(([c, label]) => nodeLink(model.byId, c) + yearNote(label)).join(', ');
-      return '<tr><th scope="row">' + nodeLink(model.byId, r.id) + '</th><td>' + esc(COUNTRY[n.country] || n.country || '') + '</td><td>' + kids + '</td><td>' + r.total + '</td></tr>';
+      return '<tr><th scope="row">' + nodeLink(model.byId, r.id) + '</th><td data-label="Country">' + esc(COUNTRY[n.country] || n.country || '') + '</td><td data-label="Owns directly">' + kids + '</td><td data-label="All below it" class="guide-table__num">' + r.total + '</td></tr>';
     }).join('\n');
     return { html: '<div class="guide-table-wrap"><table class="guide-table"><caption class="sr-only">Parent companies and what they own, from the Cigar Nexus graph</caption><thead>' + head + '</thead><tbody>\n' + body + '\n</tbody></table></div>', ids: new Set(rows.flatMap((r) => [r.id, ...r.kids.map((k) => k[0])])) };
   },
@@ -106,8 +106,8 @@ const TABLES = {
     const rows = model.chains
       .map((c) => ({ c, top: c[c.length - 1] }))
       .sort((a, b) => model.byId.get(a.top).name.localeCompare(model.byId.get(b.top).name) || model.byId.get(a.c[0]).name.localeCompare(model.byId.get(b.c[0]).name));
-    const head = '<tr><th scope="col">Brand or company</th><th scope="col">Owned by</th><th scope="col">Top owner</th><th scope="col">Steps</th></tr>';
-    const body = rows.map(({ c }) => '<tr><th scope="row">' + nodeLink(model.byId, c[0]) + '</th><td>' + c.slice(1, -1).map((id) => nodeLink(model.byId, id)).join(' then ') + '</td><td>' + nodeLink(model.byId, c[c.length - 1]) + '</td><td>' + (c.length - 1) + '</td></tr>').join('\n');
+    const head = '<tr><th scope="col">Brand or company</th><th scope="col">Owned by</th><th scope="col">Top owner</th><th scope="col" class="guide-table__num">Steps</th></tr>';
+    const body = rows.map(({ c }) => '<tr><th scope="row">' + nodeLink(model.byId, c[0]) + '</th><td data-label="Owned by">' + c.slice(1, -1).map((id) => nodeLink(model.byId, id)).join(' then ') + '</td><td data-label="Top owner">' + nodeLink(model.byId, c[c.length - 1]) + '</td><td data-label="Steps" class="guide-table__num">' + (c.length - 1) + '</td></tr>').join('\n');
     return { html: '<div class="guide-table-wrap"><table class="guide-table"><caption class="sr-only">Ownership chains with two or more steps, from the Cigar Nexus graph</caption><thead>' + head + '</thead><tbody>\n' + body + '\n</tbody></table></div>', ids: new Set(rows.flatMap((r) => r.c)) };
   },
   sellers(model, nodes, links) {
@@ -128,7 +128,7 @@ const TABLES = {
     }
     rows.sort((a, b) => model.byId.get(a.b).name.localeCompare(model.byId.get(b.b).name));
     const head = '<tr><th scope="col">Brand</th><th scope="col">Owner</th><th scope="col">Sold by</th></tr>';
-    const body = rows.map((r) => '<tr><th scope="row">' + nodeLink(model.byId, r.b) + '</th><td>' + nodeLink(model.byId, r.owner) + '</td><td>' + [...new Set(r.sellers)].map((s) => nodeLink(model.byId, s)).join(', ') + '</td></tr>').join('\n');
+    const body = rows.map((r) => '<tr><th scope="row">' + nodeLink(model.byId, r.b) + '</th><td data-label="Owner">' + nodeLink(model.byId, r.owner) + '</td><td data-label="Sold by">' + [...new Set(r.sellers)].map((s) => nodeLink(model.byId, s)).join(', ') + '</td></tr>').join('\n');
     return { html: '<div class="guide-table-wrap"><table class="guide-table"><caption class="sr-only">Brands whose owner and seller differ, from the Cigar Nexus graph</caption><thead>' + head + '</thead><tbody>\n' + body + '\n</tbody></table></div>', ids: new Set(rows.flatMap((r) => [r.b, r.owner, ...r.sellers])) };
   },
 };
