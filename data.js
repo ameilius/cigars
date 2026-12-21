@@ -1,5 +1,5 @@
 ﻿/**
- * Cigar Nexus graph data: 210 nodes, 551 links
+ * Cigar Nexus graph data: 213 nodes, 569 links
  * Updated: factory-gap proposal from Reddit leads (verified pairings, General Cigar Dominicana and TABADEX nodes)
  */
 var baseGraphData = {
@@ -216,6 +216,8 @@ var baseGraphData = {
                 { id: "generalcigardominicana", name: "General Cigar Dominicana (Santiago)", type: "factory", group: "corporate", country: "dominican", seoDescription: "General Cigar Dominicana is STG/General Cigar's factory in Santiago, Dominican Republic, where most Macanudo cigars and Partagas Decadas 2021 are made." },
                 { id: "tabadex", name: "TABADEX (Quesada Factory, Licey)", type: "factory", group: "family", country: "dominican", seoDescription: "TABADEX, also called Tabacos de Exportación, is the Quesada family's cigar factory in Licey, Dominican Republic. It makes Quesada cigars and Ferio Tego's Dominican lines." },
                 { id: "quesada", name: "Quesada Cigars", type: "company", group: "family", country: "dominican", productLines: ["Quesada", "Casa Magna", "Vega Magna", "Oktoberfest", "Suspiro", "Reserva Privada"], seoDescription: "Quesada Cigars is the Quesada family's Dominican cigar company, run by sisters Raquel and Patricia Quesada. Its lines include Quesada, Casa Magna, Vega Magna and Oktoberfest." },
+                { id: "primatabac", name: "Prima Tabac (Villa González)", type: "factory", group: "family", country: "dominican", logo: "logos/primatabac.png", seoDescription: "Prima Tabac is David Davtian's independent cigar factory in Villa González, Santiago, Dominican Republic. It makes DAVTIAN Premium Cigars and private label cigars for other brands." },
+                { id: "davtian", name: "DAVTIAN Premium Cigars", type: "brand", group: "family", country: "dominican", productLines: ["Primus", "Habana", "Aristocrat", "Trinidad", "Dorado", "Mestizo"], seoDescription: "DAVTIAN Premium Cigars is David Davtian's Dominican cigar brand, made at his Prima Tabac factory in Villa González. Lines include Primus, Habana, Aristocrat, Trinidad, Dorado and Mestizo." },
             ],
             links: [
                 { source: "myfather", target: "pepin", type: "founded by" },
@@ -784,5 +786,7 @@ var baseGraphData = {
                 { source: "plasenciaesteli", target: "quesada", type: "manufactures (Casa Magna Colorado)" },
                 { source: "quesada", target: "nestorplasencia", type: "collaboration with (Casa Magna)" },
                 { source: "nestorplasencia", target: "quesada", type: "collaboration with (Casa Magna)" },
+                { source: "davtian", target: "primatabac", type: "manufactured at" },
+                { source: "primatabac", target: "davtian", type: "manufactures" },
             ]
         };

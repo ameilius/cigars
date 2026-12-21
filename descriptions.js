@@ -282,6 +282,8 @@ var drawerDescriptions = {
   "generalcigardominicana": "General Cigar Dominicana is STG/General Cigar's factory in Santiago, Dominican Republic. halfwheel puts most Macanudos and Partagas Decadas 2021 there; Cigar Coop says a significant share of STG Cohiba is made there.",
   "tabadex": "TABADEX is the Quesada family's cigar factory in Licey, Dominican Republic, also called Tabacos de Exportación. It makes Quesada's cigars and Ferio Tego's Dominican lines, including Summa. Cigar Coop named it Small/Medium Factory of the Year for 2022.",
   "quesada": "Quesada Cigars is the Quesada family's Dominican cigar company, run by Raquel and Patricia Quesada. Its lines include Quesada, Casa Magna, Vega Magna and Oktoberfest. Quesada and Joya de Nicaragua share U.S. distribution through SAG Imports.",
+  "primatabac": "Prima Tabac is David Davtian's independent cigar factory in Villa González, Santiago, DR. It rolls DAVTIAN Premium Cigars and private label and white label cigars for other brands, from 1,000 cigars.",
+  "davtian": "DAVTIAN Premium Cigars is David Davtian's Dominican brand: Primus, Habana, Aristocrat, Trinidad, Dorado and Mestizo, rolled at his Prima Tabac factory in Villa González.",
 };
 
 

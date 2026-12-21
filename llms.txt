@@ -41,7 +41,7 @@ Edges in `data.js` use free-text `type` labels (e.g. `owned by`, `manufactured a
   - [Cigar families and master blenders](https://cigarnexus.app/guides/cigar-families-and-master-blenders/): Founders, family leaders and blenders, with the brands and factories each person is tied to.
   - [How to read a cigar factory name](https://cigarnexus.app/guides/cigar-factory-names-explained/): What Tabacalera, Tabacos, Fabrica, S.A. and acronyms such as TABADEX, NACSA and TABSA mean.
 - [Sitemap](https://cigarnexus.app/sitemap.xml): Complete index of crawlable entity URLs.
-- [Graph data (data.js)](https://cigarnexus.app/data.js): Machine-usable nodes and links for the full curated graph (211 nodes and 565 directed links; most relationships are stored as two directed edges).
+- [Graph data (data.js)](https://cigarnexus.app/data.js): Machine-usable nodes and links for the full curated graph (213 nodes and 569 directed links; most relationships are stored as two directed edges).
 - [Drawer descriptions](https://cigarnexus.app/descriptions.js): Short per-entity summaries.
 - [Official websites index](https://cigarnexus.app/websites.js): External official sites keyed by node id.
 

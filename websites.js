@@ -98,6 +98,8 @@ var nodeWebsites = {
   padron1964: { website: "https://padron.com", websiteLabel: "Padrón" },
   partagas_nc: { website: "https://www.partagas.com", websiteLabel: "Partagás (US)" },
   pdr: { website: "https://pdrcigars.com" },
+  primatabac: { website: "https://www.primatabac.com/", websiteLabel: "Prima Tabac" },
+  davtian: { website: "https://www.davtiancigars.com/", websiteLabel: "DAVTIAN" },
   pepin: { website: "https://myfathercigars.com", websiteLabel: "My Father Cigars" },
   perdomo: { website: "https://perdomocigars.com" },
   perdomofactory: { website: "https://perdomocigars.com", websiteLabel: "Perdomo Cigars" },
