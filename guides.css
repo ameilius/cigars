@@ -43,3 +43,10 @@ main.guide-page.node-page { max-width: 860px; margin-left: auto; margin-right: a
 .guide-card__meta a { color: #14817A; font-weight: 650; text-decoration: none; }
 .guide-card__meta a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) { .guide-table th, .guide-table td { padding: .5rem .6rem; font-size: 13px; } .guide-body p { font-size: 1rem; } }
+
+.guide-related { margin: 2.25rem 0 0; }
+.guide-related__list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: 10px; }
+.guide-related__item { display: flex; flex-direction: column; gap: .25rem; padding: .85rem 1.05rem; border: 1px solid #CFE0DC; border-radius: 14px; background: #fff; }
+.guide-related__title { font-weight: 700; color: #14817A; text-decoration: none; }
+.guide-related__title:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+.guide-related__summary { font-size: 14px; line-height: 1.45; color: #3D5A55; }

@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const eventPages = require('./generate-event-pages');
+const guideTables = require('./guide-tables');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cigarnexus.app';
@@ -132,6 +133,18 @@ const TABLES = {
   },
 };
 
+Object.assign(TABLES, guideTables.makeHelpers({ esc, nodeLink, getNotes: () => loadGuides().FACTORY_NAME_NOTES || {} }));
+
+/** Run a table spec such as "parents" or "factories:nicaragua" (name, then an optional argument). */
+function runTable(spec, model, nodes, links) {
+  const i = spec.indexOf(':');
+  const name = i < 0 ? spec : spec.slice(0, i);
+  const arg = i < 0 ? '' : spec.slice(i + 1);
+  if (!TABLES[name]) throw new Error('guides: unknown table "' + name + '"');
+  return TABLES[name](model, nodes, links, arg);
+}
+const tableSpecs = (s) => [].concat(s.table || []);
+
 /* ---------- prose helpers ---------- */
 
 const LINK_RE = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
@@ -165,7 +178,7 @@ function guideNodeIds(guide, nodes, links) {
   (guide.intro || []).forEach(grab);
   for (const s of guide.sections) {
     (s.paras || []).forEach(grab);
-    if (s.table) TABLES[s.table](model, nodes, links).ids.forEach((id) => ids.add(id));
+    for (const spec of tableSpecs(s)) runTable(spec, model, nodes, links).ids.forEach((id) => ids.add(id));
   }
   return ids;
 }
@@ -176,7 +189,7 @@ function graphStats(nodes, links) {
   const model = ownershipModel(nodes, links);
   const owned = new Set(model.parents.keys());
   const parents = new Set(model.children.keys());
-  return { nodes: nodes.length, owners: parents.size, owned: owned.size, factories: nodes.filter((n) => n.type === 'factory').length, people: nodes.filter((n) => n.type === 'person').length };
+  return Object.assign({ nodes: nodes.length, owners: parents.size, owned: owned.size, factories: nodes.filter((n) => n.type === 'factory').length, people: nodes.filter((n) => n.type === 'person').length }, guideTables.extraStats(nodes, links));
 }
 
 function guideOgCards(nodes, links) {
@@ -187,10 +200,11 @@ function guideOgCards(nodes, links) {
     chips: [{ value: String(st.nodes), label: 'Profiles mapped' }, { value: String(st.factories), label: 'Factories' }, { value: String(st.people), label: 'People' }],
   }];
   for (const g of Object.values(GUIDES)) {
-    const vals = [st.owners, st.owned, st.nodes];
+    const keys = g.ogChipKeys || ['owners', 'owned', 'nodes'];
+    keys.forEach((k) => { if (st[k] == null) throw new Error('guides: unknown OG stat "' + k + '" in ' + g.slug); });
     cards.push({
       id: 'guide-' + g.slug, variant: 'guide', name: g.title, typeLabel: 'Guide',
-      chips: g.ogChipLabels.map((label, i) => ({ value: String(vals[i]), label })),
+      chips: g.ogChipLabels.map((label, i) => ({ value: String(st[keys[i]]), label })),
     });
   }
   return cards;
@@ -263,6 +277,17 @@ function schemaType(n) {
   return 'Organization';
 }
 
+function relatedHtml(g, all) {
+  const slugs = g.related || [];
+  if (!slugs.length) return '';
+  const items = slugs.map((slug) => {
+    const r = all[slug];
+    if (!r) throw new Error('guides: ' + g.slug + ' relates to unknown guide ' + slug);
+    return '<li class="guide-related__item"><a class="guide-related__title" href="' + guideUrl(slug) + '">' + esc(r.title) + '</a><span class="guide-related__summary">' + esc(r.summary) + '</span></li>';
+  }).join('');
+  return '      <aside class="guide-related" aria-labelledby="related-guides">\n        <h2 id="related-guides" class="node-section-heading">Related guides</h2>\n        <ul class="guide-related__list">' + items + '</ul>\n      </aside>\n\n';
+}
+
 function buildGuide(g, ctx) {
   const { nodes, links, byId, model, ogCards, chrome, AUTHOR } = ctx;
   const canonical = SITE + guideUrl(g.slug);
@@ -276,10 +301,10 @@ function buildGuide(g, ctx) {
   const sections = g.sections.map((s) => {
     const paras = (s.paras || []).map((p) => '<p>' + renderPara(p, byId, used) + '</p>').join('\n        ');
     let table = '';
-    if (s.table) {
-      const t = TABLES[s.table](model, nodes, links);
+    for (const spec of tableSpecs(s)) {
+      const t = runTable(spec, model, nodes, links);
       t.ids.forEach((id) => tableIds.add(id));
-      table = '\n        ' + t.html;
+      table += '\n        ' + t.html;
     }
     return '<section class="guide-section" aria-labelledby="' + s.id + '">\n        <h2 id="' + s.id + '" class="node-section-heading">' + esc(s.heading) + '</h2>\n        ' + paras + table + '\n      </section>';
   }).join('\n\n      ');
@@ -287,7 +312,7 @@ function buildGuide(g, ctx) {
   const allIds = new Set([...used, ...tableIds]);
   const words = [g.intro.join(' '), ...g.sections.flatMap((s) => [s.heading, ...(s.paras || [])])].map(countWords).reduce((a, b) => a + b, 0);
   const mentions = [...allIds].filter((id) => byId.has(id)).sort().map((id) => ({ '@type': schemaType(byId.get(id)), name: byId.get(id).name, url: SITE + '/node/' + id + '/' }));
-  const about = (g.about || []).map((id) => ({ '@type': 'Organization', name: byId.get(id).name, url: SITE + '/node/' + id + '/' }));
+  const about = (g.about || []).map((id) => ({ '@type': schemaType(byId.get(id)), name: byId.get(id).name, url: SITE + '/node/' + id + '/' }));
   const author = { '@type': 'Organization', name: AUTHOR, url: SITE + '/about.html' };
   const jsonld = {
     '@context': 'https://schema.org',
@@ -329,6 +354,7 @@ function buildGuide(g, ctx) {
     '      <div class="node-body prose max-w-none text-[#3D5A55] guide-body">\n        ' + intro + '\n      </div>\n\n' +
     '      <nav class="guide-toc" aria-label="In this guide"><p class="guide-toc__label">In this guide</p><ol>' + toc + '</ol></nav>\n\n' +
     '      <div class="node-body prose max-w-none text-[#3D5A55] guide-body">\n      ' + sections + '\n      </div>\n\n' +
+    relatedHtml(g, ctx.data.GUIDES) +
     '      <div class="node-cta-row">\n        <a href="/guides/" class="node-cta-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#ECF4F2] bg-[#14817A] rounded-2xl hover:bg-[#0D5A55] transition-colors shadow-sm">← All guides</a>\n' +
     '        <a href="/" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#14817A] border border-[#CFE0DC] rounded-2xl bg-white hover:border-[#CEA661] hover:bg-[#F8FBFA] transition-colors">Explore the map</a>\n' +
     '        <a href="/directory.html" class="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#3D5A55] hover:text-[#14817A] transition-colors">Industry directory →</a>\n' +

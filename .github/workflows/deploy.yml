@@ -89,6 +89,28 @@ jobs:
           grep -q 'Featured in guides' node/stg/index.html
           grep -q '<loc>https://cigarnexus.app/guides/</loc>' sitemap.xml
           grep -q '<loc>https://cigarnexus.app/guides/who-owns-cigar-brands/</loc>' sitemap.xml
+          test -f guides/where-premium-cigars-are-made/index.html
+          grep -q '"@type": "Article"' guides/where-premium-cigars-are-made/index.html
+          grep -q '"@type": "BreadcrumbList"' guides/where-premium-cigars-are-made/index.html
+          grep -q 'og/guide-where-premium-cigars-are-made.jpg' guides/where-premium-cigars-are-made/index.html
+          grep -q '<loc>https://cigarnexus.app/guides/where-premium-cigars-are-made/</loc>' sitemap.xml
+          test -f guides/cigar-brands-made-in-the-same-factory/index.html
+          grep -q '"@type": "Article"' guides/cigar-brands-made-in-the-same-factory/index.html
+          grep -q '"@type": "BreadcrumbList"' guides/cigar-brands-made-in-the-same-factory/index.html
+          grep -q 'og/guide-cigar-brands-made-in-the-same-factory.jpg' guides/cigar-brands-made-in-the-same-factory/index.html
+          grep -q '<loc>https://cigarnexus.app/guides/cigar-brands-made-in-the-same-factory/</loc>' sitemap.xml
+          test -f guides/cigar-families-and-master-blenders/index.html
+          grep -q '"@type": "Article"' guides/cigar-families-and-master-blenders/index.html
+          grep -q '"@type": "BreadcrumbList"' guides/cigar-families-and-master-blenders/index.html
+          grep -q 'og/guide-cigar-families-and-master-blenders.jpg' guides/cigar-families-and-master-blenders/index.html
+          grep -q '<loc>https://cigarnexus.app/guides/cigar-families-and-master-blenders/</loc>' sitemap.xml
+          test -f guides/cigar-factory-names-explained/index.html
+          grep -q '"@type": "Article"' guides/cigar-factory-names-explained/index.html
+          grep -q '"@type": "BreadcrumbList"' guides/cigar-factory-names-explained/index.html
+          grep -q 'og/guide-cigar-factory-names-explained.jpg' guides/cigar-factory-names-explained/index.html
+          grep -q '<loc>https://cigarnexus.app/guides/cigar-factory-names-explained/</loc>' sitemap.xml
+          for g in who-owns-cigar-brands where-premium-cigars-are-made cigar-brands-made-in-the-same-factory cigar-families-and-master-blenders cigar-factory-names-explained; do grep -q 'Related guides' guides/$g/index.html; done
+          test "$(grep -c '<loc>https://cigarnexus.app/guides/' sitemap.xml)" -eq 6
           HOME_LINKS=$(grep -o 'href="/node/[^"]*/"' index.html | wc -l | tr -d ' ')
           DIR_LINKS=$(grep -o 'href="/node/[^"]*/"' directory.html | wc -l | tr -d ' ')
           test "$HOME_LINKS" -eq "$NODE_COUNT"
@@ -162,6 +184,28 @@ jobs:
             grep -q 'Featured in guides' node/stg/index.html
             grep -q '<loc>https://cigarnexus.app/guides/</loc>' sitemap.xml
             grep -q '<loc>https://cigarnexus.app/guides/who-owns-cigar-brands/</loc>' sitemap.xml
+            test -f guides/where-premium-cigars-are-made/index.html
+            grep -q '"@type": "Article"' guides/where-premium-cigars-are-made/index.html
+            grep -q '"@type": "BreadcrumbList"' guides/where-premium-cigars-are-made/index.html
+            grep -q 'og/guide-where-premium-cigars-are-made.jpg' guides/where-premium-cigars-are-made/index.html
+            grep -q '<loc>https://cigarnexus.app/guides/where-premium-cigars-are-made/</loc>' sitemap.xml
+            test -f guides/cigar-brands-made-in-the-same-factory/index.html
+            grep -q '"@type": "Article"' guides/cigar-brands-made-in-the-same-factory/index.html
+            grep -q '"@type": "BreadcrumbList"' guides/cigar-brands-made-in-the-same-factory/index.html
+            grep -q 'og/guide-cigar-brands-made-in-the-same-factory.jpg' guides/cigar-brands-made-in-the-same-factory/index.html
+            grep -q '<loc>https://cigarnexus.app/guides/cigar-brands-made-in-the-same-factory/</loc>' sitemap.xml
+            test -f guides/cigar-families-and-master-blenders/index.html
+            grep -q '"@type": "Article"' guides/cigar-families-and-master-blenders/index.html
+            grep -q '"@type": "BreadcrumbList"' guides/cigar-families-and-master-blenders/index.html
+            grep -q 'og/guide-cigar-families-and-master-blenders.jpg' guides/cigar-families-and-master-blenders/index.html
+            grep -q '<loc>https://cigarnexus.app/guides/cigar-families-and-master-blenders/</loc>' sitemap.xml
+            test -f guides/cigar-factory-names-explained/index.html
+            grep -q '"@type": "Article"' guides/cigar-factory-names-explained/index.html
+            grep -q '"@type": "BreadcrumbList"' guides/cigar-factory-names-explained/index.html
+            grep -q 'og/guide-cigar-factory-names-explained.jpg' guides/cigar-factory-names-explained/index.html
+            grep -q '<loc>https://cigarnexus.app/guides/cigar-factory-names-explained/</loc>' sitemap.xml
+            for g in who-owns-cigar-brands where-premium-cigars-are-made cigar-brands-made-in-the-same-factory cigar-families-and-master-blenders cigar-factory-names-explained; do grep -q 'Related guides' guides/$g/index.html; done
+            test "$(grep -c '<loc>https://cigarnexus.app/guides/' sitemap.xml)" -eq 6
             echo "Sitemap OK: $SITEMAP_NODES node URLs"
             date -u +%Y-%m-%dT%H:%M:%SZ > deploy-stamp.txt
 
@@ -256,6 +300,9 @@ jobs:
           echo "$GUIDE_BODY" | grep -q '"@type": "Article"'
           echo "$GUIDE_BODY" | grep -q 'href="/node/stg/"'
           curl -fsS "https://cigarnexus.app/guides/" | grep -q "Cigar industry guides"
+          for g in who-owns-cigar-brands where-premium-cigars-are-made cigar-brands-made-in-the-same-factory cigar-families-and-master-blenders cigar-factory-names-explained; do
+            curl -fsS "https://cigarnexus.app/guides/$g/" | grep -q '"@type": "Article"'
+          done
           echo "Live guides OK"
 
       - name: Ping IndexNow (non-fatal)
