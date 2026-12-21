@@ -34,7 +34,7 @@ Edges in `data.js` use free-text `type` labels (e.g. `owned by`, `manufactured a
 - [Industry directory](https://cigarnexus.app/directory.html): Plain-HTML index of every entity profile, grouped by type.
 - [About](https://cigarnexus.app/about.html): Project purpose, methodology notes, limitations, contact.
 - [Sitemap](https://cigarnexus.app/sitemap.xml): Complete index of crawlable entity URLs.
-- [Graph data (data.js)](https://cigarnexus.app/data.js): Machine-usable nodes and links for the full curated graph (~174 nodes, ~348 links).
+- [Graph data (data.js)](https://cigarnexus.app/data.js): Machine-usable nodes and links for the full curated graph (211 nodes and 565 directed links; most relationships are stored as two directed edges).
 - [Drawer descriptions](https://cigarnexus.app/descriptions.js): Short per-entity summaries.
 - [Official websites index](https://cigarnexus.app/websites.js): External official sites keyed by node id.
 
