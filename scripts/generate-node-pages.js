@@ -21,6 +21,11 @@ const eventPages = require('./generate-event-pages');
 const guidePages = require('./generate-guide-pages');
 const { versionAssets } = require('./version-assets');
 const { resolveLastmods } = require('./sitemap-lastmod');
+const { syncFooters } = require('./sync-footer');
+const changelogPage = require('./generate-changelog-page');
+
+// One footer for every page and template: rewrite it before any template is read.
+syncFooters();
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cigarnexus.app';
@@ -927,7 +932,7 @@ function buildJsonLd(node, plainDesc, connections, nodeWebsites, allNodes) {
 function sitemapPaths(nodes, { includeDirectory = false } = {}) {
   const sorted = [...nodes].sort((a, b) => a.id.localeCompare(b.id));
   return [
-    '/', '/about.html', '/privacy.html', '/disclosures.html', '/contact.html',
+    '/', '/about.html', '/privacy.html', '/disclosures.html', '/contact.html', changelogPage.CHANGELOG_PATH,
     ...EVENT_SITEMAP_PATHS,
     ...GUIDE_SITEMAP_PATHS,
     ...(includeDirectory ? ['/directory.html'] : []),
@@ -949,6 +954,7 @@ function buildSitemap(nodes, { includeDirectory = false, lastmods } = {}) {
   xml += entry('/privacy.html', 'yearly', '0.3');
   xml += entry('/disclosures.html', 'yearly', '0.3');
   xml += entry('/contact.html', 'yearly', '0.4');
+  xml += entry(changelogPage.CHANGELOG_PATH, 'weekly', '0.5');
   EVENT_SITEMAP_PATHS.forEach((p, i) => {
     xml += entry(p, i === 0 ? 'weekly' : 'monthly', i === 0 ? '0.85' : '0.75');
   });
@@ -968,7 +974,7 @@ const EVENT_SITEMAP_PATHS = eventPages.eventSitemapPaths();
 const GUIDE_SITEMAP_PATHS = guidePages.guideSitemapPaths();
 
 function extraSitemapPages(includeDirectory) {
-  return (includeDirectory ? 7 : 6) + EVENT_SITEMAP_PATHS.length + GUIDE_SITEMAP_PATHS.length;
+  return (includeDirectory ? 8 : 7) + EVENT_SITEMAP_PATHS.length + GUIDE_SITEMAP_PATHS.length;
 }
 
 function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
@@ -1008,6 +1014,9 @@ function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
   }
   if (!xml.includes(`${SITE}/contact.html`)) {
     throw new Error('Sitemap missing contact.html');
+  }
+  if (!xml.includes(`${SITE}${changelogPage.CHANGELOG_PATH}`)) {
+    throw new Error('Sitemap missing changelog.html');
   }
   if (!xml.includes(`${SITE}/llms.txt`)) {
     throw new Error('Sitemap missing llms.txt');
@@ -1350,6 +1359,7 @@ function generateAllNodePages() {
 
   eventPages.generateEventPages({ nodes: baseGraphData.nodes, ogCards: OG_CARDS, nodeTemplate: template });
   guidePages.generateGuidePages({ nodes: baseGraphData.nodes, links: allLinks, ogCards: OG_CARDS, nodeTemplate: template });
+  changelogPage.generateChangelogPage({ nodeTemplate: template });
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const lastmod = resolveLastmods(sitemapPaths(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY }));

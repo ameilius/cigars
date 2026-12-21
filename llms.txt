@@ -33,6 +33,7 @@ Edges in `data.js` use free-text `type` labels (e.g. `owned by`, `manufactured a
 - [Interactive map](https://cigarnexus.app/): Force-directed visualization of brands, factories, people, and companies. Requires JS; use for exploration, not as sole citation source. The homepage HTML also includes a full profile directory.
 - [Industry directory](https://cigarnexus.app/directory.html): Plain-HTML index of every entity profile, grouped by type.
 - [About](https://cigarnexus.app/about.html): Project purpose, methodology notes, limitations, contact.
+- [Changelog](https://cigarnexus.app/changelog.html): What is new on the site (guides, profiles, events and features), newest first.
 - [Guides](https://cigarnexus.app/guides/): Plain-language reference guides built from the graph, with every company, brand, factory and person linked to its profile.
   - [Who owns your cigar brand](https://cigarnexus.app/guides/who-owns-cigar-brands/): Parent companies, ownership chains and owner versus seller differences.
   - [Where premium cigars are made](https://cigarnexus.app/guides/where-premium-cigars-are-made/): Factories by country (Nicaragua, Dominican Republic, Honduras, United States, Costa Rica, Mexico) with the brands made at each.

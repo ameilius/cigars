@@ -145,11 +145,12 @@ function chromeFromNodeTemplate(templateHtml, active = 'Events') {
   let footer = (templateHtml.match(/<footer class="site-footer">[\s\S]*?<\/footer>/) || [''])[0];
   if (!style || !header || !footer) throw new Error('events: could not extract chrome from node-template.html');
   const hrefs = { Events: '/events/', Guides: '/guides/' };
-  if (!hrefs[active]) throw new Error('chromeFromNodeTemplate: unknown nav section ' + active);
-  header = header.replace(/\.\.\/\.\.\//g, '/')
+  if (active !== null && !hrefs[active]) throw new Error('chromeFromNodeTemplate: unknown nav section ' + active);
+  header = header.replace(/\.\.\/\.\.\//g, '/');
+  if (active !== null) header = header
     .replace('<a href="' + hrefs[active] + '" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">' + active + '</a>',
       '<a href="' + hrefs[active] + '" class="nav-link nav-link--active px-2 sm:px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors" aria-current="page">' + active + '</a>');
-  if (!header.includes('aria-current="page">' + active + '</a>')) throw new Error('events: ' + active + ' nav link missing in node-template.html');
+  if (active !== null && !header.includes('aria-current="page">' + active + '</a>')) throw new Error('events: ' + active + ' nav link missing in node-template.html');
   return { style, header, footer };
 }
 

@@ -80,6 +80,14 @@ jobs:
           grep -q '<loc>https://cigarnexus.app/directory.html</loc>' sitemap.xml
           grep -q '<loc>https://cigarnexus.app/privacy.html</loc>' sitemap.xml
           grep -q '<loc>https://cigarnexus.app/disclosures.html</loc>' sitemap.xml
+          grep -q '<loc>https://cigarnexus.app/changelog.html</loc>' sitemap.xml
+          test -f changelog.html
+          grep -q '"@type": "WebPage"' changelog.html
+          grep -q '"@type": "BreadcrumbList"' changelog.html
+          grep -q 'rel="canonical" href="https://cigarnexus.app/changelog.html"' changelog.html
+          grep -q 'href="/changelog.html"' node/padron/index.html
+          grep -q 'class="site-footer__grid"' index.html guides/index.html node/padron/index.html
+          if grep -q 'href="/changelog.html"' <(sed -n '/<header class="site-header">/,/<\/header>/p' index.html); then echo 'ERROR: changelog must be footer only'; exit 1; fi
           test -f guides/index.html
           test -f guides/who-owns-cigar-brands/index.html
           grep -q '"@type": "Article"' guides/who-owns-cigar-brands/index.html
@@ -304,6 +312,11 @@ jobs:
             curl -fsS "https://cigarnexus.app/guides/$g/" | grep -q '"@type": "Article"'
           done
           echo "Live guides OK"
+          CHANGELOG_BODY=$(curl -fsS "https://cigarnexus.app/changelog.html")
+          echo "$CHANGELOG_BODY" | grep -q '"@type": "BreadcrumbList"'
+          echo "$CHANGELOG_BODY" | grep -q 'Cigar Nexus Changelog'
+          echo "$CHANGELOG_BODY" | grep -q 'href="/guides/"'
+          echo "Live changelog OK"
 
       - name: Ping IndexNow (non-fatal)
         continue-on-error: true
