@@ -1,0 +1,45 @@
+/* Cigar Nexus /guides/ styles (hub + guide pages). Reuses site tokens and node-page styles. */
+main.guide-page { width: 100%; box-sizing: border-box; }
+main.guide-page.node-page { max-width: 860px; margin-left: auto; margin-right: auto; }
+.guide-header { margin: 0 0 1.25rem; }
+.guide-title { margin: .25rem 0 .6rem; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: clamp(1.9rem, 5.2vw, 2.7rem); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; color: #1A3330; text-wrap: balance; }
+.guide-byline { margin: 0 0 .75rem; font-size: 13.5px; color: #5A726D; }
+.guide-byline a { color: #14817A; font-weight: 600; text-decoration: none; }
+.guide-byline a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+.guide-summary { margin: 0; padding-left: .9rem; border-left: 3px solid #CEA661; font-size: 1.05rem; line-height: 1.55; color: #3D5A55; }
+.guide-body p { font-size: 1.04rem; line-height: 1.72; margin: 0 0 1.05rem; }
+.guide-body a { color: #14817A; font-weight: 600; text-decoration: none; }
+.guide-body a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+.guide-section { margin-top: 2rem; scroll-margin-top: 90px; }
+.guide-section .node-section-heading { margin-top: 0; }
+.guide-toc { margin: 1.5rem 0; padding: .9rem 1.1rem; border: 1px solid #CFE0DC; border-radius: 14px; background: #F8FBFA; }
+.guide-toc__label { margin: 0 0 .4rem; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #7A5A24; }
+.guide-toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .25rem; font-size: 14.5px; }
+.guide-toc a { color: #14817A; font-weight: 600; text-decoration: none; }
+.guide-toc a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Generated tables */
+.guide-table-wrap { margin: 1rem 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #CFE0DC; border-radius: 14px; background: #fff; }
+.guide-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.guide-table th, .guide-table td { padding: .6rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid #E4EEEB; color: #3D5A55; }
+.guide-table thead th { position: sticky; top: 0; background: #ECF4F2; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #1A3330; }
+.guide-table tbody th { font-weight: 700; color: #1A3330; white-space: nowrap; }
+.guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td { border-bottom: 0; }
+.guide-table tbody tr:hover { background: #F8FBFA; }
+.guide-table a { color: #14817A; font-weight: 600; text-decoration: none; }
+.guide-table a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+.guide-table td:last-child { white-space: nowrap; }
+.guide-table td:nth-last-child(2):not(:first-of-type) { min-width: 0; }
+
+/* Hub */
+.guide-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 860px; }
+.guide-card { padding: 1.1rem 1.25rem; border: 1px solid #CFE0DC; border-left: 4px solid #CEA661; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(26,51,48,.04); transition: box-shadow .15s ease, border-color .15s ease; }
+.guide-card:hover { border-color: #9CC5BE; border-left-color: #CEA661; box-shadow: 0 3px 12px rgba(26,51,48,.08); }
+.guide-card__title { margin: 0; font-size: 1.2rem; line-height: 1.25; font-weight: 700; }
+.guide-card__title a { color: #1A3330; text-decoration: none; }
+.guide-card__title a:hover { color: #14817A; }
+.guide-card__summary { margin: .45rem 0 0; font-size: 15px; line-height: 1.55; color: #3D5A55; }
+.guide-card__meta { margin: .6rem 0 0; font-size: 13px; color: #5A726D; }
+.guide-card__meta a { color: #14817A; font-weight: 650; text-decoration: none; }
+.guide-card__meta a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) { .guide-table th, .guide-table td { padding: .5rem .6rem; font-size: 13px; } .guide-body p { font-size: 1rem; } }

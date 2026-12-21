@@ -15,7 +15,7 @@ const KEY = 'c85e0f16f3f04d6ab2b939276b3f0d97';
 const KEY_LOCATION = SITE + '/' + KEY + '.txt';
 const ENDPOINT = 'https://api.indexnow.org/IndexNow';
 const DAYS = Number(process.env.INDEXNOW_DAYS || 7);
-const HUBS = [SITE + '/', SITE + '/directory.html'];
+const HUBS = [SITE + '/', SITE + '/directory.html', SITE + '/guides/'];
 const MAX_URLS = 10000;
 
 async function main() {

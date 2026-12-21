@@ -18,6 +18,7 @@ const vm = require('vm');
 const { execSync } = require('child_process');
 const { readImageDimensions } = require('./read-image-dimensions');
 const eventPages = require('./generate-event-pages');
+const guidePages = require('./generate-guide-pages');
 const { versionAssets } = require('./version-assets');
 const { resolveLastmods } = require('./sitemap-lastmod');
 
@@ -532,6 +533,12 @@ function buildAllOgCards(nodes, links) {
   } catch (err) {
     console.warn('Event OG cards skipped:', err.message);
   }
+  // Guide OG cards (/guides/ hub and each guide) use the guide layout variant in og-cards.js.
+  try {
+    cards.push(...guidePages.guideOgCards(nodes, links));
+  } catch (err) {
+    console.warn('Guide OG cards skipped:', err.message);
+  }
   const counts = nodes.reduce((a, n) => { a[n.type] = (a[n.type] || 0) + 1; return a; }, {});
   const stats = `${nodes.length} brands, factories, people and companies`;
   const tmp = path.join(require('os').tmpdir(), `og-cards-${process.pid}.json`);
@@ -922,6 +929,7 @@ function sitemapPaths(nodes, { includeDirectory = false } = {}) {
   return [
     '/', '/about.html', '/privacy.html', '/disclosures.html', '/contact.html',
     ...EVENT_SITEMAP_PATHS,
+    ...GUIDE_SITEMAP_PATHS,
     ...(includeDirectory ? ['/directory.html'] : []),
     '/llms.txt',
     ...sorted.map(n => '/node/' + n.id + '/')
@@ -944,6 +952,9 @@ function buildSitemap(nodes, { includeDirectory = false, lastmods } = {}) {
   EVENT_SITEMAP_PATHS.forEach((p, i) => {
     xml += entry(p, i === 0 ? 'weekly' : 'monthly', i === 0 ? '0.85' : '0.75');
   });
+  GUIDE_SITEMAP_PATHS.forEach((p, i) => {
+    xml += entry(p, i === 0 ? 'weekly' : 'monthly', i === 0 ? '0.85' : '0.8');
+  });
   if (includeDirectory) xml += entry('/directory.html', 'weekly', '0.85');
   xml += entry('/llms.txt', 'weekly', '0.6');
   [...nodes].sort((a, b) => a.id.localeCompare(b.id)).forEach(node => {
@@ -954,9 +965,10 @@ function buildSitemap(nodes, { includeDirectory = false, lastmods } = {}) {
 }
 
 const EVENT_SITEMAP_PATHS = eventPages.eventSitemapPaths();
+const GUIDE_SITEMAP_PATHS = guidePages.guideSitemapPaths();
 
 function extraSitemapPages(includeDirectory) {
-  return (includeDirectory ? 7 : 6) + EVENT_SITEMAP_PATHS.length;
+  return (includeDirectory ? 7 : 6) + EVENT_SITEMAP_PATHS.length + GUIDE_SITEMAP_PATHS.length;
 }
 
 function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
@@ -1000,7 +1012,7 @@ function validateSitemap(xml, nodes, { includeDirectory = false } = {}) {
   if (!xml.includes(`${SITE}/llms.txt`)) {
     throw new Error('Sitemap missing llms.txt');
   }
-  for (const p of EVENT_SITEMAP_PATHS) {
+  for (const p of [...EVENT_SITEMAP_PATHS, ...GUIDE_SITEMAP_PATHS]) {
     if (!xml.includes(`<loc>${SITE}${p}</loc>`)) throw new Error(`Sitemap missing ${p}`);
   }
 
@@ -1219,6 +1231,7 @@ if (fs.existsSync(outputBase)) {
 function generateAllNodePages() {
   OG_CARDS = buildAllOgCards(baseGraphData.nodes, allLinks);
   const festivals = eventPages.festivalsByNode();
+  const guidesMap = guidePages.guidesByNode(baseGraphData.nodes, allLinks);
   const nodesById = new Map(baseGraphData.nodes.map(n => [n.id, n]));
   let overrideCount = 0;
   let autoCount = 0;
@@ -1280,6 +1293,7 @@ function generateAllNodePages() {
       .replace(/\{\{NODE_KIND\}\}/g, nodeKind(node))
       .replace(/\{\{WEBSITE_LINK\}\}/g, buildWebsiteLinkHtml(node, nodeWebsites))
       .replace(/\{\{FESTIVALS\}\}/g, eventPages.buildNodeFestivalsHtml(node.id, festivals))
+      .replace(/\{\{GUIDES\}\}/g, guidePages.buildNodeGuidesHtml(node.id, guidesMap))
       .replace(/\{\{BREADCRUMBS\}\}/g, buildBreadcrumbs(node))
       .replace(/\{\{CONNECTIONS\}\}/g, buildConnectionsHtml(node, baseGraphData.nodes, allLinks))
       .replace(/\{\{RELATED\}\}/g, buildRelatedHtml(node, baseGraphData.nodes, allLinks))
@@ -1335,6 +1349,7 @@ function generateAllNodePages() {
   publishProfileDirectory(baseGraphData.nodes);
 
   eventPages.generateEventPages({ nodes: baseGraphData.nodes, ogCards: OG_CARDS, nodeTemplate: template });
+  guidePages.generateGuidePages({ nodes: baseGraphData.nodes, links: allLinks, ogCards: OG_CARDS, nodeTemplate: template });
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const lastmod = resolveLastmods(sitemapPaths(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY }));

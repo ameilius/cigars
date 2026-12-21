@@ -329,10 +329,14 @@ h1, h2, .font-display,
 .ig-link .x-link__mark {
     overflow: visible;
 }
-/* Too narrow for the nav plus two icons: the footer carries both links */
-@media (max-width: 374px) {
+/* Too narrow for the five-link nav plus two icons: the footer carries both links */
+@media (max-width: 439px) {
     .site-header .site-social {
         display: none;
+    }
+    .site-header .site-brand,
+    .site-header .site-logo {
+        flex-shrink: 0;
     }
 }
 @media (min-width: 1024px) {

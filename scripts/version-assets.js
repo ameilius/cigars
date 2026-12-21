@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
-const GENERATED_DIRS = ['node', 'events'];
+const GENERATED_DIRS = ['node', 'events', 'guides'];
 const TAG_RE = /(<(?:link|script)\b[^>]*?\s(?:href|src)=")([^"]+?\.(?:css|js))(?:\?[^"#]*)?(")/gi;
 
 const hashCache = new Map();

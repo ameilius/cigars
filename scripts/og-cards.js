@@ -185,6 +185,50 @@ function nodeSvg(card) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${parts.join('')}</svg>`;
 }
 
+/** Guide cards: big title (up to 3 lines) plus a row of graph stat chips. */
+function fitGuideTitle(title) {
+  const maxW = 1040;
+  for (let size = 68; size >= 48; size -= 2) {
+    const lines = wrap(fonts.serif, title, size, maxW, 2);
+    if (!lines[lines.length - 1].endsWith('\u2026')) return { size, lines };
+  }
+  return { size: 48, lines: wrap(fonts.serif, title, 48, maxW, 2) };
+}
+
+function guideSvg(card) {
+  const parts = [frame()];
+  parts.push(wordmark(80, 116));
+  if (card.typeLabel) parts.push(pill(card.typeLabel.toUpperCase(), W - 80, 112));
+
+  const { size, lines } = fitGuideTitle(card.name);
+  const lineH = size * 1.1;
+  let y = 214 + size * 0.55;
+  for (const line of lines) {
+    parts.push(textPath(fonts.serif, line, size, 80, y, C.cream));
+    y += lineH;
+  }
+  y = y - lineH + 34;
+  parts.push(`<rect x="80" y="${y}" width="140" height="3" fill="url(#goldline)"/>`);
+
+  // Stat chips along the lower third: number in serif, label in small caps.
+  const chips = (card.chips || []).slice(0, 3);
+  const colW = (W - 160) / 3;
+  const numY = H - 158;
+  chips.forEach((chip, i) => {
+    const x = 80 + i * colW;
+    if (i) parts.push(`<rect x="${x - 28}" y="${numY - 48}" width="1.5" height="82" fill="${C.gold}" fill-opacity="0.35"/>`);
+    parts.push(textPath(fonts.serif, chip.value, 56, x, numY, C.gold));
+    const label = wrap(fonts.sansBold, chip.label.toUpperCase(), 17, colW - 90, 1)[0];
+    parts.push(textPath(fonts.sansBold, label, 17, x, numY + 32, C.creamDim, { ls: 0.14, opacity: 0.9 }));
+  });
+
+  parts.push(textPath(fonts.sans, 'cigarnexus.app', 22, 80, H - 70, C.creamDim, { opacity: 0.8, ls: 0.04 }));
+  const dotX = 80 + width(fonts.sans, 'cigarnexus.app', 22, 0.04) + 18;
+  parts.push(`<circle cx="${dotX}" cy="${H - 77}" r="2.5" fill="${C.goldDim}"/>`);
+  parts.push(textPath(fonts.sans, 'Premium Cigar Industry Map', 22, dotX + 18, H - 70, C.goldDim, { ls: 0.04 }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${parts.join('')}</svg>`;
+}
+
 function defaultSvg(stats) {
   const parts = [frame()];
   parts.push(textPath(fonts.caps, 'Cigar Nexus', 104, W / 2, 400, C.gold, { anchor: 'middle', ls: 0.1 }));
@@ -231,7 +275,7 @@ async function buildOgCards(cards, { stats = '' } = {}) {
   const result = new Map();
   let rendered = 0;
 
-  const jobs = cards.map((c) => ({ id: c.id, h: hash(c), svg: () => nodeSvg(c),
+  const jobs = cards.map((c) => ({ id: c.id, h: hash(c), svg: () => (c.variant === 'guide' ? guideSvg(c) : nodeSvg(c)),
     marks: [{ h: 48, top: 116 - 39, left: () => 80 }] }));
   jobs.push({ id: '_default', h: hash({ stats }), svg: () => defaultSvg(stats),
     marks: [{ h: 150, top: 110, left: (md) => Math.round((W - md.width) / 2) }] });

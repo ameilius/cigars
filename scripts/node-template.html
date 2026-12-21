@@ -382,6 +382,13 @@
         .node-festivals a { color: #14817A; font-weight: 600; text-decoration: none; }
         .node-festivals a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
         .node-festivals__sep { margin: 0 .4rem; color: #CEA661; }
+        .node-guides { padding: 1rem 1.15rem; border: 1px solid #CFE0DC; border-left: 4px solid #CEA661; border-radius: 14px; background: linear-gradient(135deg, #F8FBFA 0%, #ECF4F2 100%); }
+        .node-guides .node-section-heading { margin-top: 0; }
+        .node-guides__list { list-style: none; margin: .55rem 0 0; padding: 0; display: grid; gap: .4rem; }
+        .node-guides__list a { color: #14817A; font-weight: 650; text-decoration: none; line-height: 1.35; }
+        .node-guides__list a:hover, .node-guides__all a:hover { color: #A67C3D; text-decoration: underline; text-underline-offset: 2px; }
+        .node-guides__all { margin: .6rem 0 0; font-size: 13px; }
+        .node-guides__all a { color: #3D5A55; font-weight: 600; text-decoration: none; }
      /* Porsche design system pass (Dec 2026): tokens from styles.css :root */
      /* 2. Type scale: node section headings go from 0.8rem to the 17 to 19px step */
      .node-section-heading, .node-section-label { font-size: var(--cn-fs-lg, 1.0625rem); line-height: 1.3; }
@@ -413,10 +420,11 @@
       <span class="site-social"><a class="x-link" href="https://x.com/cigarnexus" target="_blank" rel="me noopener noreferrer" aria-label="Cigar Nexus on X" title="Cigar Nexus on X"><svg class="x-link__mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a class="x-link ig-link" href="https://www.instagram.com/cigarnexus/" target="_blank" rel="me noopener noreferrer" aria-label="Cigar Nexus on Instagram" title="Cigar Nexus on Instagram"><svg class="x-link__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke-width="1"/></svg></a></span>
       </div>
       <div class="flex items-center gap-x-1 text-xs sm:text-sm">
-        <a href="/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Map</a>
-        <a href="/directory.html" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Directory</a>
-        <a href="/events/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
-        <a href="/about.html" class="px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
+        <a href="/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Map</a>
+        <a href="/directory.html" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Directory</a>
+        <a href="/guides/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Guides</a>
+        <a href="/events/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
+        <a href="/about.html" class="px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
       </div>
     </div>
   </header>
@@ -465,7 +473,7 @@
       </section>
 
       {{PRODUCT_LINES}}
-      {{RELATED}}
+      {{RELATED}}{{GUIDES}}
 
       <div class="node-cta-row">
         <a href="{{BACK_TO_MAP}}" class="node-cta-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#ECF4F2] bg-[#14817A] rounded-2xl hover:bg-[#0D5A55] transition-colors shadow-sm">
@@ -502,6 +510,7 @@
       <p class="mt-1">
         <a href="/">Return to Map</a>
         · <a href="/directory.html">Directory</a>
+        · <a href="/guides/">Guides</a>
         · <a href="/events/">Events</a>
         · <a href="/about.html">About</a>
         · <a href="/contact.html">Contact</a>

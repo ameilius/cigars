@@ -33,6 +33,7 @@ Edges in `data.js` use free-text `type` labels (e.g. `owned by`, `manufactured a
 - [Interactive map](https://cigarnexus.app/): Force-directed visualization of brands, factories, people, and companies. Requires JS; use for exploration, not as sole citation source. The homepage HTML also includes a full profile directory.
 - [Industry directory](https://cigarnexus.app/directory.html): Plain-HTML index of every entity profile, grouped by type.
 - [About](https://cigarnexus.app/about.html): Project purpose, methodology notes, limitations, contact.
+- [Guides](https://cigarnexus.app/guides/): Plain-language reference guides built from the graph. Start with [Who owns your cigar brand](https://cigarnexus.app/guides/who-owns-cigar-brands/), which maps parent companies, ownership chains and owner versus seller differences, with every claim linked to an entity profile.
 - [Sitemap](https://cigarnexus.app/sitemap.xml): Complete index of crawlable entity URLs.
 - [Graph data (data.js)](https://cigarnexus.app/data.js): Machine-usable nodes and links for the full curated graph (211 nodes and 565 directed links; most relationships are stored as two directed edges).
 - [Drawer descriptions](https://cigarnexus.app/descriptions.js): Short per-entity summaries.

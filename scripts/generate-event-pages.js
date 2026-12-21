@@ -139,15 +139,17 @@ function eventSitemapPaths(data) {
 
 /* ---------- shared page chrome (taken from the node template so it stays in sync) ---------- */
 
-function chromeFromNodeTemplate(templateHtml) {
+function chromeFromNodeTemplate(templateHtml, active = 'Events') {
   const style = (templateHtml.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
   let header = (templateHtml.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
   let footer = (templateHtml.match(/<footer class="site-footer">[\s\S]*?<\/footer>/) || [''])[0];
   if (!style || !header || !footer) throw new Error('events: could not extract chrome from node-template.html');
+  const hrefs = { Events: '/events/', Guides: '/guides/' };
+  if (!hrefs[active]) throw new Error('chromeFromNodeTemplate: unknown nav section ' + active);
   header = header.replace(/\.\.\/\.\.\//g, '/')
-    .replace('<a href="/events/" class="nav-link px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>',
-      '<a href="/events/" class="nav-link nav-link--active px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors" aria-current="page">Events</a>');
-  if (!header.includes('aria-current="page">Events</a>')) throw new Error('events: Events nav link missing in node-template.html');
+    .replace('<a href="' + hrefs[active] + '" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">' + active + '</a>',
+      '<a href="' + hrefs[active] + '" class="nav-link nav-link--active px-2 sm:px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors" aria-current="page">' + active + '</a>');
+  if (!header.includes('aria-current="page">' + active + '</a>')) throw new Error('events: ' + active + ' nav link missing in node-template.html');
   return { style, header, footer };
 }
 
@@ -581,6 +583,9 @@ function generateEventPages({ nodes, ogCards, nodeTemplate }) {
 }
 
 module.exports = {
+  chromeFromNodeTemplate,
+  footerFor,
+  mailtoFor,
   loadEventsData,
   festivalsByNode,
   buildNodeFestivalsHtml,

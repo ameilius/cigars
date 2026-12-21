@@ -80,6 +80,15 @@ jobs:
           grep -q '<loc>https://cigarnexus.app/directory.html</loc>' sitemap.xml
           grep -q '<loc>https://cigarnexus.app/privacy.html</loc>' sitemap.xml
           grep -q '<loc>https://cigarnexus.app/disclosures.html</loc>' sitemap.xml
+          test -f guides/index.html
+          test -f guides/who-owns-cigar-brands/index.html
+          grep -q '"@type": "Article"' guides/who-owns-cigar-brands/index.html
+          grep -q '"@type": "BreadcrumbList"' guides/who-owns-cigar-brands/index.html
+          grep -q '"@type": "CollectionPage"' guides/index.html
+          grep -q 'og/guide-who-owns-cigar-brands.jpg' guides/who-owns-cigar-brands/index.html
+          grep -q 'Featured in guides' node/stg/index.html
+          grep -q '<loc>https://cigarnexus.app/guides/</loc>' sitemap.xml
+          grep -q '<loc>https://cigarnexus.app/guides/who-owns-cigar-brands/</loc>' sitemap.xml
           HOME_LINKS=$(grep -o 'href="/node/[^"]*/"' index.html | wc -l | tr -d ' ')
           DIR_LINKS=$(grep -o 'href="/node/[^"]*/"' directory.html | wc -l | tr -d ' ')
           test "$HOME_LINKS" -eq "$NODE_COUNT"
@@ -144,6 +153,15 @@ jobs:
             grep -q '<loc>https://cigarnexus.app/directory.html</loc>' sitemap.xml
             grep -q '<loc>https://cigarnexus.app/privacy.html</loc>' sitemap.xml
             grep -q '<loc>https://cigarnexus.app/disclosures.html</loc>' sitemap.xml
+            test -f guides/index.html
+            test -f guides/who-owns-cigar-brands/index.html
+            grep -q '"@type": "Article"' guides/who-owns-cigar-brands/index.html
+            grep -q '"@type": "BreadcrumbList"' guides/who-owns-cigar-brands/index.html
+            grep -q '"@type": "CollectionPage"' guides/index.html
+            grep -q 'og/guide-who-owns-cigar-brands.jpg' guides/who-owns-cigar-brands/index.html
+            grep -q 'Featured in guides' node/stg/index.html
+            grep -q '<loc>https://cigarnexus.app/guides/</loc>' sitemap.xml
+            grep -q '<loc>https://cigarnexus.app/guides/who-owns-cigar-brands/</loc>' sitemap.xml
             echo "Sitemap OK: $SITEMAP_NODES node URLs"
             date -u +%Y-%m-%dT%H:%M:%SZ > deploy-stamp.txt
 
@@ -234,6 +252,11 @@ jobs:
           curl -fsS "https://cigarnexus.app/privacy.html" | grep -q 'local storage'
           curl -fsS "https://cigarnexus.app/disclosures.html" | grep -q 'Advertising'
           echo "Live privacy and disclosures OK"
+          GUIDE_BODY=$(curl -fsS "https://cigarnexus.app/guides/who-owns-cigar-brands/")
+          echo "$GUIDE_BODY" | grep -q '"@type": "Article"'
+          echo "$GUIDE_BODY" | grep -q 'href="/node/stg/"'
+          curl -fsS "https://cigarnexus.app/guides/" | grep -q "Cigar industry guides"
+          echo "Live guides OK"
 
       - name: Ping IndexNow (non-fatal)
         continue-on-error: true
