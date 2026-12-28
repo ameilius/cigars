@@ -767,6 +767,7 @@ nav[aria-label="Breadcrumb"] a:hover {
    ========================================================================== */
 .directory-page,
 .ev-page,
+.about-page,
 .guide-page:not(.node-page) {
   width: 100%;
   max-width: var(--measure-wide) !important;
