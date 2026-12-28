@@ -2415,12 +2415,12 @@ html body #drawer-mobile .connection-name:hover {
   color: #E2BC7A !important;
 }
 
-/* Elevated Notable Cigars pills in drawer */
+/* Elevated Notable Cigars pills in drawer - Option A (Luminous Mint-Teal) */
 html body #drawer-product-lines > span,
 html body #drawer-product-lines-mobile > span {
-  background: rgba(206, 166, 97, 0.11) !important;
-  border: 1px solid rgba(206, 166, 97, 0.38) !important;
-  color: #F4E9D6 !important;
+  background: rgba(38, 166, 154, 0.14) !important;
+  border: 1px solid rgba(38, 166, 154, 0.45) !important;
+  color: #92E4DA !important;
   font-weight: 500 !important;
   padding: 0.22rem 0.65rem !important;
   border-radius: 999px !important;
@@ -2429,8 +2429,9 @@ html body #drawer-product-lines-mobile > span {
 }
 html body #drawer-product-lines > span:hover,
 html body #drawer-product-lines-mobile > span:hover {
-  background: rgba(206, 166, 97, 0.2) !important;
-  border-color: rgba(206, 166, 97, 0.68) !important;
+  background: rgba(38, 166, 154, 0.22) !important;
+  border-color: rgba(38, 166, 154, 0.72) !important;
+  color: #B4F0E8 !important;
 }
 
 /* Node dossier connection cards & product line pills consistency */
@@ -2519,12 +2520,12 @@ html body .drawer-panel--howto #drawer-dedicated-link-mobile {
   display: none !important;
 }
 
-/* 2. Node dossier Notable Cigars & Product Lines pills + clean single-pill SERIES OF badge */
+/* 2. Node dossier Notable Cigars & Product Lines pills - Option A (Luminous Mint-Teal) */
 html body .product-chip,
 html body span.product-chip {
-  background: rgba(206, 166, 97, 0.11) !important;
-  border: 1px solid rgba(206, 166, 97, 0.38) !important;
-  color: #F4E9D6 !important;
+  background: rgba(38, 166, 154, 0.14) !important;
+  border: 1px solid rgba(38, 166, 154, 0.45) !important;
+  color: #92E4DA !important;
   font-weight: 500 !important;
   padding: 0.28rem 0.72rem !important;
   border-radius: 999px !important;
