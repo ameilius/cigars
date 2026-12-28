@@ -2640,3 +2640,71 @@ html body .node-cta-primary:hover {
   color: #0F0D0B !important;
   text-decoration: none !important;
 }
+
+/* ==========================================================================
+   MAP SEARCH AUTOCOMPLETE DROPDOWN CONTRAST & DARK SCROLLBARS
+   ========================================================================== */
+html body .map-hero__list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(206, 166, 97, 0.48) rgba(6, 26, 24, 0.92);
+}
+html body .map-hero__list::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+html body .map-hero__list::-webkit-scrollbar-track {
+  background: rgba(6, 26, 24, 0.92);
+  border-radius: 999px;
+}
+html body .map-hero__list::-webkit-scrollbar-thumb {
+  background: rgba(206, 166, 97, 0.45);
+  border-radius: 999px;
+}
+html body .map-hero__list::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 166, 97, 0.72);
+}
+html body .map-hero__opt-name {
+  color: #F4E9D6 !important;
+  font-weight: 600 !important;
+}
+html body .map-hero__opt-meta {
+  color: #D4E4E0 !important;
+  opacity: 1 !important;
+}
+html body .map-hero__opt:hover,
+html body .map-hero__opt.is-active,
+html body .map-hero__opt[aria-selected="true"] {
+  background: rgba(206, 166, 97, 0.22) !important;
+}
+html body .map-hero__opt:hover .map-hero__opt-name,
+html body .map-hero__opt.is-active .map-hero__opt-name,
+html body .map-hero__opt[aria-selected="true"] .map-hero__opt-name {
+  color: #FFF8EC !important;
+}
+html body .map-hero__opt:hover .map-hero__opt-meta,
+html body .map-hero__opt.is-active .map-hero__opt-meta,
+html body .map-hero__opt[aria-selected="true"] .map-hero__opt-meta {
+  color: #EFE7D8 !important;
+}
+html body .map-hero__empty {
+  color: #D4E4E0 !important;
+}
+
+/* Cmd-K Jump Bar results dark scrollbar */
+#cn-jump-results {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(206, 166, 97, 0.42) #161310;
+}
+#cn-jump-results::-webkit-scrollbar {
+  width: 7px;
+}
+#cn-jump-results::-webkit-scrollbar-track {
+  background: #161310;
+}
+#cn-jump-results::-webkit-scrollbar-thumb {
+  background: rgba(206, 166, 97, 0.38);
+  border-radius: 999px;
+}
+#cn-jump-results::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 166, 97, 0.65);
+}
