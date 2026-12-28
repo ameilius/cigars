@@ -2057,3 +2057,46 @@ body[data-filter-mode="opt3"] #filter-chips.cn-swipe-strip {
   scrollbar-width: none !important;
   padding-right: 40px !important;
 }
+
+/* ==========================================================================
+   HOW TO EXPLORE DRAWER STEPS (HUMIDOR ATELIER DARK SURFACE)
+   ========================================================================== */
+.howto__lead {
+  color: var(--cn-text-secondary);
+}
+.howto__dot--family {
+  background: var(--cn-accent-teal);
+}
+.howto__dot--corporate {
+  background: var(--cn-accent-brass);
+}
+.howto__dot--factory {
+  background: var(--cn-accent-terracotta);
+}
+.howto__step {
+  background: var(--cn-bg-surface-2);
+  border: 1px solid var(--cn-border-subtle);
+  border-radius: var(--cn-radius-md);
+}
+.howto__mark {
+  background: rgba(206, 166, 97, 0.14);
+  border: 1px solid rgba(206, 166, 97, 0.32);
+  color: var(--cn-accent-brass-bright);
+  font-family: var(--cn-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.howto__copy {
+  color: var(--cn-text-secondary);
+}
+.howto__copy strong {
+  color: var(--cn-text-primary);
+  font-family: var(--cn-font-display);
+  font-weight: 600;
+}
+.howto__gestures span {
+  background: var(--cn-bg-surface-2);
+  border: 1px solid var(--cn-border-subtle);
+  color: var(--cn-text-muted);
+  font-family: var(--cn-font-mono);
+}
