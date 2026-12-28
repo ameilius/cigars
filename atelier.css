@@ -2476,3 +2476,167 @@ html body .node-conn-card:hover {
 #drawer-mobile::-webkit-scrollbar-thumb:hover {
   background: rgba(206, 166, 97, 0.6);
 }
+
+/* ==========================================================================
+   SITE-WIDE CONTRAST & LEGACY DARK-TEAL ELIMINATION (WCAG AA+ ON DARK)
+   ========================================================================== */
+
+/* 1. How to Explore legend pills (Family, Corporate, Factory) + hide empty action box */
+html body .howto__key {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+  margin: 0 0 0.85rem !important;
+}
+html body .howto__key span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  padding: 0.24rem 0.65rem !important;
+  border-radius: 999px !important;
+  background: #241F1A !important;
+  border: 1px solid rgba(206, 166, 97, 0.3) !important;
+  color: #F4E9D6 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+html body .howto__dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+html body .howto__dot--family { background: #26A69A !important; }
+html body .howto__dot--corporate { background: #E2BC7A !important; }
+html body .howto__dot--factory { background: #D97736 !important; }
+
+html body #drawer-dedicated-link:empty,
+html body #drawer-dedicated-link-mobile:empty,
+html body .drawer-panel--guide #drawer-dedicated-link,
+html body .drawer-panel--howto #drawer-dedicated-link-mobile {
+  display: none !important;
+}
+
+/* 2. Node dossier Notable Cigars & Product Lines pills + clean single-pill SERIES OF badge */
+html body .product-chip,
+html body span.product-chip {
+  background: rgba(206, 166, 97, 0.11) !important;
+  border: 1px solid rgba(206, 166, 97, 0.38) !important;
+  color: #F4E9D6 !important;
+  font-weight: 500 !important;
+  padding: 0.28rem 0.72rem !important;
+  border-radius: 999px !important;
+}
+html body .connection-role .connection-type {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #E2BC7A !important;
+}
+html body .connection-role .connection-card__dir {
+  color: #CEA661 !important;
+}
+
+/* 3. Skip link contrast (dark ink on brass) */
+html body a.skip-link,
+html body .skip-link {
+  color: #0F0D0B !important;
+  background: #CEA661 !important;
+}
+
+/* 4. Homepage directory links & "Open the full directory" */
+html body a.profile-directory__all {
+  color: #E2BC7A !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+html body a.profile-directory__all:hover {
+  color: #F4D59A !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+html body .profile-directory__group a,
+html body .profile-directory__list a {
+  color: #F4E9D6 !important;
+}
+html body .profile-directory__group a:hover,
+html body .profile-directory__list a:hover {
+  color: #E2BC7A !important;
+}
+
+/* 5. Changelog dates & prose links across About, Disclosures, Privacy, Changelog, Directory, Guides, Events, Nodes */
+html body time.changelog-entry__date {
+  color: #E2BC7A !important;
+}
+html body a.x-link.x-link--text,
+html body a.x-link--text,
+html body .dir-subnav a,
+html body .page-head__links a,
+html body .node-page .page-head a,
+html body .changelog-page a,
+html body .prose-card a,
+html body .legal-card a,
+html body article a:not(.drawer-profile-link):not(.ev-cta):not(.contact-submit),
+html body main.node-page > p a,
+html body main.node-page section a:not(.drawer-profile-link):not(.ev-cta):not(.node-conn-card):not(.connection-card__link):not(.contact-submit),
+html body .site-main a.text-\[\#14817A\],
+html body a.text-\[\#14817A\],
+html body span.text-\[\#14817A\],
+html body .text-\[\#14817A\] {
+  color: #E2BC7A !important;
+}
+html body a.x-link.x-link--text:hover,
+html body a.x-link--text:hover,
+html body .dir-subnav a:hover,
+html body .page-head__links a:hover,
+html body .changelog-page a:hover,
+html body article a:not(.drawer-profile-link):not(.ev-cta):not(.contact-submit):hover,
+html body main.node-page section a:not(.drawer-profile-link):not(.ev-cta):not(.node-conn-card):not(.connection-card__link):not(.contact-submit):hover,
+html body a.text-\[\#14817A\]:hover {
+  color: #F4D59A !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Catch remaining legacy dark-teal or dark-ink inline Tailwind utility links on dark surfaces */
+html body main a:not([class*="bg-"]):not(.drawer-profile-link):not(.ev-cta):not(.contact-submit):not(.cn-nav__link):not(.nav-pill):not(.dir-tab):not(.ev-tab):not(.node-conn-card):not(.connection-card__link):not(.guide-card__title a):not(.skip-link):not(.site-footer__logo) {
+  color: #E2BC7A;
+}
+html body main a:not([class*="bg-"]):not(.drawer-profile-link):not(.ev-cta):not(.contact-submit):not(.cn-nav__link):not(.nav-pill):not(.dir-tab):not(.ev-tab):not(.node-conn-card):not(.connection-card__link):not(.skip-link):not(.site-footer__logo):hover {
+  color: #F4D59A;
+}
+html body .guide-card__title a,
+html body .guide-related__title,
+html body .connection-card__link {
+  color: #F4E9D6 !important;
+}
+html body .guide-card__title a:hover,
+html body .guide-related__title:hover,
+html body .connection-card__link:hover {
+  color: #E2BC7A !important;
+}
+/* Directory @cigarnexus badge/span & subhead links */
+html body .dir-head a,
+html body .dir-head span.text-\[\#14817A\],
+html body .page-head a,
+html body .page-head span[style*="14817A"],
+html body .x-link span {
+  color: #E2BC7A !important;
+}
+
+/* Primary node/guide CTA button ("View on interactive map") -> crisp Humidor Atelier brass + obsidian ink */
+html body a.node-cta-primary,
+html body .node-cta-primary {
+  background: #CEA661 !important;
+  border: 1px solid #CEA661 !important;
+  color: #0F0D0B !important;
+  font-weight: 700 !important;
+}
+html body a.node-cta-primary:hover,
+html body .node-cta-primary:hover {
+  background: #E2BC7A !important;
+  border-color: #E2BC7A !important;
+  color: #0F0D0B !important;
+  text-decoration: none !important;
+}
