@@ -2709,3 +2709,115 @@ html body .map-hero__empty {
 #cn-jump-results::-webkit-scrollbar-thumb:hover {
   background: rgba(206, 166, 97, 0.65);
 }
+
+/* ==========================================================================
+   NODE DOSSIER 3-TONE COLOR HIERARCHY & PRIMARY CTA BUTTON CONTRAST
+   ========================================================================== */
+
+/* Connection cards: crisp warm cream target names + cool warm-stone role badges */
+html body main.node-page section .connection-card__link {
+  color: #F4E9D6 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+html body main.node-page section .connection-card__link:hover {
+  color: #E2BC7A !important;
+  text-decoration: none !important;
+}
+html body main.node-page .connection-role {
+  background: #2B251F !important;
+  border: 1px solid rgba(244, 233, 214, 0.14) !important;
+  color: #C5B9A5 !important;
+}
+html body main.node-page .connection-role .connection-type {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #C5B9A5 !important;
+}
+html body main.node-page .connection-role .connection-card__dir {
+  color: #9A8F7E !important;
+}
+
+/* Also Made at This Factory pills: distinct elevated dark-cedar interactive buttons */
+html body main.node-page section .related-chip {
+  background: #241F1A !important;
+  background-color: #241F1A !important;
+  border: 1px solid rgba(206, 166, 97, 0.34) !important;
+  color: #F4E9D6 !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+html body main.node-page section .related-chip:hover {
+  background: #2C261F !important;
+  background-color: #2C261F !important;
+  border-color: #CEA661 !important;
+  color: #E2BC7A !important;
+  text-decoration: none !important;
+}
+
+/* Featured in Guides: warm cream titles, brass only on "All Cigar Nexus guides ->" CTA */
+html body main.node-page section.node-guides .node-guides__list a {
+  color: #F4E9D6 !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+html body main.node-page section.node-guides .node-guides__list a:hover {
+  color: #E2BC7A !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+html body main.node-page section.node-guides .node-guides__all a {
+  color: #E2BC7A !important;
+  font-weight: 600 !important;
+}
+html body main.node-page section.node-guides .node-guides__all a:hover {
+  color: #F4D59A !important;
+}
+
+/* Secondary utility links: muted warm parchment so primary buttons lead */
+html body main.node-page .node-cta-row a[href="/about.html"],
+html body main.node-page .node-cta-row .drawer-report-link,
+html body main.node-page .node-profile-actions .drawer-report-link {
+  color: #B9AE9D !important;
+  text-decoration: none !important;
+}
+html body main.node-page .node-cta-row a[href="/about.html"]:hover,
+html body main.node-page .node-cta-row .drawer-report-link:hover,
+html body main.node-page .node-profile-actions .drawer-report-link:hover {
+  color: #F4E9D6 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+/* Primary CTA button ("View on interactive map"): dark obsidian ink on solid brass (>= 7:1 contrast) */
+html body main.node-page .node-cta-row a.node-cta-primary,
+html body a.node-cta-primary,
+html body a.node-cta-primary * {
+  background: #CEA661 !important;
+  background-color: #CEA661 !important;
+  border-color: #CEA661 !important;
+  color: #14110E !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+html body a.node-cta-primary svg {
+  stroke: #14110E !important;
+  color: #14110E !important;
+  background: transparent !important;
+}
+html body main.node-page .node-cta-row a.node-cta-primary:hover,
+html body a.node-cta-primary:hover,
+html body a.node-cta-primary:hover * {
+  background: #E2BC7A !important;
+  background-color: #E2BC7A !important;
+  border-color: #E2BC7A !important;
+  color: #0F0D0B !important;
+  text-decoration: none !important;
+}
+html body a.node-cta-primary:hover svg {
+  stroke: #0F0D0B !important;
+  color: #0F0D0B !important;
+  background: transparent !important;
+}
