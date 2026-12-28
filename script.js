@@ -2279,13 +2279,15 @@ function showDrawer(node, options = {}) {
   const logoImgMobile = document.getElementById('drawer-logo-mobile');
   const visual = getNodeVisual(node);
 
+  const isLightPlateLogo = (src) => !!(src && window.CN_LIGHT_PLATE_LOGOS && window.CN_LIGHT_PLATE_LOGOS.has(String(src).replace(/^\/+/, '')));
   const applyDrawerVisual = (container, img) => {
     if (!container || !img) return;
-    container.classList.remove('drawer-image-container--person');
+    container.classList.remove('drawer-image-container--person', 'cn-logo-plate--light');
     if (visual) {
       img.src = visual.src;
       img.alt = `${name} ${visual.altSuffix}`;
       if (visual.kind === 'photo') container.classList.add('drawer-image-container--person');
+      else if (isLightPlateLogo(visual.src)) container.classList.add('cn-logo-plate--light');
       container.classList.remove('hidden');
     } else {
       container.classList.add('hidden');
@@ -2741,8 +2743,9 @@ function buildIntroHouseButtons(mobile) {
   const buttons = HOME_HOUSES.map(({ id, name }) => {
     const node = nodesById.get(id);
     if (!node) return '';
+    const logoPlate = (node.logo && window.CN_LIGHT_PLATE_LOGOS && window.CN_LIGHT_PLATE_LOGOS.has(String(node.logo).replace(/^\/+/, ''))) ? ' cn-logo-plate--light' : '';
     const logo = node.logo
-      ? `<span class="intro-house__logo"><img src="${escapeHtmlAttr(node.logo)}" alt=""></span>`
+      ? `<span class="intro-house__logo${logoPlate}"><img src="${escapeHtmlAttr(node.logo)}" alt=""></span>`
       : '';
     return `<button type="button" class="intro-house" data-example-id="${id}">${logo}<span class="intro-house__name">${escapeMetaLabel(name)}</span></button>`;
   }).join('');

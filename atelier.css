@@ -2100,3 +2100,127 @@ body[data-filter-mode="opt3"] #filter-chips.cn-swipe-strip {
   color: var(--cn-text-muted);
   font-family: var(--cn-font-mono);
 }
+
+/* ==========================================================================
+   MAP LEGEND (COLLAPSED, EXPANDED & MOBILE FLOW) - HUMIDOR ATELIER
+   ========================================================================== */
+.graph-legend,
+.graph-legend--flow,
+.graph-legend--overlay.graph-legend--expanded {
+  background: rgba(22, 19, 16, 0.96) !important;
+  border: 1px solid var(--cn-border-medium) !important;
+  border-radius: var(--cn-radius-lg) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cn-text-primary);
+}
+.graph-legend--overlay:not(.graph-legend--expanded) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.graph-legend__expand-toggle {
+  background: rgba(22, 19, 16, 0.92);
+  border: 1px solid var(--cn-border-medium);
+  color: var(--cn-text-primary);
+  font-family: var(--cn-font-sans);
+}
+.graph-legend__expand-toggle:hover,
+.graph-legend__expand-toggle:focus-visible {
+  background-color: var(--cn-bg-surface-2) !important;
+  border-color: var(--cn-accent-brass);
+  color: var(--cn-accent-brass-bright);
+}
+.graph-legend--overlay.graph-legend--expanded .graph-legend__expand-toggle,
+.graph-legend--flow .graph-legend__expand-toggle {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--cn-accent-brass) !important;
+  font-family: var(--cn-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.graph-legend--overlay.graph-legend--expanded .graph-legend__expand-toggle:hover,
+.graph-legend--flow .graph-legend__expand-toggle:hover {
+  color: var(--cn-accent-brass-bright) !important;
+  background: transparent !important;
+}
+.graph-legend__title {
+  color: var(--cn-accent-brass) !important;
+  font-family: var(--cn-font-mono);
+}
+.graph-legend__item,
+.graph-legend__label,
+.graph-legend__body {
+  color: var(--cn-text-secondary) !important;
+}
+.graph-legend__section + .graph-legend__section,
+.graph-legend__divider {
+  border-color: var(--cn-border-subtle) !important;
+}
+
+/* ==========================================================================
+   SMART LOGO BACKING PLATES (DARK LOGOS ON WARM PARCHMENT, LIGHT ON OBSIDIAN)
+   ========================================================================== */
+.node-logo-box.cn-logo-plate--light,
+#drawer-logo-container.cn-logo-plate--light,
+#drawer-logo-container-mobile.cn-logo-plate--light,
+.intro-house__logo.cn-logo-plate--light {
+  background: #EFE9DC !important;
+  border: 1px solid rgba(206, 166, 97, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+.intro-house__logo.cn-logo-plate--light {
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+/* Legend text legibility + dark plate for white-on-transparent logos */
+.graph-legend__item,
+.graph-legend__label,
+.graph-legend__links-rows,
+.graph-legend__links-rows span,
+.graph-legend__link-row,
+.graph-legend__links-toggle {
+  color: var(--cn-text-primary) !important;
+}
+.graph-legend__note {
+  color: var(--cn-text-muted) !important;
+}
+.graph-legend__links-heading {
+  color: var(--cn-accent-brass) !important;
+  font-family: var(--cn-font-mono);
+}
+.graph-legend__links {
+  border-top-color: var(--cn-border-subtle) !important;
+}
+.node-logo-box.cn-logo-plate--dark {
+  background: #14110E !important;
+  border: 1px solid rgba(206, 166, 97, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* High-specificity overrides so dark logos in drawers and legend labels always win */
+html body #drawer #drawer-logo-container.cn-logo-plate--light,
+html body #drawer-mobile #drawer-logo-container-mobile.cn-logo-plate--light,
+html body #drawer-logo-container.cn-logo-plate--light,
+html body #drawer-logo-container-mobile.cn-logo-plate--light,
+html body .node-logo-box.cn-logo-plate--light,
+html body .intro-house__logo.cn-logo-plate--light {
+  background: #EFE9DC !important;
+  background-color: #EFE9DC !important;
+  border: 1px solid rgba(206, 166, 97, 0.45) !important;
+}
+html body .graph-legend .graph-legend__nodes .graph-legend__item,
+html body .graph-legend .graph-legend__nodes .graph-legend__label,
+html body .graph-legend .graph-legend__links .graph-legend__links-rows,
+html body .graph-legend .graph-legend__links .graph-legend__links-rows span,
+html body .graph-legend .graph-legend__links .graph-legend__links-toggle {
+  color: #F4E9D6 !important;
+}
+html body .graph-legend .graph-legend__nodes .graph-legend__note {
+  color: #B9AE9D !important;
+}
