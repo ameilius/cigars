@@ -97,10 +97,18 @@
     });
   }
 
+  // Accent-insensitive matching so "padron" finds Padrón and "esteli" finds Estelí.
+  function foldText(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
   function scoreItem(item, q) {
-    const name = item.name.toLowerCase();
-    const meta = (item.meta || "").toLowerCase();
-    const kind = (item.kind || "").toLowerCase();
+    const name = foldText(item.name);
+    const meta = foldText(item.meta);
+    const kind = foldText(item.kind);
     if (name === q) return 100;
     if (name.startsWith(q)) return 80;
     if (name.includes(q)) return 60;
@@ -113,7 +121,7 @@
     const countEl = document.getElementById("cn-jump-count");
     if (!listEl || !items) return;
 
-    const q = (rawQuery || "").trim().toLowerCase();
+    const q = foldText(rawQuery).trim();
     if (!q) {
       filtered = items.slice(0, 12);
     } else {

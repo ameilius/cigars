@@ -2893,3 +2893,337 @@ html body #main span.product-chip {
   border: 1px solid rgba(38, 166, 154, 0.45) !important;
   color: #92E4DA !important;
 }
+
+/* ==========================================================================
+   404 PAGE (Humidor Atelier retheme)
+   The Dec 27 rework dropped the old inline 404 styles; these restore the
+   layout with Atelier surfaces, brass hairlines, and the 1160px container.
+   ========================================================================== */
+main.error404 {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: var(--space-8) var(--page-gutter) var(--space-12);
+  box-sizing: border-box;
+}
+
+.error404-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 70% 80% at 8% 0%, rgba(206, 166, 97, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(38, 166, 154, 0.12), transparent 55%),
+    linear-gradient(160deg, var(--cn-surface-alt) 0%, var(--cn-surface) 55%, var(--cn-bg-elevated) 100%);
+  border: var(--border-default);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(244, 233, 214, 0.05);
+}
+.error404-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(206, 166, 97, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(206, 166, 97, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 30% 40%, #000 10%, transparent 75%);
+  pointer-events: none;
+}
+
+.error404-hero__grid {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .error404-hero__grid {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+}
+
+.error404-constellation {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+}
+/* Recolor the inline SVG to Atelier brass, mint teal, and ember */
+.error404-constellation line { stroke: rgba(38, 166, 154, 0.75); }
+.error404-constellation line:nth-of-type(2) { stroke: rgba(206, 166, 97, 0.8); }
+.error404-constellation .link-lost { stroke: var(--cn-brass); stroke-dasharray: 3 7; animation: error404-dash 2.8s linear infinite; }
+.error404-constellation .link-live { stroke-dasharray: 4 6; }
+.error404-constellation circle { stroke: var(--cn-surface); }
+.error404-constellation circle:nth-of-type(1) { fill: var(--cn-teal); }
+.error404-constellation circle:nth-of-type(2) { fill: var(--cn-brass); }
+.error404-constellation circle:nth-of-type(3) { fill: var(--cn-teal); }
+.error404-constellation circle:nth-of-type(4) { fill: var(--cn-terracotta); }
+.error404-constellation .node-lost-ring {
+  stroke: var(--cn-brass);
+  animation: error404-pulse 2.4s ease-in-out infinite;
+  transform-origin: 168px 44px;
+  transform-box: view-box;
+}
+.error404-constellation circle:last-of-type { stroke: var(--cn-brass-bright); }
+@keyframes error404-dash { to { stroke-dashoffset: -40; } }
+@keyframes error404-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.9; } }
+
+.error404-kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-brass);
+}
+.error404-code {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--cn-brass);
+  text-shadow: 0 0 32px rgba(206, 166, 97, 0.22);
+}
+.error404-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--cn-ink);
+}
+.error404-lead {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--cn-ink-secondary);
+}
+
+.error404-path {
+  display: none;
+  margin: var(--space-4) 0 0;
+  padding: 0.4rem 0.7rem;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--cn-ink-secondary);
+  background: var(--cn-bg);
+  border: var(--border-default);
+  border-radius: var(--radius-sm);
+}
+.error404-path.is-visible { display: inline-block; }
+.error404-path.is-visible::before {
+  content: "404 ";
+  color: var(--cn-terracotta);
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.error404-suggest {
+  display: none;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(38, 166, 154, 0.1);
+  border: 1px solid rgba(38, 166, 154, 0.4);
+  border-left: 3px solid var(--cn-teal);
+  border-radius: var(--radius-md);
+}
+.error404-suggest.is-visible { display: block; }
+.error404-suggest p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--cn-ink-secondary);
+}
+.error404-suggest a {
+  color: var(--cn-brass-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 188, 122, 0.45);
+  text-underline-offset: 3px;
+}
+.error404-suggest a:hover { color: var(--cn-ink); text-decoration-color: var(--cn-ink); }
+
+.error404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+.error404-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std);
+}
+.error404-btn:active { transform: scale(0.985); }
+.error404-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.error404-btn--primary {
+  background: var(--cn-brass);
+  color: var(--cn-ink-on-brass);
+  border: 1px solid var(--cn-brass-bright);
+  box-shadow: 0 8px 22px -10px rgba(206, 166, 97, 0.65);
+}
+.error404-btn--primary:hover { background: var(--cn-brass-bright); color: var(--cn-ink-on-brass); }
+.error404-btn--ghost {
+  background: var(--cn-bg-elevated);
+  color: var(--cn-ink);
+  border: var(--border-strong);
+}
+.error404-btn--ghost:hover {
+  background: var(--cn-surface-hover);
+  border-color: var(--cn-brass);
+  color: var(--cn-brass-bright);
+}
+
+.error404-section { margin-top: var(--space-10); }
+.error404-section__label {
+  position: relative;
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cn-brass);
+}
+.error404-section__label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cn-brass);
+}
+
+.error404-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 600px) {
+  .error404-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .error404-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.error404-card {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--cn-surface);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  color: var(--cn-ink);
+  text-decoration: none;
+  box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.7);
+  transition: transform var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std);
+}
+.error404-card:hover {
+  transform: translateY(-2px);
+  background: var(--cn-surface-alt);
+  border-color: rgba(206, 166, 97, 0.5);
+  box-shadow: var(--shadow-card);
+}
+.error404-card:active { transform: translateY(0); }
+.error404-card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.error404-card__dot {
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.45rem;
+  border-radius: var(--radius-pill);
+}
+.error404-card__dot--family { background: var(--cn-teal); box-shadow: 0 0 0 3px rgba(38, 166, 154, 0.18); }
+.error404-card__dot--corporate { background: var(--cn-brass); box-shadow: 0 0 0 3px rgba(206, 166, 97, 0.18); }
+.error404-card__dot--factory { background: var(--cn-terracotta); box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.18); }
+.error404-card__dot--map { background: var(--cn-brass); }
+.error404-card h3 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--cn-ink);
+}
+.error404-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--cn-ink-secondary);
+}
+.error404-card__meta {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cn-ink-muted);
+}
+
+.error404-note {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--cn-ink-muted);
+}
+.error404-note a {
+  color: var(--cn-brass-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.error404-note a:hover { color: var(--cn-ink); }
+
+@media (max-width: 759px) {
+  .error404-constellation { max-width: 170px; }
+}
+@media (max-width: 480px) {
+  .error404-actions .error404-btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error404-constellation .link-lost,
+  .error404-constellation .node-lost-ring { animation: none; }
+  .error404-card,
+  .error404-btn { transition: none; }
+  .error404-card:hover { transform: none; }
+}
+
+/* 404 buttons and cards are links inside main; beat the generic main-link brass color */
+html body main.error404 a.error404-btn--primary,
+html body main.error404 a.error404-btn--primary:hover { color: var(--cn-ink-on-brass) !important; }
+html body main.error404 a.error404-btn--ghost { color: var(--cn-ink) !important; }
+html body main.error404 a.error404-btn--ghost:hover { color: var(--cn-brass-bright) !important; }
+html body main.error404 a.error404-card,
+html body main.error404 a.error404-card:hover { color: var(--cn-ink) !important; }

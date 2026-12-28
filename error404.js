@@ -54,6 +54,8 @@
 
         function cleanSlug(value) {
           return String(value || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLowerCase()
             .replace(/[^a-z0-9-]+/g, '')
             .replace(/^-+|-+$/g, '');
@@ -97,7 +99,7 @@
           for (var k = 0; k < PROFILES.length; k++) {
             var candidate = PROFILES[k];
             var score = distance(slug, candidate.id);
-            if (candidate.name.toLowerCase().indexOf(slug) !== -1) score = Math.min(score, 1);
+            if (candidate.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().indexOf(slug) !== -1) score = Math.min(score, 1);
             if (score < bestScore) {
               bestScore = score;
               best = candidate;
