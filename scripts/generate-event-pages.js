@@ -140,13 +140,15 @@ function eventSitemapPaths(data) {
 /* ---------- shared page chrome (taken from the node template so it stays in sync) ---------- */
 
 function chromeFromNodeTemplate(templateHtml, active = 'Events') {
-  const style = (templateHtml.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
+  const style = '<link rel="stylesheet" href="/tokens.css">\n    <link rel="stylesheet" href="/atelier.css">';
   let header = (templateHtml.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
   let footer = (templateHtml.match(/<footer class="site-footer">[\s\S]*?<\/footer>/) || [''])[0];
-  if (!style || !header || !footer) throw new Error('events: could not extract chrome from node-template.html');
+  if (!header || !footer) throw new Error('events: could not extract chrome from node-template.html');
   const hrefs = { Events: '/events/', Guides: '/guides/' };
   if (active !== null && !hrefs[active]) throw new Error('chromeFromNodeTemplate: unknown nav section ' + active);
   header = header.replace(/\.\.\/\.\.\//g, '/');
+  // Clear default active state inherited from node-template.html before applying section state
+  header = header.replace(/\s+nav-link--active/g, '').replace(/\s+aria-current="page"/g, '');
   if (active !== null) header = header
     .replace('<a href="' + hrefs[active] + '" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">' + active + '</a>',
       '<a href="' + hrefs[active] + '" class="nav-link nav-link--active px-2 sm:px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors" aria-current="page">' + active + '</a>');
@@ -213,7 +215,7 @@ function head({ title, description, canonical, ogImage, ogAlt, ogType, jsonld, c
     <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/tailwind.css">
     <link rel="stylesheet" href="/styles.css?v=11">
     <link rel="stylesheet" href="/events.css?v=${EVENTS_CSS_VERSION}">
@@ -392,7 +394,7 @@ ${foot}
   ${footerFor(chrome, 'Cigar Nexus events', mailtoFor('Events calendar', canonical, 'festival'))}
 
   <script src="/events.js?v=${EVENTS_JS_VERSION}"></script>
-</body>
+  <script src="/jump-bar.js" defer><\/script>\n  <script src="/icons-atelier.js" defer><\/script>\n</body>
 </html>
 `;
 }
@@ -553,7 +555,7 @@ ${g.body.map(p => `        <p>${esc(p)}</p>`).join('\n')}
   ${footerFor(chrome, ev.name, mailto)}
 
   <script src="/node-page.js"></script>
-</body>
+  <script src="/jump-bar.js" defer><\/script>\n  <script src="/icons-atelier.js" defer><\/script>\n</body>
 </html>
 `;
 }

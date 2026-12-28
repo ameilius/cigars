@@ -13,14 +13,14 @@ const MARK_SVG = path.join(ROOT, 'logos', 'cigarnexus-svg-crop.svg'); // CN mono
 const OUT_DIR = path.join(ROOT, 'og');
 const W = 1200;
 const H = 630;
-const RENDER_VERSION = 7; // bump to force a full re-render
+const RENDER_VERSION = 8; // Humidor Atelier + Cartographic Atlas (Space Grotesk + Inter) // bump to force a full re-render
 
 const C = {
   gold: '#CEA661',
   goldDim: '#A8854A',
   cream: '#F4E9D6',
   creamDim: '#D9C8AE',
-  teal: '#14817A'
+  teal: '#26A69A'
 };
 
 let opentype;
@@ -34,10 +34,10 @@ function loadDeps() {
   sharp = require('sharp');
   const load = (f) => opentype.loadSync(path.join(FONT_DIR, f));
   fonts = {
-    serif: load('DMSerifDisplay-Regular.ttf'),
-    sans: load('Lato-Regular.ttf'),
-    sansBold: load('Lato-Bold.ttf'),
-    caps: load('CormorantSC-SemiBold.ttf')
+    serif: load('SpaceGrotesk-Bold.ttf'),
+    sans: load('Inter-Regular.ttf'),
+    sansBold: load('Inter-SemiBold.ttf'),
+    caps: load('SpaceGrotesk-SemiBold.ttf')
   };
 }
 

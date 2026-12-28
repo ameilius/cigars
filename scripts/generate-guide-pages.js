@@ -257,7 +257,7 @@ function headHtml({ title, description, canonical, ogImage, ogAlt, ogType, jsonl
     '    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:site" content="@cigarnexus">\n    <meta name="twitter:title" content="' + esc(title) + '">\n    <meta name="twitter:description" content="' + esc(description) + '">\n    <meta name="twitter:image" content="' + esc(ogImage) + '">\n    <meta name="twitter:image:alt" content="' + esc(ogAlt) + '">\n\n' +
     '    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />\n    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n    <link rel="shortcut icon" href="/favicon.ico" />\n    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />\n    <link rel="manifest" href="/site.webmanifest" />\n\n' +
     '    <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-    '    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">\n' +
+    '    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">\n' +
     '    <link rel="stylesheet" href="/tailwind.css">\n    <link rel="stylesheet" href="/styles.css?v=11">\n    <link rel="stylesheet" href="/guides.css?v=' + GUIDES_CSS_VERSION + '">\n\n' +
     '    <script type="application/ld+json">\n' + JSON.stringify(jsonld, null, 2).replace(/</g, '\\u003c') + '\n    <\/script>\n    ' + chrome.style + '\n</head>\n';
 }
@@ -359,7 +359,7 @@ function buildGuide(g, ctx) {
     '        <a href="/" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#14817A] border border-[#CFE0DC] rounded-2xl bg-white hover:border-[#CEA661] hover:bg-[#F8FBFA] transition-colors">Explore the map</a>\n' +
     '        <a href="/directory.html" class="inline-flex items-center gap-2 px-3 py-2.5 text-sm text-[#3D5A55] hover:text-[#14817A] transition-colors">Industry directory →</a>\n' +
     '        <a href="' + esc(mailto) + '" class="drawer-report-link" aria-label="Report a correction for this guide"><span class="drawer-report-link__label">Report a correction</span></a>\n      </div>\n    </article>\n  </main>\n\n  ' +
-    eventPages.footerFor(chrome, g.title, mailto) + '\n\n  <script src="/node-page.js"><\/script>\n</body>\n</html>\n';
+    eventPages.footerFor(chrome, g.title, mailto) + '\n\n  <script src="/node-page.js"><\/script>\n  <script src="/jump-bar.js" defer><\/script>\n  <script src="/icons-atelier.js" defer><\/script>\n</body>\n</html>\n';
   return { html, words, linkedIds: allIds };
 }
 
@@ -406,7 +406,7 @@ function buildHub(ctx) {
     '  <main id="main" tabindex="-1" class="guide-page max-w-screen-xl mx-auto px-6 py-10 sm:py-12">\n' +
     '    <header class="directory-page__hero mb-8">\n      <p class="profile-directory__kicker">Cigar Nexus</p>\n      <h1 class="directory-page__title">' + esc(HUB.h1) + '</h1>\n      <p class="directory-page__lede">' + esc(HUB.lede) + '</p>\n' +
     '      <p class="directory-page__actions"><a href="/">Explore the map</a> · <a href="/directory.html">Industry directory</a> · <a href="/events/">Events</a> · <a href="' + esc(mailto) + '">Report a correction</a></p>\n    </header>\n' +
-    '    <ul class="guide-cards">\n' + cards + '\n    </ul>\n  </main>\n\n  ' + eventPages.footerFor(chrome, 'Cigar Nexus guides', mailto) + '\n\n  <script src="/node-page.js"><\/script>\n</body>\n</html>\n';
+    '    <ul class="guide-cards">\n' + cards + '\n    </ul>\n  </main>\n\n  ' + eventPages.footerFor(chrome, 'Cigar Nexus guides', mailto) + '\n\n  <script src="/node-page.js"><\/script>\n  <script src="/jump-bar.js" defer><\/script>\n  <script src="/icons-atelier.js" defer><\/script>\n</body>\n</html>\n';
 }
 
 /**

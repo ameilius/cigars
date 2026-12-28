@@ -23,6 +23,7 @@ const { versionAssets } = require('./version-assets');
 const { resolveLastmods } = require('./sitemap-lastmod');
 const { syncFooters } = require('./sync-footer');
 const changelogPage = require('./generate-changelog-page');
+const { generateSearchIndex } = require('./generate-search-index');
 
 // One footer for every page and template: rewrite it before any template is read.
 syncFooters();
@@ -1360,6 +1361,7 @@ function generateAllNodePages() {
   eventPages.generateEventPages({ nodes: baseGraphData.nodes, ogCards: OG_CARDS, nodeTemplate: template });
   guidePages.generateGuidePages({ nodes: baseGraphData.nodes, links: allLinks, ogCards: OG_CARDS, nodeTemplate: template });
   changelogPage.generateChangelogPage({ nodeTemplate: template });
+  generateSearchIndex(baseGraphData.nodes);
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const lastmod = resolveLastmods(sitemapPaths(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY }));

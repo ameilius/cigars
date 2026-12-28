@@ -120,7 +120,7 @@ function buildPage(entries, chrome) {
     '    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:site" content="@cigarnexus">\n    <meta name="twitter:url" content="' + canonical + '">\n    <meta name="twitter:title" content="' + esc(TITLE) + '">\n    <meta name="twitter:description" content="' + esc(DESCRIPTION) + '">\n    <meta name="twitter:image" content="' + OG_IMAGE + '">\n    <meta name="twitter:image:alt" content="' + esc(OG_ALT) + '">\n\n' +
     '    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />\n    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n    <link rel="shortcut icon" href="/favicon.ico" />\n    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />\n    <link rel="manifest" href="/site.webmanifest" />\n\n' +
     '    <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-    '    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">\n' +
+    '    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">\n' +
     '    <link rel="stylesheet" href="/tailwind.css">\n    <link rel="stylesheet" href="/styles.css">\n\n' +
     '    <script type="application/ld+json">\n' + JSON.stringify(jsonld, null, 2).replace(/</g, '\\u003c') + '\n    <\/script>\n    ' + chrome.style + '\n</head>\n';
 
@@ -134,7 +134,7 @@ function buildPage(entries, chrome) {
     '    <div class="about-card changelog-card">\n' +
     '      <ol class="changelog">\n' + list + '\n      </ol>\n' +
     '    </div>\n' +
-    '  </main>\n\n  ' + chrome.footer + '\n\n  <script src="/node-page.js"><\/script>\n</body>\n</html>\n';
+    '  </main>\n\n  ' + chrome.footer + '\n\n  <script src="/node-page.js"><\/script>\n  <script src="/jump-bar.js" defer><\/script>\n  <script src="/icons-atelier.js" defer><\/script>\n</body>\n</html>\n';
 }
 
 function generateChangelogPage({ nodeTemplate }) {

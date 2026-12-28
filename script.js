@@ -19,9 +19,9 @@ function isFactoryNode(node) {
 }
 
 const NODE_COLORS = {
-  family: '#13817b',    // teal (family / independent)
-  corporate: '#CEA661', // gold (corporate / group)
-  factory: '#b45309',   // amber (factories / growers)
+  family: '#26A69A',    // luminous teal (family / independent)
+  corporate: '#E2BC7A', // burnished brass (corporate / parent group)
+  factory: '#D97736',   // warm terracotta (factories / growers)
 };
 
 function getNodeColor(node) {
@@ -55,9 +55,9 @@ function getNodeRadiusBase(node) {
 }
 
 const LINK_CATEGORIES = [
-  { key: 'ownership', label: 'Ownership', color: '#14817A', strokeWidth: 2.2, dash: null },
-  { key: 'production', label: 'Production', color: '#A67C3D', strokeWidth: 1.4, dash: '5 3' },
-  { key: 'partnership', label: 'Partnership', color: '#CEA661', strokeWidth: 1.4, dash: '2 4' },
+  { key: 'ownership', label: 'Ownership', color: '#26A69A', strokeWidth: 2.2, dash: null },
+  { key: 'production', label: 'Production', color: '#D97736', strokeWidth: 1.5, dash: '5 3' },
+  { key: 'partnership', label: 'Partnership', color: '#CEA661', strokeWidth: 1.5, dash: '2 4' },
 ];
 
 function getLinkCategory(link) {
@@ -710,7 +710,7 @@ function updateGraph() {
     .attr('class', 'node')
     .attr('r', d => getNodeRadius(d))
     .attr('fill', d => getNodeColor(d))
-    .attr('stroke', '#ECF4F2')
+    .attr('stroke', '#0F0D0B')
     .attr('stroke-width', 2.5)
     .attr('stroke-opacity', 0.9);
 
@@ -727,9 +727,9 @@ function updateGraph() {
     .attr('text-anchor', 'middle')
     .attr('dy', d => getNodeRadius(d) + 12)
     .attr('font-size', '9.5px')
-    .attr('fill', '#1A3330')
+    .attr('fill', '#F4E9D6')
     .attr('paint-order', 'stroke')
-    .attr('stroke', '#F6F8F7')
+    .attr('stroke', '#0F0D0B')
     .attr('stroke-width', 3)
     .attr('stroke-linejoin', 'round')
     .text(d => d.name)
@@ -3082,7 +3082,7 @@ window.CigarNexus = {
     chip.type = 'button';
     chip.className = 'legend-chip';
     chip.setAttribute('aria-expanded', 'false');
-    chip.innerHTML = '<span class="legend-chip__dots" aria-hidden="true"><i style="background:#13817b"></i><i style="background:#CEA661"></i><i style="background:#b45309"></i></span>Legend<span class="legend-chip__chev" aria-hidden="true">▸</span>';
+    chip.innerHTML = '<span class="legend-chip__dots" aria-hidden="true"><i style="background:#26A69A"></i><i style="background:#CEA661"></i><i style="background:#D97736"></i></span>Legend<span class="legend-chip__chev" aria-hidden="true">▸</span>';
     chip.addEventListener('click', () => {
       const open = legend.classList.toggle('legend-open');
       chip.setAttribute('aria-expanded', String(open));

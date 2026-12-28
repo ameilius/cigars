@@ -41,8 +41,8 @@
     <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/tailwind.css?v=20c36c0c30">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/tailwind.css?v=714bbc63b7">
     <link rel="stylesheet" href="/styles.css?v=9f129e04dc">
 
     <script type="application/ld+json">
@@ -77,308 +77,9 @@
     }
     </script>
 
-    <style>
-      .error404 {
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 56rem;
-        margin: 0 auto;
-        padding: 2rem 1.5rem 3.5rem;
-      }
-      @media (min-width: 768px) {
-        .error404 { padding: 2.75rem 1.5rem 4.25rem; }
-      }
-
-      .error404-hero {
-        position: relative;
-        overflow: hidden;
-        border-radius: 1.5rem;
-        padding: 1.75rem 1.35rem 1.85rem;
-        color: #f3efe6;
-        background:
-          radial-gradient(ellipse 90% 70% at 12% 0%, rgba(206, 166, 97, 0.16), transparent 52%),
-          radial-gradient(ellipse 70% 60% at 100% 100%, rgba(20, 129, 122, 0.18), transparent 50%),
-          linear-gradient(165deg, #1c1c1c 0%, #111111 48%, #0a0a0a 100%);
-        border: 1px solid rgba(206, 166, 97, 0.28);
-        box-shadow:
-          0 18px 48px -16px rgba(10, 10, 10, 0.45),
-          inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      }
-      @media (min-width: 640px) {
-        .error404-hero { padding: 2.15rem 2.15rem 2.1rem; }
-      }
-      .error404-hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(206, 166, 97, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(206, 166, 97, 0.045) 1px, transparent 1px);
-        background-size: 28px 28px;
-        mask-image: radial-gradient(ellipse 80% 75% at 50% 40%, #000 20%, transparent 75%);
-        pointer-events: none;
-      }
-
-      .error404-hero__grid {
-        position: relative;
-        display: grid;
-        gap: 1.5rem;
-        align-items: center;
-      }
-      @media (min-width: 720px) {
-        .error404-hero__grid {
-          grid-template-columns: 200px 1fr;
-          gap: 2rem;
-        }
-      }
-
-      .error404-constellation {
-        width: 100%;
-        max-width: 220px;
-        margin: 0 auto;
-        height: auto;
-        display: block;
-      }
-      .error404-constellation .link-live {
-        stroke-dasharray: 4 6;
-      }
-      .error404-constellation .link-lost {
-        stroke-dasharray: 3 7;
-        animation: error404-dash 2.8s linear infinite;
-      }
-      .error404-constellation .node-lost-ring {
-        animation: error404-pulse 2.4s ease-in-out infinite;
-        transform-origin: 168px 44px;
-      }
-      @keyframes error404-dash {
-        to { stroke-dashoffset: -40; }
-      }
-      @keyframes error404-pulse {
-        0%, 100% { opacity: 0.35; }
-        50% { opacity: 0.9; }
-      }
-
-      .error404-kicker {
-        font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #CEA661;
-        margin: 0 0 0.45rem;
-      }
-      .error404-code {
-        font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        font-size: clamp(3.4rem, 9vw, 5rem);
-        font-weight: 700;
-        line-height: 0.9;
-        letter-spacing: -0.04em;
-        color: #CEA661;
-        margin: 0 0 0.7rem;
-        text-shadow: 0 0 28px rgba(206, 166, 97, 0.22);
-      }
-      .error404-title {
-        font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        font-size: clamp(1.45rem, 3.4vw, 1.85rem);
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        color: #f6f3ec;
-        margin: 0 0 0.65rem;
-      }
-      .error404-lead {
-        margin: 0;
-        max-width: 38rem;
-        font-size: 1.02rem;
-        line-height: 1.65;
-        color: rgba(236, 244, 242, 0.78);
-      }
-      .error404-path {
-        display: none;
-        margin: 0.85rem 0 0;
-        padding: 0.45rem 0.7rem;
-        width: fit-content;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.75rem;
-        color: rgba(220, 220, 220, 0.72);
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(206, 166, 97, 0.2);
-        border-radius: 0.7rem;
-      }
-      .error404-path.is-visible { display: inline-block; }
-
-      .error404-suggest {
-        display: none;
-        margin-top: 1.15rem;
-        padding: 0.9rem 1rem;
-        background: rgba(236, 244, 242, 0.07);
-        border: 1px solid rgba(206, 166, 97, 0.28);
-        border-radius: 1rem;
-      }
-      .error404-suggest.is-visible { display: block; }
-      .error404-suggest p {
-        margin: 0 0 0.55rem;
-        font-size: 0.86rem;
-        color: rgba(236, 244, 242, 0.78);
-      }
-      .error404-suggest a {
-        color: #CEA661;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      .error404-suggest a:hover { text-decoration: underline; text-underline-offset: 2px; }
-
-      .error404-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.65rem;
-        margin-top: 1.35rem;
-      }
-      .error404-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        min-height: 2.75rem;
-        padding: 0.65rem 1.15rem;
-        border-radius: 1rem;
-        font-size: 0.92rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-      }
-      .error404-btn:active { transform: scale(0.985); }
-      .error404-btn--primary {
-        background: #CEA661;
-        color: #14817A;
-        border: 1px solid #b38c4f;
-        box-shadow: 0 6px 18px -8px rgba(206, 166, 97, 0.7);
-      }
-      .error404-btn--primary:hover { background: #DBB978; }
-      .error404-btn--ghost {
-        background: transparent;
-        color: #DCEBE8;
-        border: 1px solid rgba(220, 235, 232, 0.28);
-      }
-      .error404-btn--ghost:hover {
-        border-color: rgba(206, 166, 97, 0.55);
-        color: #CEA661;
-      }
-
-      .error404-section {
-        margin-top: 2.25rem;
-      }
-      .error404-section__label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #3D5A55;
-        position: relative;
-        padding-left: 0.75rem;
-        margin: 0 0 0.9rem;
-      }
-      .error404-section__label::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 1px;
-        bottom: 1px;
-        width: 3px;
-        background: linear-gradient(to bottom, #CEA661, #DBB978);
-        border-radius: 2px;
-      }
-
-      .error404-grid {
-        display: grid;
-        gap: 0.7rem;
-        grid-template-columns: 1fr;
-      }
-      @media (min-width: 560px) {
-        .error404-grid { grid-template-columns: 1fr 1fr; }
-      }
-
-      .error404-card {
-        display: flex;
-        gap: 0.8rem;
-        align-items: flex-start;
-        padding: 0.95rem 1rem;
-        background: linear-gradient(180deg, #E8EFEC 0%, #DDE6E3 100%);
-        border: 1px solid #9AADA8;
-        border-radius: 1.1rem;
-        text-decoration: none;
-        color: inherit;
-        box-shadow: 0 8px 24px -14px rgba(10, 10, 10, 0.18), inset 0 1px 0 rgba(255,255,255,0.5);
-        transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-      }
-      .error404-card:hover {
-        border-color: #CEA661;
-        transform: translateY(-1px);
-        box-shadow: 0 12px 28px -14px rgba(10, 10, 10, 0.22), inset 0 1px 0 rgba(255,255,255,0.55);
-      }
-      .error404-card:active { transform: translateY(0); }
-      .error404-card__dot {
-        width: 0.55rem;
-        height: 0.55rem;
-        margin-top: 0.4rem;
-        border-radius: 999px;
-        flex-shrink: 0;
-      }
-      .error404-card__dot--family { background: #13817b; }
-      .error404-card__dot--corporate { background: #CEA661; }
-      .error404-card__dot--factory { background: #b45309; }
-      .error404-card__dot--map { background: #CEA661; box-shadow: 0 0 0 3px rgba(206, 166, 97, 0.22); }
-      .error404-card h3 {
-        font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        font-size: 1.02rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        color: #1A3330;
-        margin: 0 0 0.2rem;
-      }
-      .error404-card p {
-        margin: 0;
-        font-size: 0.84rem;
-        line-height: 1.45;
-        color: #3D5A55;
-      }
-      .error404-card__meta {
-        display: block;
-        margin-top: 0.35rem;
-        font-size: 0.68rem;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #5A726D;
-      }
-
-      .error404-note {
-        margin: 2rem 0 0;
-        font-size: 0.88rem;
-        line-height: 1.55;
-        color: #3D5A55;
-      }
-      .error404-note a {
-        color: #14817A;
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-      }
-      .error404-note a:hover { color: #CEA661; }
-
-      @media (prefers-reduced-motion: reduce) {
-        .error404-constellation .link-lost,
-        .error404-constellation .node-lost-ring {
-          animation: none;
-        }
-        .error404-card,
-        .error404-btn { transition: none; }
-        .error404-card:hover { transform: none; }
-      }
-    </style>
+    
+  <link rel="stylesheet" href="/tokens.css?v=3766094f86">
+  <link rel="stylesheet" href="/atelier.css?v=45f625498b">
 </head>
 <body class="text-[#1A3330]">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -400,7 +101,7 @@
                 <a href="/events/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
                 <a href="/about.html" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
             </div>
-        </div>
+         <button type="button" class="cn-jump-trigger" aria-label="Search Cigar Nexus (Command K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg><span class="cn-jump-trigger__label">Search</span><span class="cn-jump-trigger__kbd">⌘K</span></button> </div>
     </header>
 
     <main class="error404" id="main">
@@ -609,5 +310,7 @@
 
     <script src="/error404.js?v=f4ee66302c"></script>
 
+  <script src="/jump-bar.js?v=dcff0a1440" defer></script>
+  <script src="/icons-atelier.js?v=7fe4d67c73" defer></script>
 </body>
 </html>

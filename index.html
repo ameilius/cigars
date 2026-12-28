@@ -49,15 +49,15 @@
     <link rel="preload" href="fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="tailwind.css?v=20c36c0c30">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="tailwind.css?v=714bbc63b7">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <link rel="stylesheet" href="styles.css?v=9f129e04dc">
 
     <!-- Data + descriptions, then main script -->
     <script src="data.js?v=9b88f0b658"></script>
     <script src="descriptions.js?v=ef7ebcf9af"></script>
-    <script src="script.js?v=685dae694f" defer></script>
+    <script src="script.js?v=8d2c85896c" defer></script>
 
     <!-- JSON-LD Structured Data for SEO and LLMs -->
     <script type="application/ld+json">
@@ -111,6 +111,8 @@
       ]
     }
     </script>
+  <link rel="stylesheet" href="/tokens.css?v=3766094f86">
+  <link rel="stylesheet" href="/atelier.css?v=45f625498b">
 </head>
 <body class="text-[#1A3330]">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -153,14 +155,14 @@
                     <span id="search-mobile-badge" class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#CEA661] ring-2 ring-[#0a0a0a]" aria-hidden="true"></span>
                 </button>
                 <div class="flex items-center gap-x-1 text-xs sm:text-sm">
-                    <a href="index.html" class="nav-link nav-link--active px-2 sm:px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors">Map</a>
+                    <a href="index.html" class="nav-link nav-link--active px-2 sm:px-3 py-1.5 rounded-2xl text-[#CEA661] font-medium transition-colors" aria-current="page">Map</a>
                     <a href="/directory.html" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Directory</a>
                     <a href="/guides/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Guides</a>
                     <a href="/events/" class="nav-link px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">Events</a>
                     <a href="about.html" class="px-2 sm:px-3 py-1.5 hover:bg-white/10 rounded-2xl text-[#DCEBE8] transition-colors">About</a>
                 </div>
             </div>
-        </div>
+         <button type="button" class="cn-jump-trigger" aria-label="Search Cigar Nexus (Command K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg><span class="cn-jump-trigger__label">Search</span><span class="cn-jump-trigger__kbd">⌘K</span></button> </div>
     </header>
 
     <main id="main" tabindex="-1">
@@ -608,5 +610,7 @@
         </div>
     </div>
 
+  <script src="/jump-bar.js?v=dcff0a1440" defer></script>
+  <script src="/icons-atelier.js?v=7fe4d67c73" defer></script>
 </body>
 </html>
