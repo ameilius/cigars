@@ -218,6 +218,7 @@ var baseGraphData = {
                 { id: "quesada", name: "Quesada Cigars", type: "company", group: "family", country: "dominican", productLines: ["Quesada", "Casa Magna", "Vega Magna", "Oktoberfest", "Suspiro", "Reserva Privada"], seoDescription: "Quesada Cigars is the Quesada family's Dominican cigar company, run by sisters Raquel and Patricia Quesada. Its lines include Quesada, Casa Magna, Vega Magna and Oktoberfest." },
                 { id: "primatabac", name: "Prima Tabac (Villa González)", type: "factory", group: "family", country: "dominican", logo: "logos/primatabac.png", seoDescription: "Prima Tabac is David Davtian's independent cigar factory in Villa González, Santiago, Dominican Republic. It makes DAVTIAN Premium Cigars and private label cigars for other brands." },
                 { id: "davtian", name: "DAVTIAN Premium Cigars", type: "brand", group: "family", country: "dominican", productLines: ["Primus", "Habana", "Aristocrat", "Trinidad", "Dorado", "Mestizo"], logo: "logos/davtian.png", seoDescription: "DAVTIAN Premium Cigars is David Davtian's Dominican cigar brand, made at his Prima Tabac factory in Villa González. Lines include Primus, Habana, Aristocrat, Trinidad, Dorado and Mestizo." },
+                { id: "daviddavtian", name: "David Davtian", type: "person", group: "family", country: "dominican", photo: "logos/daviddavtian.jpg", seoDescription: "David Davtian founded DAVTIAN Premium Cigars in 2011 and owns Prima Tabac in Villa González, Santiago, Dominican Republic, which makes DAVTIAN and private-label cigars." },
             ],
             links: [
                 { source: "myfather", target: "pepin", type: "founded by" },
@@ -788,5 +789,7 @@ var baseGraphData = {
                 { source: "nestorplasencia", target: "quesada", type: "collaboration with (Casa Magna)" },
                 { source: "davtian", target: "primatabac", type: "manufactured at" },
                 { source: "primatabac", target: "davtian", type: "manufactures" },
+                { source: "davtian", target: "daviddavtian", type: "founded by" },
+                { source: "primatabac", target: "daviddavtian", type: "owned by" },
             ]
         };

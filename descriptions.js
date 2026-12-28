@@ -284,6 +284,7 @@ var drawerDescriptions = {
   "quesada": "Quesada Cigars is the Quesada family's Dominican cigar company, run by Raquel and Patricia Quesada. Its lines include Quesada, Casa Magna, Vega Magna and Oktoberfest. Quesada and Joya de Nicaragua share U.S. distribution through SAG Imports.",
   "primatabac": "Prima Tabac is David Davtian's independent cigar factory in Villa González, Santiago, DR. It rolls DAVTIAN Premium Cigars and private label and white label cigars for other brands, from 1,000 cigars.",
   "davtian": "DAVTIAN Premium Cigars is David Davtian's Dominican brand: Primus, Habana, Aristocrat, Trinidad, Dorado and Mestizo, rolled at his Prima Tabac factory in Villa González.",
+  "daviddavtian": "David Davtian founded DAVTIAN Premium Cigars in the Dominican Republic in 2011 and owns Prima Tabac in Villa González, Santiago, which produces DAVTIAN cigars and private-label blends.",
 };
 
 

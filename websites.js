@@ -100,6 +100,7 @@ var nodeWebsites = {
   pdr: { website: "https://pdrcigars.com" },
   primatabac: { website: "https://www.primatabac.com/", websiteLabel: "Prima Tabac" },
   davtian: { website: "https://www.davtiancigars.com/", websiteLabel: "DAVTIAN" },
+  daviddavtian: { website: "https://www.davtiancigars.com/", websiteLabel: "DAVTIAN" },
   pepin: { website: "https://myfathercigars.com", websiteLabel: "My Father Cigars" },
   perdomo: { website: "https://perdomocigars.com" },
   perdomofactory: { website: "https://perdomocigars.com", websiteLabel: "Perdomo Cigars" },
