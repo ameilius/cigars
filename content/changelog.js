@@ -9,6 +9,16 @@
  */
 module.exports = [
   {
+    date: '2026-12-28',
+    title: 'Visual refresh, quick search and new Dominican profiles',
+    items: [
+      'Refreshed the site with a new dark Humidor Atelier look across the [interactive map](/), [directory](/directory.html), [guides](/guides/), [events](/events/), profile pages and share preview cards.',
+      'Added a compact Filters menu on the map and a keyboard quick-jump bar (Cmd-K or /) to jump straight to any brand, factory, person or guide from anywhere on the site.',
+      'Added [DAVTIAN Premium Cigars](/node/davtian/), [Prima Tabac (Villa González)](/node/primatabac/) and founder [David Davtian](/node/daviddavtian/) to the map with verified connections and official imagery.',
+      'Improved mobile reading on [Guides](/guides/) tables so wider comparison tables stack cleanly on phones without horizontal scrolling.',
+    ],
+  },
+  {
     date: '2026-12-21',
     title: 'Guides, deeper profiles and a new footer',
     items: [
