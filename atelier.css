@@ -2711,45 +2711,91 @@ html body .map-hero__empty {
 }
 
 /* ==========================================================================
-   NODE DOSSIER 3-TONE COLOR HIERARCHY & PRIMARY CTA BUTTON CONTRAST
+   NODE DOSSIER 3-TONE COLOR HIERARCHY & DRAWER-STYLE INDUSTRY CONNECTIONS
+   Uses #main ID specificity (1,x,x) so no legacy :not() link rule can bleed brass.
    ========================================================================== */
 
-/* Connection cards: crisp warm cream target names + cool warm-stone role badges */
-html body main.node-page section .connection-card__link {
-  color: #F4E9D6 !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
+/* Industry Connections: mimic the map drawer's separated dark cards + mint-teal role pills */
+html body #main .connection-list,
+html body #main ul.connection-list,
+html body #main section[aria-labelledby="connections-heading"] ul {
+  display: grid !important;
+  gap: 0.65rem !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0.85rem 0 0 !important;
 }
-html body main.node-page section .connection-card__link:hover {
-  color: #E2BC7A !important;
-  text-decoration: none !important;
+html body #main .connection-card {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.65rem 1rem !important;
+  background: #201B16 !important;
+  background-color: #201B16 !important;
+  border: 1px solid rgba(244, 233, 214, 0.16) !important;
+  border-radius: 0.85rem !important;
+  padding: 0.8rem 1.05rem !important;
+  margin: 0 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
 }
-html body main.node-page .connection-role {
-  background: #2B251F !important;
-  border: 1px solid rgba(244, 233, 214, 0.14) !important;
-  color: #C5B9A5 !important;
+html body #main .connection-card--family { border-left: 3px solid #26A69A !important; }
+html body #main .connection-card--corporate { border-left: 3px solid #E2BC7A !important; }
+html body #main .connection-card--factory { border-left: 3px solid #D97736 !important; }
+html body #main .connection-card:hover {
+  background: #27211B !important;
+  background-color: #27211B !important;
+  border-color: rgba(206, 166, 97, 0.55) !important;
 }
-html body main.node-page .connection-role .connection-type {
+html body #main .connection-role {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
   background: transparent !important;
   border: 0 !important;
   padding: 0 !important;
-  color: #C5B9A5 !important;
 }
-html body main.node-page .connection-role .connection-card__dir {
-  color: #9A8F7E !important;
+html body #main .connection-role .connection-type {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(38, 166, 154, 0.14) !important;
+  border: 1px solid rgba(38, 166, 154, 0.45) !important;
+  color: #92E4DA !important;
+  border-radius: 0.45rem !important;
+  padding: 0.18rem 0.58rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  line-height: 1.25 !important;
+}
+html body #main .connection-role .connection-card__dir {
+  color: #8F8475 !important;
+  font-size: 0.85rem !important;
+}
+html body #main .connection-card__link {
+  color: #FAF4E8 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+html body #main .connection-card__link:hover {
+  color: #E2BC7A !important;
+  text-decoration: none !important;
 }
 
-/* Also Made at This Factory pills: distinct elevated dark-cedar interactive buttons */
-html body main.node-page section .related-chip {
-  background: #241F1A !important;
-  background-color: #241F1A !important;
-  border: 1px solid rgba(206, 166, 97, 0.34) !important;
+/* Also Made at This Factory pills: distinct elevated dark charcoal/cedar + neutral stone border */
+html body #main .related-chip {
+  background: #24201C !important;
+  background-color: #24201C !important;
+  border: 1px solid rgba(244, 233, 214, 0.22) !important;
   color: #F4E9D6 !important;
   font-weight: 500 !important;
   text-decoration: none !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
-html body main.node-page section .related-chip:hover {
+html body #main .related-chip:hover {
   background: #2C261F !important;
   background-color: #2C261F !important;
   border-color: #CEA661 !important;
@@ -2757,44 +2803,29 @@ html body main.node-page section .related-chip:hover {
   text-decoration: none !important;
 }
 
-/* Featured in Guides: warm cream titles, brass only on "All Cigar Nexus guides ->" CTA */
-html body main.node-page section.node-guides .node-guides__list a {
+/* Featured in Guides: warm-white links, brass ONLY on "All Cigar Nexus guides ->" */
+html body #main .node-guides__list a {
   color: #F4E9D6 !important;
   font-weight: 500 !important;
   text-decoration: none !important;
 }
-html body main.node-page section.node-guides .node-guides__list a:hover {
+html body #main .node-guides__list a:hover {
   color: #E2BC7A !important;
   text-decoration: underline !important;
   text-underline-offset: 3px !important;
 }
-html body main.node-page section.node-guides .node-guides__all a {
+html body #main .node-guides__all a {
   color: #E2BC7A !important;
   font-weight: 600 !important;
 }
-html body main.node-page section.node-guides .node-guides__all a:hover {
+html body #main .node-guides__all a:hover {
   color: #F4D59A !important;
 }
 
-/* Secondary utility links: muted warm parchment so primary buttons lead */
-html body main.node-page .node-cta-row a[href="/about.html"],
-html body main.node-page .node-cta-row .drawer-report-link,
-html body main.node-page .node-profile-actions .drawer-report-link {
-  color: #B9AE9D !important;
-  text-decoration: none !important;
-}
-html body main.node-page .node-cta-row a[href="/about.html"]:hover,
-html body main.node-page .node-cta-row .drawer-report-link:hover,
-html body main.node-page .node-profile-actions .drawer-report-link:hover {
-  color: #F4E9D6 !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px !important;
-}
-
-/* Primary CTA button ("View on interactive map"): dark obsidian ink on solid brass (>= 7:1 contrast) */
-html body main.node-page .node-cta-row a.node-cta-primary,
-html body a.node-cta-primary,
-html body a.node-cta-primary * {
+/* Bottom CTA & utility row */
+html body #main .node-cta-row a.node-cta-primary,
+html body #main a.node-cta-primary,
+html body #main a.node-cta-primary * {
   background: #CEA661 !important;
   background-color: #CEA661 !important;
   border-color: #CEA661 !important;
@@ -2802,22 +2833,62 @@ html body a.node-cta-primary * {
   font-weight: 700 !important;
   text-decoration: none !important;
 }
-html body a.node-cta-primary svg {
+html body #main a.node-cta-primary svg {
   stroke: #14110E !important;
   color: #14110E !important;
   background: transparent !important;
 }
-html body main.node-page .node-cta-row a.node-cta-primary:hover,
-html body a.node-cta-primary:hover,
-html body a.node-cta-primary:hover * {
+html body #main .node-cta-row a.node-cta-primary:hover,
+html body #main a.node-cta-primary:hover,
+html body #main a.node-cta-primary:hover * {
   background: #E2BC7A !important;
   background-color: #E2BC7A !important;
   border-color: #E2BC7A !important;
   color: #0F0D0B !important;
   text-decoration: none !important;
 }
-html body a.node-cta-primary:hover svg {
-  stroke: #0F0D0B !important;
-  color: #0F0D0B !important;
+html body #main .node-cta-row .drawer-share-btn,
+html body #main .node-cta-row a[href="/"] {
+  background: #24201C !important;
+  background-color: #24201C !important;
+  border: 1px solid rgba(244, 233, 214, 0.22) !important;
+  color: #F4E9D6 !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+html body #main .node-cta-row .drawer-share-btn:hover,
+html body #main .node-cta-row a[href="/"]:hover {
+  background: #2C261F !important;
+  background-color: #2C261F !important;
+  border-color: #CEA661 !important;
+  color: #E2BC7A !important;
+  text-decoration: none !important;
+}
+html body #main .node-cta-row a[href="/about.html"],
+html body #main .node-cta-row .drawer-report-link,
+html body #main .node-profile-actions .drawer-report-link {
+  color: #B9AE9D !important;
+  text-decoration: none !important;
+}
+html body #main .node-cta-row a[href="/about.html"]:hover,
+html body #main .node-cta-row .drawer-report-link:hover,
+html body #main .node-profile-actions .drawer-report-link:hover {
+  color: #F4E9D6 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+/* Strip any wrapper pill border/shadow on connection-card__top & force #main Option A color on .product-chip */
+html body #main .connection-card__top,
+html body #main .connection-role {
   background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body #main .product-chip,
+html body #main span.product-chip {
+  background: rgba(38, 166, 154, 0.14) !important;
+  border: 1px solid rgba(38, 166, 154, 0.45) !important;
+  color: #92E4DA !important;
 }
