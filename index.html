@@ -58,7 +58,7 @@
     <script src="data.js?v=b2e0a297ec"></script>
     <script src="descriptions.js?v=43a207812f"></script>
     <script src="/logo-tones.js?v=1190b5c03b"></script>
-    <script src="script.js?v=5a414d1451" defer></script>
+    <script src="script.js?v=dd505d5274" defer></script>
 
     <!-- JSON-LD Structured Data for SEO and LLMs -->
     <script type="application/ld+json">
@@ -113,7 +113,7 @@
     }
     </script>
   <link rel="stylesheet" href="/tokens.css?v=3766094f86">
-  <link rel="stylesheet" href="/atelier.css?v=261c9d9b8c">
+  <link rel="stylesheet" href="/atelier.css?v=9421264d6f">
 </head>
 <body class="text-[#1A3330]">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -196,7 +196,14 @@
                     <div data-key="costa rica" class="filter-chip cursor-pointer px-3.5 sm:px-4 py-1.5 bg-white border border-gray-300 hover:border-[#117A72] rounded-full text-sm font-medium flex items-center gap-1.5">Costa Rica <span class="chip-count ml-0.5 px-1.5 py-px text-[10px] font-semibold rounded-full bg-[#DCEBE8] text-[#14817A]"></span></div>
                 </div>
             </div>
-            <div id="filter-status" class="filter-status" hidden></div>
+            <div class="map-view-tools">
+                <div id="filter-status" class="filter-status" hidden></div>
+                <button type="button" class="map-view-copy" id="map-view-copy" aria-describedby="map-view-copy-status">
+                    <svg class="map-view-copy__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span class="map-view-copy__label">Copy link to this view</span>
+                </button>
+                <span id="map-view-copy-status" class="map-view-copy__status" role="status" aria-live="polite"></span>
+            </div>
         </div>
 
         <!-- Graph + Desktop Drawer -->

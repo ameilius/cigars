@@ -456,12 +456,15 @@ function initializeApp() {
     console.warn('Filter counts failed (non-fatal):', e);
   }
 
-  // Initial filter state
+  // Initial filter state, from ?country= and ?kind= when present (shareable map views)
   activeFilters = new Set(['all']);
-
-  // Give the "All" chip its initial active visual state (use data-key for robustness)
-  const allChip = document.querySelector('.filter-chip[data-key="all"]') || document.querySelector('.filter-chip');
-  if (allChip) allChip.classList.add('filter-active');
+  try {
+    applyMapFiltersFromUrl();
+  } catch (e) {
+    console.warn('Map view URL filters failed (non-fatal):', e);
+  }
+  syncFilterChipStates();
+  setupMapViewCopy();
 
   setupSearch();
   setupMapHero();
@@ -566,6 +569,7 @@ function toggleFilter(key, element) {
     }
   }
   applyFiltersAndSearch();
+  syncMapViewUrl();
 }
 
 // -----------------------------
@@ -975,6 +979,7 @@ function resetMapViewFilters() {
   const allChip = document.querySelector('.filter-chip[data-key="all"]');
   if (allChip) allChip.classList.add('filter-active');
   clearSearch();
+  syncMapViewUrl();
 }
 
 function setupFilterStatus() {
@@ -2210,6 +2215,13 @@ function openDrawerFromUrl(nodeId) {
 function setupUrlHistory() {
   window.addEventListener('popstate', () => {
     suppressUrlSync = true;
+    try {
+      applyMapFiltersFromUrl();
+      syncFilterChipStates();
+      applyFiltersAndSearch();
+    } catch (e) {
+      console.warn('Map view URL filters failed (non-fatal):', e);
+    }
     const nodeId = getNodeIdFromUrl();
     if (nodeId) {
       openDrawerFromUrl(nodeId);
@@ -3014,6 +3026,145 @@ function initAgeGate() {
       window.location.href = 'https://www.google.com';
     });
   }
+}
+
+// -----------------------------
+// Shareable map views (?country= and ?kind=)
+// -----------------------------
+// Values match the chip data-key attributes. Country slugs follow data.js:
+// nicaragua, dominican, honduras, mexico, "costa rica".
+const MAP_VIEW_KIND_KEYS = ['family', 'corporate', 'boutique', 'factory'];
+const MAP_VIEW_COUNTRY_KEYS = ['nicaragua', 'dominican', 'honduras', 'mexico', 'costa rica'];
+// Friendly spellings accepted on input and rewritten to the canonical slug.
+const MAP_VIEW_COUNTRY_ALIASES = {
+  'dominican-republic': 'dominican',
+  'dominican republic': 'dominican',
+  'dr': 'dominican',
+  'costa-rica': 'costa rica',
+  'costarica': 'costa rica'
+};
+const MAP_VIEW_KIND_ALIASES = {
+  'family-independent': 'family',
+  'corporate-group': 'corporate',
+  'factory-grower': 'factory',
+  'factories': 'factory'
+};
+
+function normalizeMapViewValue(raw) {
+  return String(raw || '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[_+]+/g, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+function parseMapViewParam(params, name, keys, aliases) {
+  const out = [];
+  for (const raw of params.getAll(name)) {
+    for (const part of String(raw).split(',')) {
+      const v = normalizeMapViewValue(part);
+      if (!v) continue;
+      const key = keys.includes(v) ? v : (aliases[v] || aliases[v.replace(/\s+/g, '-')] || null);
+      if (key && !out.includes(key)) out.push(key);
+    }
+  }
+  // Keep chip order so the URL is stable no matter how it was typed
+  return keys.filter(k => out.includes(k));
+}
+
+function readMapViewFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    kinds: parseMapViewParam(params, 'kind', MAP_VIEW_KIND_KEYS, MAP_VIEW_KIND_ALIASES),
+    countries: parseMapViewParam(params, 'country', MAP_VIEW_COUNTRY_KEYS, MAP_VIEW_COUNTRY_ALIASES)
+  };
+}
+
+/** Set activeFilters from the URL, then rewrite the URL to its canonical form. */
+function applyMapFiltersFromUrl() {
+  const { kinds, countries } = readMapViewFromUrl();
+  const next = new Set([...kinds, ...countries]);
+  activeFilters = next.size ? next : new Set(['all']);
+  syncMapViewUrl();
+}
+
+function syncFilterChipStates() {
+  const chips = document.querySelectorAll('#filter-chips .filter-chip[data-key]');
+  if (!chips.length) return;
+  const showAll = activeFilters.has('all') || activeFilters.size === 0;
+  chips.forEach(chip => {
+    const key = chip.getAttribute('data-key');
+    const on = showAll ? key === 'all' : activeFilters.has(key);
+    chip.classList.toggle('filter-active', on);
+  });
+}
+
+/**
+ * Write the active country and kind chips into the URL with replaceState.
+ * ?node= and any other params are kept. No filters means no country/kind params.
+ */
+function syncMapViewUrl() {
+  try {
+    const url = new URL(window.location.href);
+    const countries = MAP_VIEW_COUNTRY_KEYS.filter(k => activeFilters.has(k));
+    const kinds = MAP_VIEW_KIND_KEYS.filter(k => activeFilters.has(k));
+    const node = url.searchParams.get('node');
+
+    const ordered = new URLSearchParams();
+    if (node) ordered.set('node', node);
+    for (const [k, v] of url.searchParams.entries()) {
+      if (k === 'node' || k === 'country' || k === 'kind') continue;
+      ordered.append(k, v);
+    }
+    if (countries.length) ordered.set('country', countries.join(','));
+    if (kinds.length) ordered.set('kind', kinds.join(','));
+
+    let search = ordered.toString();
+    // Keep multi-value commas and the Costa Rica space readable
+    search = search.replace(/%2C/g, ',').replace(/country=costa\+/g, 'country=costa%20');
+    const next = url.pathname + (search ? '?' + search : '') + url.hash;
+    const current = url.pathname + url.search + url.hash;
+    if (next !== current) {
+      window.history.replaceState(window.history.state || {}, '', next);
+    }
+  } catch (_) {}
+}
+
+function buildMapViewShareUrl() {
+  syncMapViewUrl();
+  if (!isLocalDevHost()) return window.location.href;
+  // Local previews copy the production link, same as the node Share button
+  const url = new URL(window.location.href);
+  return SHARE_PRODUCTION_ORIGIN + '/' + url.search + url.hash;
+}
+
+let mapViewCopyTimer = null;
+
+function setMapViewCopyState(state) {
+  const btn = document.getElementById('map-view-copy');
+  if (!btn) return;
+  const label = btn.querySelector('.map-view-copy__label');
+  const status = document.getElementById('map-view-copy-status');
+  const text = state === 'copied' ? 'Link copied' : (state === 'failed' ? 'Copy failed' : 'Copy link to this view');
+  if (label) label.textContent = text;
+  btn.classList.toggle('is-copied', state === 'copied');
+  if (status) status.textContent = state === 'copied' ? 'Link copied' : (state === 'failed' ? 'Could not copy the link' : '');
+  clearTimeout(mapViewCopyTimer);
+  if (state !== 'idle') {
+    mapViewCopyTimer = setTimeout(() => setMapViewCopyState('idle'), 2000);
+  }
+}
+
+function setupMapViewCopy() {
+  const btn = document.getElementById('map-view-copy');
+  if (!btn || btn.dataset.bound === 'true') return;
+  btn.dataset.bound = 'true';
+  btn.addEventListener('click', async () => {
+    const ok = await copyTextToClipboard(buildMapViewShareUrl());
+    setMapViewCopyState(ok ? 'copied' : 'failed');
+  });
 }
 
 // -----------------------------

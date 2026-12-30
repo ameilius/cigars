@@ -3227,3 +3227,82 @@ html body main.error404 a.error404-btn--ghost { color: var(--cn-ink) !important;
 html body main.error404 a.error404-btn--ghost:hover { color: var(--cn-brass-bright) !important; }
 html body main.error404 a.error404-card,
 html body main.error404 a.error404-card:hover { color: var(--cn-ink) !important; }
+
+/* Shareable map views: "Copy link to this view" beside the filter status */
+.map-view-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.map-view-tools .filter-status {
+  margin-top: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+button.map-view-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  border: var(--border-default);
+  background: var(--cn-surface);
+  color: var(--cn-ink-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std), background var(--dur-fast) var(--ease-std);
+}
+
+button.map-view-copy:hover {
+  border-color: var(--cn-brass);
+  background: var(--cn-surface-alt);
+  color: var(--cn-brass-bright);
+}
+
+button.map-view-copy:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+button.map-view-copy .map-view-copy__icon {
+  flex: 0 0 auto;
+  color: var(--cn-brass);
+}
+
+button.map-view-copy.is-copied {
+  border-color: var(--cn-teal);
+  color: var(--cn-ink);
+}
+
+button.map-view-copy.is-copied .map-view-copy__icon {
+  color: var(--cn-teal);
+}
+
+.map-view-copy__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  button.map-view-copy {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.map-view-copy { transition: none; }
+}
