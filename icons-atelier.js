@@ -235,6 +235,9 @@
       ].join("");
       filterWrap.insertBefore(bar, filterChips);
 
+      // Let script.js fill the badge and meta from the live filter state (no-op if data is not loaded yet)
+      if (typeof window.updateCompactFilterBadge === "function") window.updateCompactFilterBadge();
+
       bar.querySelector("#cn-f-toggle").addEventListener("click", function () {
         const open = filterChips.classList.toggle("is-popover-open");
         this.setAttribute("aria-expanded", String(open));

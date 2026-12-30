@@ -443,6 +443,9 @@ function fillMapCount() {
   }
   el.textContent = names + ' names, ' + pairs.size + ' connections';
   el.hidden = false;
+  // Keep the compact filter bar meta in sync with the header count
+  const meta = document.querySelector('.cn-fmeta');
+  if (meta) meta.textContent = el.textContent;
 }
 
 function initializeApp() {
@@ -480,6 +483,9 @@ function initializeApp() {
   } catch (e) {
     console.error('initializeGraph threw:', e);
   }
+
+  // The compact filter bar may have been built before the graph data loaded
+  updateCompactFilterBadge();
 
   // Escape: search overlay, then leave node focus, then drawer
   document.addEventListener('keydown', (e) => {
@@ -965,7 +971,48 @@ function applyFiltersAndSearch() {
   if (searchOverlayOpen) renderSearchResults();
   updateSearchMobileBadge();
   updateFilterStatus();
+  updateCompactFilterBadge();
 }
+
+// Compact Filters button badge: reflects the active chips and the visible node count
+const COMPACT_FILTER_LABELS = {
+  family: 'Family',
+  corporate: 'Corporate',
+  boutique: 'Boutique',
+  factory: 'Factory',
+  nicaragua: 'Nicaragua',
+  dominican: 'Dominican',
+  honduras: 'Honduras',
+  mexico: 'Mexico',
+  'costa rica': 'Costa Rica'
+};
+
+function updateCompactFilterBadge() {
+  const badges = document.querySelectorAll('.cn-fbadge');
+  // Skip until mergeData has run (the filter bar can be built before script.js boots)
+  if (!badges.length || !graphData || !(graphData.nodes || []).length) return;
+  const total = (graphData.nodes || []).length;
+  const keys = [...MAP_VIEW_KIND_KEYS, ...MAP_VIEW_COUNTRY_KEYS].filter(k => activeFilters.has(k));
+  let text;
+  if (!keys.length) {
+    text = 'All (' + total + ')';
+  } else {
+    const visible = getFilteredData().nodes.length;
+    if (keys.length <= 2) {
+      text = keys.map(k => COMPACT_FILTER_LABELS[k] || k).join(' \u00b7 ') + ' (' + visible + ')';
+    } else {
+      text = keys.length + ' filters (' + visible + ')';
+    }
+  }
+  badges.forEach(b => {
+    b.textContent = text;
+    b.classList.toggle('is-filtered', keys.length > 0);
+  });
+  const meta = document.querySelector('.cn-fmeta');
+  const countEl = document.getElementById('map-page-count');
+  if (meta && countEl && countEl.textContent) meta.textContent = countEl.textContent;
+}
+window.updateCompactFilterBadge = updateCompactFilterBadge;
 
 function isMapFiltered() {
   const hasAll = activeFilters.has('all') || activeFilters.size === 0;
