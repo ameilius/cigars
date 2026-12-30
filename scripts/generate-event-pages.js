@@ -284,9 +284,10 @@ function card(ev, data, nodesById) {
       </div>
     </div>
     <div class="ev-actions">
-      ${guide ? `<a class="ev-guide" href="${eventUrl(ev.slug)}">Full guide: dates, schedule and brands</a>` : ''}
-      <a class="ev-cta" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">Official site · ${esc(ev.url_label)}</a>
-      <span class="ev-verified">Verified ${esc(data.VERIFIED)}</span>
+      <div class="ev-actions__buttons">
+        ${guide ? `<a class="ev-guide" href="${eventUrl(ev.slug)}" aria-label="Full guide: dates, schedule and brands" title="Full guide: dates, schedule and brands">Read full guide</a>` : ''}
+        <a class="ev-cta" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">Official site · ${esc(ev.url_label)}</a>
+      </div>
       <a class="drawer-report-link" href="${esc(mailtoFor(ev.name, pageUrl))}" aria-label="Report a correction for ${esc(ev.name)}">${PEN}<span class="drawer-report-link__label">Report a correction</span></a>
     </div>
   </div>

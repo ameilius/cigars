@@ -108,6 +108,25 @@
   }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
+  // Keep collapsed pairs equal in height, but do not stretch a closed
+  // neighbor when the other card in its desktop row is open.
+  function syncRows() {
+    document.querySelectorAll('body[data-node-id="events"] main.ev-page .ev-list').forEach(function (list) {
+      var visible = Array.prototype.filter.call(list.querySelectorAll(':scope > li[data-region]'), function (li) {
+        return !li.hidden;
+      });
+      for (var i = 0; i < visible.length; i += 2) {
+        var pair = visible.slice(i, i + 2);
+        var hasOpen = pair.some(function (li) { return !!li.querySelector(':scope > details.ev-card[open]'); });
+        pair.forEach(function (li) { li.classList.toggle('ev-row-open', hasOpen); });
+      }
+    });
+  }
+  document.querySelectorAll('details.ev-card').forEach(function (card) {
+    card.addEventListener('toggle', syncRows);
+  });
+  tabs.forEach(function (tab) { tab.addEventListener('click', syncRows); });
+  syncRows();
 
   // Next up: show the first band whose event has not ended yet (local date).
   var bands = document.querySelectorAll('.ev-next[data-end]');
