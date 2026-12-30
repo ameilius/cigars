@@ -2,6 +2,14 @@
   "_comment": "Cards for the Instagram link-in-bio page at /ig/. To add a post: 1) save its 4:5 image as a 560px wide WebP at assets/ig/<slug>.webp (node: sharp(<png>).resize(560, 700).webp({ quality: 72 })), 2) add one object to posts with slug, date (YYYY-MM-DD posted), title, hook, image, href, cta. href is the site path only, e.g. /?node=perdomo, /?kind=factory, /?country=nicaragua&kind=factory, /guides/<slug>/ or /. The build adds utm_source=instagram, utm_medium=social and utm_campaign=<slug>. Optional cta sets the button text (default: Read the guide for /guides/ links, Open the map for /, otherwise Open on the map). 3) run npm run build:site, which regenerates ig/index.html newest first. Do not edit ig/index.html by hand.",
   "posts": [
     {
+      "slug": "westtampa",
+      "date": "2026-12-30",
+      "title": "Almost 25 years at STG. Then he went independent.",
+      "hook": "CAO blender Rick Rodriguez announced West Tampa Tobacco Co. in May 2022.",
+      "image": "/assets/ig/westtampa.webp",
+      "href": "/?node=westtampa"
+    },
+    {
       "slug": "where-premium-cigars-are-made",
       "date": "2026-12-28",
       "title": "Where are premium cigars rolled?",
