@@ -258,7 +258,7 @@ function card(ev, data, nodesById) {
     : `<p class="ev-att--none">${esc(ev.att_note)}</p>`;
   const guide = data.GUIDES[ev.slug];
   const pageUrl = `${SITE}/events/#${ev.slug}`;
-  return `<li data-region="${ev.region}"><details class="ev-card${cc ? ' ev-card--' + cc : ''}" id="${ev.slug}">
+  return `<li data-region="${ev.region}"${!tba && ev.status !== 'tba' && ev.end ? ' data-end="' + esc(ev.end) + '" data-start="' + esc(ev.sort) + '"' : ''}><details class="ev-card${cc ? ' ev-card--' + cc : ''}" id="${ev.slug}">
   <summary>
     <span class="ev-date" aria-hidden="true"><span class="ev-date__m">${esc(ev.mon)}</span><span class="ev-date__d${tba ? ' ev-date__d--tba' : ''}">${esc(ev.day)}</span></span>
     <span class="ev-card__main">

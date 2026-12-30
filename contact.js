@@ -130,7 +130,7 @@
     widgetId = window.turnstile.render(tsEl, {
       sitekey: tsEl.getAttribute('data-sitekey'),
       action: 'contact',
-      theme: 'light',
+      theme: 'dark',
       callback: function (t) { token = t; },
       'expired-callback': function () { token = ''; },
       'error-callback': function () { token = ''; }

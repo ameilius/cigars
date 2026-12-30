@@ -119,3 +119,354 @@ main.ev-page { width: 100%; max-width: 1120px; margin-left: auto; margin-right: 
 @media (prefers-reduced-motion: reduce) {
   .ev-card, .ev-chev { transition: none; }
 }
+
+/* Cigar band event cards. Scoped to the /events/ index. */
+body[data-node-id="events"] main.ev-page .ev-list {
+  gap: 12px;
+}
+
+body[data-node-id="events"] main.ev-page .ev-card {
+  --band: #2BB5A7;
+  --band-light: #65CDBE;
+  --band-dark: #239C90;
+  --band-text: #69D1C3;
+  position: relative;
+  background: linear-gradient(110deg, #1E1915 0%, #161310 65%) !important;
+  border: 1px solid rgba(244, 233, 214, 0.11) !important;
+  border-radius: 12px !important;
+  box-shadow: none;
+}
+body[data-node-id="events"] main.ev-page .ev-card--intl {
+  --band: #D3AC65; --band-light: #E9C98F; --band-dark: #C59B51; --band-text: #E2BC7A;
+}
+body[data-node-id="events"] main.ev-page .ev-card--trade {
+  --band: #E18446; --band-light: #F0A66F; --band-dark: #D77736; --band-text: #EDA071;
+}
+body[data-node-id="events"] main.ev-page .ev-card--brand {
+  --band: #B09D87; --band-light: #CBB9A3; --band-dark: #A28E78; --band-text: #CEBDA9;
+}
+body[data-node-id="events"] main.ev-page .ev-card:hover {
+  background: linear-gradient(110deg, #272019 0%, #1C1713 65%) !important;
+  border-color: color-mix(in srgb, var(--band) 55%, transparent) !important;
+  box-shadow: none;
+}
+body[data-node-id="events"] main.ev-page .ev-card[open] {
+  border-color: color-mix(in srgb, var(--band) 45%, transparent) !important;
+}
+
+body[data-node-id="events"] main.ev-page .ev-card > summary {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 34px;
+  gap: 24px;
+  align-items: center;
+  padding: 14px 20px 14px 22px;
+}
+
+/* Printed oval band with a pair of fine inner rules. */
+body[data-node-id="events"] main.ev-page .ev-card .ev-date {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 132px;
+  height: 82px;
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--band-dark);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 30% 20%, var(--band-light) 0%, var(--band) 48%, var(--band-dark) 100%);
+  color: #120F0C;
+  box-shadow: inset 0 0 0 3px var(--band);
+  line-height: 1;
+  transition: transform .18s ease;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date::before,
+body[data-node-id="events"] main.ev-page .ev-card .ev-date::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(18, 15, 12, .72);
+  border-radius: 50%;
+  pointer-events: none;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date::after {
+  inset: 7px 8px;
+  border-color: rgba(18, 15, 12, .42);
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__m {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  color: #120F0C;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  padding-left: .16em;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__m::before,
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__m::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #120F0C;
+  transform: rotate(45deg);
+  opacity: .75;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__d {
+  position: relative;
+  margin: 3px 0 0;
+  padding: 0;
+  color: #120F0C;
+  font-size: 36px;
+  line-height: .95;
+  letter-spacing: -.045em;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__d--tba {
+  margin-top: 6px;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  padding: 0;
+}
+body[data-node-id="events"] main.ev-page .ev-card:hover .ev-date {
+  transform: rotate(-3deg);
+}
+
+body[data-node-id="events"] main.ev-page .ev-card__title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+body[data-node-id="events"] main.ev-page .ev-card__meta {
+  margin-top: 5px;
+}
+body[data-node-id="events"] main.ev-page .ev-card__chips {
+  margin-top: 10px;
+  gap: 6px 12px;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-card__chips .meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  color: var(--band-text) !important;
+  background: color-mix(in srgb, var(--band) 13%, #161310) !important;
+  border: 1px solid color-mix(in srgb, var(--band) 42%, transparent) !important;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: .07em;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-card__chips .meta-pill::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+body[data-node-id="events"] main.ev-page .ev-verified {
+  color: #B1A594;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-chev {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid rgba(244,233,214,.16);
+  color: #D8C9B1;
+}
+body[data-node-id="events"] main.ev-page .ev-card[open] .ev-chev {
+  color: #120F0C;
+  background: var(--band);
+  border-color: var(--band);
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-chev svg {
+  stroke-width: 1.5;
+  width: 16px;
+  height: 16px;
+}
+body[data-node-id="events"] main.ev-page .ev-card > summary:focus-visible {
+  outline: 2px solid #E2BC7A;
+  outline-offset: 3px;
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel {
+  margin: 0 22px 0 178px;
+  padding: 2px 0 20px;
+}
+
+/* Legend keys echo the oval bands. */
+body[data-node-id="events"] main.ev-page .ev-key {
+  align-items: center;
+  color: #B1A594;
+}
+body[data-node-id="events"] main.ev-page .ev-key i {
+  width: 17px;
+  height: 11px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+body[data-node-id="events"] main.ev-page .ev-key > span:nth-child(1) i { background: #2BB5A7 !important; }
+body[data-node-id="events"] main.ev-page .ev-key > span:nth-child(2) i { background: #D3AC65 !important; }
+body[data-node-id="events"] main.ev-page .ev-key > span:nth-child(3) i { background: #E18446 !important; }
+body[data-node-id="events"] main.ev-page .ev-key > span:nth-child(4) i { background: #B09D87 !important; }
+
+/* Mobile: date medallion stays beside the text; expand control sits at the bottom right of the details. */
+@media (max-width: 640px) {
+  body[data-node-id="events"] main.ev-page .ev-list { gap: 10px; }
+  body[data-node-id="events"] main.ev-page .ev-card > summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px;
+  }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date {
+    width: 72px;
+    height: 72px;
+    padding: 8px;
+  }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date::after { inset: 7px; }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date__m::before,
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date__m::after { display: none; }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date__d { font-size: 32px; }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date__d--tba { font-size: 21px; }
+  body[data-node-id="events"] main.ev-page .ev-card__main { padding-right: 0; }
+  body[data-node-id="events"] main.ev-page .ev-card__title {
+    font-size: 17px;
+    padding-right: 23px;
+  }
+  body[data-node-id="events"] main.ev-page .ev-card__meta { font-size: 13px; line-height: 1.4; }
+  body[data-node-id="events"] main.ev-page .ev-card__chips { margin-top: 9px; gap: 5px 8px; }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-card__chips .meta-pill { padding: 3px 8px; font-size: 10px; }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-chev,
+  body[data-node-id="events"] main.ev-page .ev-card[open] .ev-chev {
+    position: absolute;
+    top: 12px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-color: transparent;
+    background: transparent;
+    color: #D8C9B1;
+  }
+  body[data-node-id="events"] main.ev-page .ev-card .ev-panel {
+    margin: 0 14px;
+    padding-bottom: 16px;
+  }
+  body[data-node-id="events"] main.ev-page .ev-card:hover .ev-date { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-node-id="events"] main.ev-page .ev-card .ev-date {
+    transition: none;
+    transform: none;
+  }
+}
+
+
+/* Headings and wider-screen layout */
+
+/* Month and detail headings use plain typography instead of accent bars. */
+body[data-node-id="events"] main.ev-page .ev-month .node-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 0;
+  font-family: var(--cn-font-display, "Space Grotesk", system-ui, sans-serif) !important;
+  font-size: 16px !important;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: #E2BC7A !important;
+  margin-bottom: 12px;
+}
+body[data-node-id="events"] main.ev-page .ev-month .node-section-heading::before { display: none; }
+body[data-node-id="events"] main.ev-page .ev-month .node-section-heading::after {
+  content: "";
+  flex: 1 0 16px;
+  height: 1px;
+  background: rgba(206,166,97,.22);
+}
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel .ev-h { padding-left: 0; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel .ev-h::before { display: none; }
+
+/* Two-column collector layout on wider screens. A single remaining card fills the row. */
+@media (min-width: 1000px) {
+body[data-node-id="events"] main.ev-page .ev-list {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+ }
+body[data-node-id="events"] main.ev-page .ev-list > li {
+   flex: 1 1 calc(50% - 6px);
+   min-width: 0;
+   display: flex;
+ }
+body[data-node-id="events"] main.ev-page .ev-list > li[hidden] { display: none; }
+body[data-node-id="events"] main.ev-page .ev-list > li > .ev-card { width: 100%; }
+body[data-node-id="events"] main.ev-page /* Cards stay in place when opened. */
+body[data-node-id="events"] main.ev-page .ev-card > summary {
+   grid-template-columns: 112px minmax(0,1fr) 28px;
+   gap: 16px;
+   padding: 16px 14px 16px 16px;
+   height: 100%;
+   box-sizing: border-box;
+ }
+body[data-node-id="events"] main.ev-page .ev-card[open] > summary { height: auto; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-date { width: 112px; height: 78px; padding: 8px 12px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__d { font-size: 34px; }
+body[data-node-id="events"] main.ev-page .ev-card__title { font-size: 18px; }
+body[data-node-id="events"] main.ev-page .ev-card__meta { font-size: 13px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-chev { width: 28px; height: 28px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel { margin-left: 144px; }
+}
+
+
+@media (min-width: 1000px) {
+body[data-node-id="events"] main.ev-page .ev-card { container-type: inline-size; }
+body[data-node-id="events"] main.ev-page .ev-card > summary { gap: 14px; grid-template-columns: 104px minmax(0,1fr) 26px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-date { width: 104px; height: 76px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-chev { width: 26px; height: 26px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel { margin-left: 22px; }
+body[data-node-id="events"] main.ev-page .ev-card__chips { gap: 6px 8px; }
+}
+
+@container (max-width: 700px) {
+body[data-node-id="events"] main.ev-page .ev-card .ev-panel__grid { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (max-width: 640px) {
+
+body[data-node-id="events"] main.ev-page .ev-card .ev-date { width: 78px; height: 70px; }
+body[data-node-id="events"] main.ev-page .ev-card > summary { gap: 12px; }
+body[data-node-id="events"] main.ev-page .ev-card .ev-date__d { font-size: 30px; }
+
+}
+
+/* Past events: muted colors without reducing text contrast below AA. */
+body[data-node-id="events"] main.ev-page .ev-past { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(244,233,214,.12); }
+body[data-node-id="events"] main.ev-page .ev-past .node-section-heading { color: #C9BCA9 !important; }
+body[data-node-id="events"] main.ev-page .ev-card.ev-card--past { --band-text: #C9BCA9; background: #13110F !important; border-color: rgba(244,233,214,.09) !important; }
+body[data-node-id="events"] main.ev-page .ev-card.ev-card--past:hover,
+body[data-node-id="events"] main.ev-page .ev-card.ev-card--past[open] { background: #1B1713 !important; border-color: rgba(244,233,214,.25) !important; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date { background: #39312A; border-color: #51463B; box-shadow: none; transform: none; }
+body[data-node-id="events"] main.ev-page .ev-card--past:hover .ev-date { transform: none; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date::before,
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date::after { border-color: rgba(244,233,214,.28); }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date::before { outline-color: transparent; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date__m { color: #D3C7B6; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-date__d { color: #E4D9C9; }
+body[data-node-id="events"] main.ev-page .ev-card--past h3.ev-card__title { color: #D8CCBA !important; }
+body[data-node-id="events"] main.ev-page .ev-card--past > summary .ev-card__meta { color: #B8AC9B !important; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-when { color: #C9BCA9; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-card__chips .meta-pill { color: #C9BCA9 !important; background: transparent !important; border-color: rgba(244,233,214,.24) !important; }
+body[data-node-id="events"] main.ev-page .ev-card--past .ev-past-label { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid #A89A87; background: #3B322A; color: #F4E9D6; font-family: var(--cn-font-mono, 'JetBrains Mono', monospace); font-size: 10.5px; font-weight: 600; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; }
+body[data-node-id="events"] main.ev-page .ev-card { scroll-margin-top: 120px; }
+@media (max-width: 899px) {
+body[data-node-id="events"] main.ev-page .ev-card { scroll-margin-top: 80px; }
+}
