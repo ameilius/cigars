@@ -22,6 +22,7 @@ const guidePages = require('./generate-guide-pages');
 const { versionAssets } = require('./version-assets');
 const { resolveLastmods } = require('./sitemap-lastmod');
 const { syncFooters } = require('./sync-footer');
+const { generateIgPage } = require('./generate-ig-page');
 const changelogPage = require('./generate-changelog-page');
 const { generateSearchIndex } = require('./generate-search-index');
 
@@ -1408,6 +1409,7 @@ async function generateAllNodePages() {
   guidePages.generateGuidePages({ nodes: baseGraphData.nodes, links: allLinks, ogCards: OG_CARDS, nodeTemplate: template });
   changelogPage.generateChangelogPage({ nodeTemplate: template });
   generateSearchIndex(baseGraphData.nodes);
+  generateIgPage(); // Instagram link-in-bio page /ig/ (noindex, not in sitemap)
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const lastmod = resolveLastmods(sitemapPaths(baseGraphData.nodes, { includeDirectory: ENABLE_PROFILE_DIRECTORY }));

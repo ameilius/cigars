@@ -1,0 +1,79 @@
+{
+  "_comment": "Cards for the Instagram link-in-bio page at /ig/. To add a post: 1) save its 4:5 image as a 560px wide WebP at assets/ig/<slug>.webp (node: sharp(<png>).resize(560, 700).webp({ quality: 72 })), 2) add one object to posts with slug, date (YYYY-MM-DD posted), title, hook, image, href, cta. href is the site path only, e.g. /?node=perdomo, /?kind=factory, /?country=nicaragua&kind=factory, /guides/<slug>/ or /. The build adds utm_source=instagram, utm_medium=social and utm_campaign=<slug>. Optional cta sets the button text (default: Read the guide for /guides/ links, Open the map for /, otherwise Open on the map). 3) run npm run build:site, which regenerates ig/index.html newest first. Do not edit ig/index.html by hand.",
+  "posts": [
+    {
+      "slug": "where-premium-cigars-are-made",
+      "date": "2026-12-28",
+      "title": "Where are premium cigars rolled?",
+      "hook": "50 factories on the Cigar Nexus map, country by country.",
+      "image": "/assets/ig/where-premium-cigars-are-made.webp",
+      "href": "/?kind=factory",
+      "cta": "Open on the map"
+    },
+    {
+      "slug": "dunbarton",
+      "date": "2026-12-26",
+      "title": "Dunbarton owns no factory.",
+      "hook": "Made at Joya de Nicaragua and NACSA in Estelí.",
+      "image": "/assets/ig/dunbarton.webp",
+      "href": "/?node=dunbarton"
+    },
+    {
+      "slug": "christmas-eve-2026",
+      "date": "2026-12-24",
+      "title": "Merry Christmas",
+      "hook": "Slow smoke. Warm company. A quiet night in.",
+      "image": "/assets/ig/christmas-eve-2026.webp",
+      "href": "/",
+      "cta": "Open the map"
+    },
+    {
+      "slug": "who-owns-cigar-brands",
+      "date": "2026-12-23",
+      "title": "Who owns your cigar brand?",
+      "hook": "The parent companies behind the band: 19 parent companies, 49 owned brands.",
+      "image": "/assets/ig/who-owns-cigar-brands.webp",
+      "href": "/guides/who-owns-cigar-brands/"
+    },
+    {
+      "slug": "atabey",
+      "date": "2026-12-21",
+      "title": "Five years in cedar.",
+      "hook": "Atabey doesn't ship young.",
+      "image": "/assets/ig/atabey.webp",
+      "href": "/?node=atabey"
+    },
+    {
+      "slug": "gurkha",
+      "date": "2026-12-20",
+      "title": "Bought for about $149.",
+      "hook": "Gurkha and a 1989 vacation in Goa.",
+      "image": "/assets/ig/gurkha.webp",
+      "href": "/?node=gurkha"
+    },
+    {
+      "slug": "leafbyoscar",
+      "date": "2026-12-19",
+      "title": "Started as a last smoke.",
+      "hook": "Leaf by Oscar and the 2012 leaf wrap.",
+      "image": "/assets/ig/leafbyoscar.webp",
+      "href": "/?node=leafbyoscar"
+    },
+    {
+      "slug": "aladino",
+      "date": "2026-12-16",
+      "title": "Same family. Different floor.",
+      "hook": "Aladino is not made at the CLE factory.",
+      "image": "/assets/ig/aladino.webp",
+      "href": "/?node=aladino"
+    },
+    {
+      "slug": "perdomo",
+      "date": "2026-12-14",
+      "title": "Started in a garage",
+      "hook": "From 9,400 cigars to a 14-acre campus.",
+      "image": "/assets/ig/perdomo.webp",
+      "href": "/?node=perdomo"
+    }
+  ]
+}
