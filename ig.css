@@ -322,6 +322,59 @@ html body .ig-footer a:hover {
   }
 }
 
+/* Horizontal cards: derive thumbnail height from its fixed column width.
+   Stretching the thumbnail to the text height makes its aspect ratio widen it. */
+@media (max-width: 1039.98px) {
+  .ig-card__media {
+    align-self: start;
+    justify-self: start;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+  }
+  .ig-card__body {
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 719px) {
+  .ig-title,
+  .ig-lede {
+    text-wrap: balance;
+  }
+  html body .ig-map-btn {
+    text-align: center;
+    line-height: 1.25;
+  }
+  .ig-map-btn svg {
+    flex: none;
+  }
+  html body .ig-card__link {
+    gap: var(--space-3);
+  }
+  .ig-card__title {
+    text-wrap: balance;
+  }
+  .ig-card__hook {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 359px) {
+  html body .ig-map-btn {
+    gap: var(--space-1);
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .ig-map-btn .ig-arrow {
+    margin-left: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ig-card__link,
   .ig-map-btn,
