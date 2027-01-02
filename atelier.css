@@ -3306,3 +3306,47 @@ button.map-view-copy.is-copied .map-view-copy__icon {
 @media (prefers-reduced-motion: reduce) {
   button.map-view-copy { transition: none; }
 }
+
+/* Concentric corners: inner radius = outer radius minus the distance between
+   their outer edges (padding + outer border), with a 2px minimum.
+   Where horizontal and vertical spacing differ, use the nearer edge. */
+.cn-fbar {
+  --r-outer: var(--radius-lg);
+  --pad: calc(var(--space-2) + 1px);
+}
+.map-hero__bar {
+  --r-outer: var(--radius-lg);
+  --pad: calc(0.4rem + 1px);
+}
+#graph-container {
+  --r-outer: 1.5rem;
+  --pad: calc(1rem + 1px);
+}
+#cn-jump-modal {
+  --r-outer: var(--radius-lg);
+  --pad: calc(var(--space-2) + 1px);
+}
+#age-gate > div {
+  --r-outer: 1.5rem;
+  --pad: calc(10px + 1px);
+}
+
+.cn-fbar .cn-fbtn,
+#cn-jump-modal .cn-jump-item {
+  border-radius: max(2px, calc(var(--r-outer) - var(--pad)));
+}
+html body #map-hero-bar .map-hero__bar-clear,
+html body #graph-container .graph-legend--overlay:not(.graph-legend--expanded) .graph-legend__expand-toggle {
+  border-radius: max(2px, calc(var(--r-outer) - var(--pad))) !important;
+}
+#age-gate > div::before {
+  border-radius: max(2px, calc(var(--r-outer) - var(--pad)));
+}
+
+/* Mobile and tablet map controls sit closer to the map corner */
+@media (max-width: 1023px) {
+  #graph-container { --pad: calc(0.65rem + 1px); }
+  html body #graph-container .graph-controls .graph-control-btn {
+    border-radius: max(2px, calc(var(--r-outer) - var(--pad))) !important;
+  }
+}
